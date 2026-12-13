@@ -434,14 +434,13 @@ body {
     line-height: 1.4;
 }
 
-/* FULL-SCREEN IFRAME */
+/* NATIVE PAGE VIEW */
 
 #content {
     position: relative !important;
-    display: block !important;
+    display: flex !important;
     flex: 1 1 0 !important;
-    width: 100% !important;
-    height: 100% !important;
+    flex-direction: column !important;
     min-width: 0 !important;
     min-height: 0 !important;
     margin: 0 !important;
@@ -451,11 +450,14 @@ body {
 }
 
 #pages {
-    position: absolute !important;
-    inset: 0 !important;
-    width: 100% !important;
-    height: 100% !important;
+    position: relative !important;
+    flex: 1 1 0 !important;
+    min-width: 0 !important;
+    min-height: 0 !important;
+    width: 100%;
+    height: auto;
     overflow: hidden !important;
+    background: white;
 }
 
 /* SPLIT VIEW */
@@ -484,23 +486,39 @@ body {
 }
 
 .page {
-    position: absolute !important;
-    inset: 0 !important;
-    width: 100% !important;
-    height: 100% !important;
-    margin: 0 !important;
-    padding: 0 !important;
-    border: 0 !important;
-    overflow: hidden !important;
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    min-width: 0;
+    min-height: 0;
+    overflow: hidden;
     background: white;
 }
 
-.page[hidden] {
-    display: none !important;
+.page[hidden] { display: none !important; }
+
+.page-content {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    min-width: 0;
+    min-height: 0;
+    padding: 0;
+    color: #202124;
+    background: #fff;
+    overflow: hidden;
 }
 
-.page:not([hidden]) {
-    display: block !important;
+.clayium-site-frame {
+    display: block;
+    width: 100%;
+    height: 100%;
+    min-width: 0;
+    min-height: 0;
+    border: 0;
+    background: #fff;
 }
 
 .webpage {
