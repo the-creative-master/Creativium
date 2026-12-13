@@ -20,6 +20,8 @@
     --blue: #387fb9;
     --line: #a7bed1;
     --text: #294a66;
+    /* Font family extracted from 7.css --w7-font; no 7.css styles are loaded. */
+    --w7-font-family: "Segoe UI", "SegoeUI", "Noto Sans", sans-serif;
 }
 
 * { box-sizing: border-box; }
@@ -31,13 +33,13 @@ html, body {
     overflow: hidden;
 }
 
-/* Use only 7.css's Segoe UI font stack; keep all visual styling in Clayium themes. */
+/* Use only the font-family value from 7.css; no 7.css visual rules are imported. */
 html, body, body * {
-    font-family: "Segoe UI", "SegoeUI", "Noto Sans", sans-serif !important;
+    font-family: var(--w7-font-family) !important;
 }
 
 body {
-    font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+    font-family: var(--w7-font-family);
     background:
         radial-gradient(ellipse at 15% 0%, #e4f3ff, transparent 48%),
         linear-gradient(135deg, #b3d5ed, #7298bd);
