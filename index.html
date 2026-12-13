@@ -31,8 +31,13 @@ html, body {
     overflow: hidden;
 }
 
+/* Match 7.css's Segoe UI font stack across all Clayium browser UI. */
+html, body, body * {
+    font-family: "Segoe UI", "SegoeUI", "Noto Sans", sans-serif !important;
+}
+
 body {
-    font-family: "Segoe UI", Arial, sans-serif;
+    font-family: "Segoe UI", Tahoma, Arial, sans-serif;
     background:
         radial-gradient(ellipse at 15% 0%, #e4f3ff, transparent 48%),
         linear-gradient(135deg, #b3d5ed, #7298bd);
@@ -1289,8 +1294,10 @@ body {
 /* WINDOWS 7 TITLE BAR ACCENTS — keep these overrides exclusive to 7.
    Windows 95, 98 and XP use their own native title bars and close-button X art. */
 :root[data-theme="7"] #browser > .title-bar {
-    background: linear-gradient(to bottom, #fffdf2 0%, #fff1bd 48%, #e8c96f 100%) !important;
-    color: #3f3218 !important;
+    background: #f3df91 !important;
+    color: #51431f !important;
+    border-bottom: 1px solid #d8c477;
+    box-shadow: none !important;
 }
 
 /* Orange Windows 7 close-button face; 7.css supplies the bitmap X. */
@@ -1302,9 +1309,455 @@ body {
 :root[data-theme="7"] #browser > .title-bar .title-bar-controls button#close-app:hover {
     background: linear-gradient(to bottom, #ffc184 0%, #ff9744 48%, #d95d16 100%) !important;
 }
+
+/* CHROME 152–158-INSPIRED WINDOWS 7 BROWSER CHROME.
+   Keep the native Windows 7 titlebar and its original _ O X controls intact. */
+:root[data-theme="7"] #tab-menu {
+    background: linear-gradient(180deg, #f8fbff, #eaf2fa 55%, #dce8f4);
+    border-bottom: 1px solid #b7c9da;
+}
+:root[data-theme="7"] #toolbar {
+    background: linear-gradient(180deg, #f8fbff, #e8f0f8);
+    border-bottom: 1px solid #c4d3e1;
+}
+:root[data-theme="7"] #address-form {
+    border-radius: 20px;
+    background: #fff;
+    border-color: #b8c9d9;
+}
+:root[data-theme="7"] #bookmark-bar {
+    background: #f1f6fb;
+    border-bottom-color: #cbd8e4 !important;
+}
+:root[data-theme="7"] #tab-menu button[role="tab"].active,
+:root[data-theme="7"] #tab-menu button[role="tab"][aria-selected="true"] {
+    background: #fff;
+    border-color: #c8d5e2;
+    color: #172b3d;
+}
+
+/* Flat circular magnifying-glass Go button — Windows 7 theme only. */
+:root[data-theme="7"] #go-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 36px;
+    width: 36px;
+    min-width: 36px;
+    height: 36px;
+    min-height: 36px;
+    padding: 0;
+    border: 0;
+    outline: none;
+    border-radius: 50%;
+    background: #ffffff;
+    color: #315b7e;
+    box-shadow: none;
+    cursor: pointer;
+}
+:root[data-theme="7"] #go-button::before,
+:root[data-theme="7"] #go-button::after {
+    content: none;
+}
+:root[data-theme="7"] #go-button:hover {
+    border: 0;
+    outline: none;
+    background: #f5f5f5;
+    box-shadow: none;
+}
+:root[data-theme="7"] #go-button:focus,
+:root[data-theme="7"] #go-button:focus-visible {
+    border: 0;
+    outline: none;
+    box-shadow: none;
+}
+:root[data-theme="7"] #go-button:active {
+    background: #eeeeee;
+    box-shadow: none;
+}
+:root[data-theme="7"] #go-button svg {
+    display: block;
+    width: 19px;
+    height: 19px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    pointer-events: none;
+}
+@media (max-width: 600px) {
+    :root[data-theme="7"] #go-button {
+        flex-basis: 32px;
+        width: 32px;
+        min-width: 32px;
+        height: 32px;
+        min-height: 32px;
+    }
+}
+/* Circular magnifying-glass Go button — Windows 7 theme only. */
+:root[data-theme="7"] #go-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 36px;
+    width: 36px;
+    min-width: 36px;
+    height: 36px;
+    min-height: 36px;
+    padding: 0;
+    border: 1px solid #9eb8cf;
+    border-radius: 50%;
+    background: linear-gradient(180deg, #ffffff, #e7f1fb);
+    color: #315b7e;
+    box-shadow: 0 1px 2px #18334d24;
+    cursor: pointer;
+}
+:root[data-theme="7"] #go-button::before,
+:root[data-theme="7"] #go-button::after {
+    content: none;
+}
+:root[data-theme="7"] #go-button:hover {
+    border-color: #6ba5d6;
+    background: linear-gradient(180deg, #ffffff, #dceeff);
+}
+:root[data-theme="7"] #go-button:active {
+    background: linear-gradient(180deg, #dceaf7, #f7fbff);
+}
+:root[data-theme="7"] #go-button svg {
+    display: block;
+    width: 19px;
+    height: 19px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    pointer-events: none;
+}
+@media (max-width: 600px) {
+    :root[data-theme="7"] #go-button {
+        flex-basis: 32px;
+        width: 32px;
+        min-width: 32px;
+        height: 32px;
+        min-height: 32px;
+    }
+}
+
+
+/* Chrome-inspired flat interface. Window caption controls (_ O X) retain
+   their existing native/theme styling; the rest of the browser UI is flat. */
+:root {
+    --blue: #1a73e8;
+    --line: #dadce0;
+    --text: #202124;
+    --chrome-bg: #f1f3f4;
+    --chrome-hover: #e8eaed;
+    --chrome-muted: #5f6368;
+}
+body {
+    background: #f1f3f4 !important;
+    color: #202124;
+}
+#tab-menu {
+    gap: 0;
+    min-height: 38px;
+    padding: 4px 8px 0;
+    background: #dee1e6 !important;
+    border: 0 !important;
+}
+#tab-menu button[role="tab"] {
+    min-height: 32px;
+    margin-right: 2px;
+    padding: 6px 10px !important;
+    border: 0 !important;
+    border-radius: 8px 8px 0 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    color: #5f6368 !important;
+}
+#tab-menu button[role="tab"].active,
+#tab-menu button[role="tab"][aria-selected="true"] {
+    background: #fff !important;
+    color: #202124 !important;
+}
+#tab-menu button[role="tab"]:hover:not(.active) {
+    background: #e8eaed !important;
+}
+#tab-menu button.private-tab {
+    background: #e8eaed !important;
+}
+.tab-x {
+    border: 0 !important;
+    border-radius: 50% !important;
+    background: transparent !important;
+}
+.tab-x:hover {
+    background: #dadce0 !important;
+    color: #202124 !important;
+    border: 0 !important;
+}
+#toolbar, #bookmark-bar {
+    background: #f1f3f4 !important;
+    border: 0 !important;
+    box-shadow: none !important;
+}
+#toolbar {
+    gap: 6px;
+    padding: 7px 10px;
+}
+#toolbar .icon-button {
+    border: 0 !important;
+    border-radius: 50% !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    color: #5f6368 !important;
+}
+#toolbar .icon-button:hover,
+#bookmark-star:hover,
+#bookmark-list-button:hover {
+    background: #e8eaed !important;
+    border: 0 !important;
+}
+#toolbar .icon-button:active {
+    background: #dadce0 !important;
+}
+#address-form {
+    height: 38px;
+    padding: 0 12px;
+    border: 1px solid transparent !important;
+    border-radius: 22px !important;
+    background: #e8eaed !important;
+    box-shadow: none !important;
+}
+#address-form:focus-within {
+    background: #fff !important;
+    border-color: #1a73e8 !important;
+    box-shadow: 0 0 0 1px #1a73e8 !important;
+}
+#address { color: #202124; }
+#bookmark-star, #bookmark-list-button {
+    border: 0 !important;
+    border-radius: 50% !important;
+    background: transparent !important;
+}
+#bookmark-list-button { border-left: 0 !important; }
+#bookmark-bar {
+    min-height: 34px;
+    padding: 3px 12px;
+}
+.site-button {
+    border: 0 !important;
+    border-radius: 4px !important;
+    background: transparent !important;
+    box-shadow: none !important;
+}
+.site-button:hover { background: #e8eaed !important; }
+#incognito-indicator {
+    background: #303134 !important;
+    border: 0 !important;
+}
+#panel, #modal {
+    border: 0 !important;
+    border-radius: 10px !important;
+    box-shadow: 0 8px 28px #20212430 !important;
+    background: #fff !important;
+}
+#panel > .window-body, #modal > .window-body {
+    background: #fff !important;
+}
+.panel-heading, .panel-section h4, .menu-section h4 {
+    color: #202124 !important;
+}
+.panel-description, .panel-info small {
+    color: #5f6368 !important;
+}
+.panel-item, .menu-section h4, .menu-version {
+    border-color: #dadce0 !important;
+}
+.menu-section {
+    margin: 14px 0 18px;
+}
+.menu-section h4 {
+    margin-bottom: 4px;
+    padding: 0 0 8px;
+    border-bottom: 1px solid #dadce0;
+    font-size: 12px;
+    font-weight: 600;
+}
+.menu-button-list { gap: 0; }
+.menu-button-list button {
+    min-height: 42px;
+    padding: 8px 12px !important;
+    border: 0 !important;
+    border-radius: 6px !important;
+    background: transparent !important;
+    color: #202124 !important;
+    box-shadow: none !important;
+    font: 13px "Segoe UI", Arial, sans-serif;
+    transition: background .12s ease;
+}
+.menu-button-list button:hover,
+.menu-button-list button:focus-visible {
+    background: #f1f3f4 !important;
+    border: 0 !important;
+}
+.menu-button-list button:active { background: #e8eaed !important; }
+.menu-button-icon {
+    width: 22px;
+    height: 22px;
+    color: #5f6368;
+}
+.menu-button-icon svg { width: 18px; height: 18px; }
+.menu-button-arrow { color: #80868b; }
+.menu-version {
+    margin-top: 12px;
+    padding-top: 10px;
+    color: #80868b;
+}
+.settings-section, .extension-card, .ua-check-client-hints,
+.ua-check-row {
+    border: 1px solid #dadce0 !important;
+    border-radius: 8px !important;
+    background: #fff !important;
+    box-shadow: none !important;
+}
+.settings-section { padding: 14px; }
+.settings-section h4 { color: #202124 !important; }
+.settings-section input, .settings-section select,
+.panel-search, input, select, textarea {
+    border-radius: 6px;
+    box-shadow: none !important;
+}
+button:not(.title-bar-controls button):focus-visible {
+    outline: 2px solid #1a73e8;
+    outline-offset: 2px;
+}
+#browser > .status-bar {
+    border-top: 1px solid #dadce0 !important;
+    box-shadow: none !important;
+}
+#go-button {
+    border: 0 !important;
+    border-radius: 50% !important;
+    background: inherit !important;
+    color: #5f6368 !important;
+    box-shadow: none !important;
+}
+#go-button:hover,
+#go-button:active { background: inherit !important; }
+
 </style>
 
 <link rel="stylesheet" href="public/themes/clayium-themes.css">
+
+<style id="flat-overrides">
+@scope (:root[data-theme="7"]) {
+/* Flat pass: Segoe UI throughout; remove all outlines and Aero effects. */
+:root {
+    --c-desktop: #f1f3f4 !important;
+    --c-toolbar-bg: #f1f3f4 !important;
+    --c-toolbar-border-top: transparent !important;
+    --c-toolbar-border-bottom: transparent !important;
+    --c-address-bg: #e8eaed !important;
+    --c-address-bd: 1px solid transparent !important;
+    --c-address-shadow: none !important;
+    --c-address-focus-bd: 1px solid #dadce0 !important;
+    --c-address-focus-shadow: none !important;
+    --c-tabbar-bg: #dee1e6 !important;
+    --c-bookbar-bg: #f1f3f4 !important;
+    --c-bookbar-bd: 0 solid transparent !important;
+    --c-panel-bg: #ffffff !important;
+    --c-panel-bd: 1px solid #dadce0 !important;
+    --c-menu-bg: #ffffff !important;
+    --c-menu-bd: 1px solid #dadce0 !important;
+    --c-menu-shadow: none !important;
+    --c-menu-gutter-bg: transparent !important;
+    --c-menu-h: #f1f3f4 !important;
+    --c-menu-h-fg: #202124 !important;
+    --c-menu-h-bd: 0 solid transparent !important;
+}
+html, body {
+    background: #f1f3f4 !important;
+    background-image: none !important;
+}
+.window.glass {
+    background: #ffffff !important;
+    border: 1px solid #dadce0 !important;
+    box-shadow: none !important;
+}
+.window.glass::before,
+.window.glass::after {
+    display: none !important;
+    content: none !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+}
+#browser, #browser > .window-body,
+#toolbar, #bookmark-bar, #tab-menu,
+#panel, #modal, .context-menu {
+    box-shadow: none !important;
+    background-image: none !important;
+}
+#toolbar, #bookmark-bar {
+    border-top: 0 !important;
+    border-bottom: 0 !important;
+}
+#address-form,
+#address-form:hover,
+#address-form:focus-within {
+    background: #e8eaed !important;
+    border-color: transparent !important;
+    box-shadow: none !important;
+}
+#address-form:focus-within {
+    background: #ffffff !important;
+}
+#tab-menu button[role="tab"]:hover:not(.active),
+#tab-menu button[role="tab"]:focus,
+#tab-menu button[role="tab"]:focus-visible,
+.context-menu li button:hover,
+.context-menu li button:focus,
+.context-menu li button:focus-visible {
+    background: #f1f3f4 !important;
+    color: #202124 !important;
+    border-color: transparent !important;
+    box-shadow: none !important;
+}
+.panel-item:hover,
+.site-button:hover {
+    background: #f1f3f4 !important;
+    box-shadow: none !important;
+}
+#panel, #modal, .context-menu {
+    border-color: #dadce0 !important;
+    box-shadow: none !important;
+}
+*, *::before, *::after {
+    outline: 0 !important;
+    -webkit-tap-highlight-color: transparent !important;
+}
+*:focus, *:focus-visible, *:focus-within {
+    outline: 0 !important;
+    box-shadow: none !important;
+}
+
+/* Search/address bar buttons: no outlines, borders, or focus rings in any state. */
+#address-form button,
+#address-form button:hover,
+#address-form button:active,
+#address-form button:focus,
+#address-form button:focus-visible,
+#address-form button:focus-within {
+    outline: none !important;
+    border: 0 !important;
+    box-shadow: none !important;
+}
+
+}
+</style>
+
 
 <script>
 /* The look of the window is chosen before anything is drawn, so it
@@ -1338,6 +1791,86 @@ body {
     document.getElementById("theme-base").setAttribute("href", bases[theme]);
 })();
 </script>
+
+
+<style id="search-button-size-fix">
+/* Flat circular search button: same surface as the address field, no bevel. */
+#address-form > #go-button {
+    font-family: "Segoe UI", "SegoeUI", "Noto Sans", sans-serif !important;
+    appearance: none !important;
+    -webkit-appearance: none !important;
+    box-sizing: border-box !important;
+    display: inline-flex !important;
+    flex: 0 0 32px !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 32px !important;
+    min-width: 32px !important;
+    max-width: 32px !important;
+    height: 32px !important;
+    min-height: 32px !important;
+    max-height: 32px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    border-radius: 50% !important;
+    background: transparent !important;
+    color: #315b7e !important;
+    box-shadow: none !important;
+    outline: none !important;
+    line-height: 1 !important;
+    position: relative !important;
+    overflow: hidden !important;
+    cursor: pointer !important;
+}
+#address-form > #go-button::before,
+#address-form > #go-button::after {
+    content: none !important;
+    display: none !important;
+}
+#address-form > #go-button:hover {
+    border: 0 !important;
+    background: #e8eef4 !important;
+    box-shadow: none !important;
+}
+#address-form > #go-button:active {
+    background: #dce5ed !important;
+    box-shadow: none !important;
+}
+#address-form > #go-button:focus,
+#address-form > #go-button:focus-visible {
+    border: 0 !important;
+    outline: none !important;
+    box-shadow: none !important;
+}
+#address-form > #go-button svg {
+    display: block !important;
+    flex: 0 0 18px !important;
+    width: 18px !important;
+    min-width: 18px !important;
+    height: 18px !important;
+    min-height: 18px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    fill: none !important;
+    stroke: currentColor !important;
+    stroke-width: 2 !important;
+    stroke-linecap: round !important;
+    stroke-linejoin: round !important;
+    pointer-events: none !important;
+}
+@media (max-width: 600px) {
+    #address-form > #go-button {
+        flex-basis: 30px !important;
+        width: 30px !important;
+        min-width: 30px !important;
+        max-width: 30px !important;
+        height: 30px !important;
+        min-height: 30px !important;
+        max-height: 30px !important;
+    }
+}
+</style>
 
 </head>
 
@@ -1442,7 +1975,12 @@ body {
 
                 </button>
 
-                <button type="submit" id="go-button">Go</button>
+                <button type="submit" id="go-button" title="Go" aria-label="Go">
+                    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                        <circle cx="10.8" cy="10.8" r="6.3"></circle>
+                        <path d="m15.5 15.5 4.2 4.2"></path>
+                    </svg>
+                </button>
 
             </form>
 
@@ -5463,7 +6001,7 @@ function showMainMenu() {
                 <p>An Chromium-like interface built using HTML.</p>
                 <p>Includes Incognito tab mode for secure browsing.</p>
                 <p>Colorful web. On your way.</p>
-                <p>Copyright © July 2026 Clayium</p>
+                <p>Copyright © November 17, 2026 Clayium</p>
                 <p>
                     <small>
                         This is running on your web browser. 
@@ -5854,6 +6392,17 @@ document.addEventListener("keydown", event => {
 
 function renderDocument(tab, html) {
     tab.usesSrcdoc = true;
+
+    /* Clayium's own tool pages use the same Segoe UI typography as the
+       browser chrome, without changing the appearance of visited sites. */
+    if (isInternalURL(tab.url)) {
+        const fontStyle = '<style id="clayium-font-family">html,body,body *{font-family:"Segoe UI",Tahoma,Arial,sans-serif!important}</style>';
+        if (/<head[^>]*>/i.test(html)) {
+            html = html.replace(/<head[^>]*>/i, match => match + fontStyle);
+        } else {
+            html = fontStyle + html;
+        }
+    }
 
     tab.frame.setAttribute(
         "sandbox",
