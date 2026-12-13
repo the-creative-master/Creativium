@@ -21,6 +21,7 @@
     --line: #a7bed1;
     --text: #294a66;
     /* Font family extracted from 7.css --w7-font; no 7.css styles are loaded. */
+    --w7-font: 9pt "Segoe UI", "SegoeUI", "Noto Sans", sans-serif;
     --w7-font-family: "Segoe UI", "SegoeUI", "Noto Sans", sans-serif;
 }
 
@@ -2201,7 +2202,7 @@ button:not(.title-bar-controls button):focus-visible {
 <style id="search-button-size-fix">
 /* Flat circular search button: same surface as the address field, no bevel. */
 #address-form > #go-button {
-    font-family: "Segoe UI", "SegoeUI", "Noto Sans", sans-serif !important;
+    font-family: var(--w7-font-family) !important;
     appearance: none !important;
     -webkit-appearance: none !important;
     box-sizing: border-box !important;
@@ -2348,7 +2349,7 @@ html[data-theme="11"] #modal .menu-button-list button {
 /* Use Segoe UI in the browser's main search/address field. */
 #address,
 #tab-search-inline {
-    font-family: "Segoe UI", "SegoeUI", sans-serif !important;
+    font-family: var(--w7-font-family) !important;
 }
 </style>
 </head>
@@ -7040,7 +7041,7 @@ function renderDocument(tab, html) {
     /* Clayium's own tool pages use the same Segoe UI typography as the
        browser chrome, without changing the appearance of visited sites. */
     if (isInternalURL(tab.url)) {
-        const fontStyle = '<style id="clayium-font-family">html,body,body *{font-family:"Segoe UI",Tahoma,Arial,sans-serif!important}</style>';
+        const fontStyle = '<style id="clayium-font-family">html,body,body *{font-family:var(--w7-font-family)!important}</style>';
         if (/<head[^>]*>/i.test(html)) {
             html = html.replace(/<head[^>]*>/i, match => match + fontStyle);
         } else {
@@ -7156,7 +7157,7 @@ body {
     padding: 24px 16px;
     background: radial-gradient(ellipse at 50% 0%, #eaf4fd 0%, #ffffff 62%);
     color: #294a66;
-    font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+    font-family: var(--w7-font-family);
 }
 
 body.private {
