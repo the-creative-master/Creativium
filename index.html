@@ -1490,6 +1490,16 @@ body {
     background: #e1e9f2 !important;
 }
 
+/* WINDOWS 11: remove the stacked gradient bands between browser rows. */
+:root[data-theme="11"] #tab-menu,
+:root[data-theme="11"] #toolbar,
+:root[data-theme="11"] #bookmark-bar {
+    background: #e8eff8 !important;
+    border-top: 0 !important;
+    border-bottom: 0 !important;
+    box-shadow: none !important;
+}
+
 /* CHROMEBOOK / CHROME TAB SEARCH CHEVRON */
 
 #tab-search-trigger {
