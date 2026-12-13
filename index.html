@@ -522,6 +522,46 @@ body {
     background: white;
 }
 
+/* SETTINGS CATEGORY BAR */
+
+#settings-nav {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 4px;
+    margin: 0 0 12px;
+    padding: 5px;
+    overflow-x: auto;
+    border: 1px solid #b7cadd;
+    border-radius: 5px;
+    background: linear-gradient(#edf5fc, #dceaf6);
+}
+
+#settings-nav button {
+    flex: 0 0 auto;
+    min-height: 29px;
+    padding: 4px 11px;
+    border: 1px solid transparent;
+    border-radius: 3px;
+    background: transparent;
+    color: #294a66;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+#settings-nav button:hover {
+    background: #eaf3fb;
+    border-color: #b5cadd;
+}
+
+#settings-nav button[aria-selected="true"] {
+    background: #fff;
+    border-color: #9eb9d1;
+    box-shadow: inset 0 -2px #4b91c8;
+    font-weight: 600;
+}
+
+.settings-section[hidden] { display: none !important; }
+
 /* PANELS */
 
 #overlay {
@@ -5194,7 +5234,16 @@ function showSettings() {
             Configure your Clayium browser.
          </p>
 
-         <section class="settings-section">
+         <nav id="settings-nav" aria-label="Settings categories" role="tablist">
+            <button type="button" role="tab" data-settings-tab="search" aria-selected="true">Search</button>
+            <button type="button" role="tab" data-settings-tab="network" aria-selected="false">Network</button>
+            <button type="button" role="tab" data-settings-tab="tabs" aria-selected="false">Tabs</button>
+            <button type="button" role="tab" data-settings-tab="experiments" aria-selected="false">Experiments</button>
+            <button type="button" role="tab" data-settings-tab="appearance" aria-selected="false">Appearance</button>
+            <button type="button" role="tab" data-settings-tab="data" aria-selected="false">Data</button>
+         </nav>
+
+         <section class="settings-section" data-settings-panel="search" role="tabpanel">
             <h4>Search</h4>
 
             <p class="settings-help">
@@ -5207,7 +5256,7 @@ function showSettings() {
             <button type="button" id="settings-engine">Choose the search engine</button>
          </section>
 
-         <section class="settings-section">
+         <section class="settings-section" data-settings-panel="network" role="tabpanel" hidden>
             <h4>Network</h4>
 
             <label for="wisp-url-setting">Wisp server URL</label>
@@ -5231,7 +5280,7 @@ function showSettings() {
             <p class="settings-help" id="wisp-test-result" hidden></p>
          </section>
 
-         <section class="settings-section">
+         <section class="settings-section" data-settings-panel="tabs" role="tabpanel" hidden>
             <h4>Tabs</h4>
 
             <p class="settings-help">
@@ -5247,7 +5296,7 @@ function showSettings() {
             </div>
          </section>
 
-         <section class="settings-section">
+         <section class="settings-section" data-settings-panel="experiments" role="tabpanel" hidden>
             <h4>Experiments</h4>
 
             <p class="settings-help">
@@ -5258,7 +5307,7 @@ function showSettings() {
             </p>
          </section>
 
-         <section class="settings-section">
+         <section class="settings-section" data-settings-panel="appearance" role="tabpanel" hidden>
             <h4>Appearance</h4>
 
             <label for="theme-setting">Look of the window</label>
@@ -5279,7 +5328,7 @@ function showSettings() {
             <p>Version: ${BROWSER_VERSION}</p>
          </section>
 
-         <section class="settings-section">
+         <section class="settings-section" data-settings-panel="data" role="tabpanel" hidden>
             <h4>Data Management</h4>
 
             <div class="panel-actions">
@@ -5307,6 +5356,20 @@ function showSettings() {
          </div>
          </form>`
     );
+
+    const settingsNav = $("settings-nav");
+    settingsNav.querySelectorAll("[data-settings-tab]").forEach(button => {
+        button.onclick = () => {
+            const selected = button.dataset.settingsTab;
+            settingsNav.querySelectorAll("[data-settings-tab]").forEach(tab => {
+                const active = tab === button;
+                tab.setAttribute("aria-selected", active ? "true" : "false");
+            });
+            document.querySelectorAll("#settings-form [data-settings-panel]").forEach(panel => {
+                panel.hidden = panel.dataset.settingsPanel !== selected;
+            });
+        };
+    });
 
     $("settings-split").onclick = startSplitPick;
 
