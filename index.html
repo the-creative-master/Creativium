@@ -1208,17 +1208,17 @@ body {
     width: 100%;
 }
 
-/* THE SEARCH FOR TABS: its button in the strip, and its list. */
+/* FLAT SEARCH-TABS ICON IN THE BOOKMARKS BAR */
 
-#tab-search {
+#bookmark-tab-search {
     display: inline-grid;
     place-items: center;
-    flex: 0 0 30px;
-    width: 30px;
-    min-width: 30px;
-    height: 30px;
-    min-height: 30px;
-    margin: 0 0 4px 3px;
+    flex: 0 0 28px;
+    width: 28px;
+    min-width: 28px;
+    height: 28px;
+    min-height: 28px;
+    margin-left: 3px;
     padding: 5px;
     border: 0 !important;
     border-radius: 0 !important;
@@ -1229,9 +1229,8 @@ body {
     cursor: pointer;
 }
 
-#tab-search:hover,
-#tab-search:focus,
-#tab-search:focus-visible {
+#bookmark-tab-search:hover,
+#bookmark-tab-search:focus-visible {
     border: 0 !important;
     outline: none !important;
     background: #dceaf6 !important;
@@ -1239,11 +1238,11 @@ body {
     box-shadow: none !important;
 }
 
-#tab-search:active {
+#bookmark-tab-search:active {
     background: #cbdff0 !important;
 }
 
-#tab-search svg {
+#bookmark-tab-search svg {
     display: block;
     width: 18px;
     height: 18px;
@@ -1252,11 +1251,6 @@ body {
     stroke-width: 1.8;
     stroke-linecap: round;
     stroke-linejoin: round;
-}
-
-:root.vertical-tabs #browser #tab-search {
-    width: 100%;
-    margin: 0 0 2px;
 }
 
 #tab-search-input {
@@ -4032,22 +4026,7 @@ function renderTabs() {
 
     menu.appendChild(add);
 
-    /* The search for open tabs has its place in the strip: at the end
-       of it, or at the top of the column. */
 
-    if (flagEnabled("clayium-tab-search-button")) {
-        const search = document.createElement("button");
-
-        search.id = "tab-search";
-        search.type = "button";
-        search.title = "Search tabs (Ctrl+Shift+A)";
-        search.setAttribute("aria-label", "Search tabs");
-        search.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 14h-.79l-.28-.27a6.5 6.5 0 1 0-.7.7l.27.28v.79l5 4.99L20.49 19zm-6 0A4.5 4.5 0 1 1 14 9.5 4.5 4.5 0 0 1 9.5 14"/></svg>';
-        search.onclick = showTabSearch;
-
-        if (flagEnabled("clayium-vertical-tabs")) menu.prepend(search);
-        else menu.appendChild(search);
-    }
 }
 
 function updateSplitViewUI() {
@@ -4724,6 +4703,21 @@ function renderBookmarks() {
 
         bar.appendChild(button);
     });
+
+    /* Keep tab search at the end of the bookmarks bar as a small,
+       plain magnifying-glass icon (not a search field or branded button). */
+    if (flagEnabled("clayium-tab-search-button")) {
+        const search = document.createElement("button");
+
+        search.id = "bookmark-tab-search";
+        search.type = "button";
+        search.title = "Search open tabs (Ctrl+Shift+A)";
+        search.setAttribute("aria-label", "Search open tabs");
+        search.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.3"></circle><path d="m15.5 15.5 4.2 4.2"></path></svg>';
+        search.onclick = showTabSearch;
+
+        bar.appendChild(search);
+    }
 
     refreshBookmarkStar();
 }
