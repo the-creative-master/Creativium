@@ -1,5 +1,8 @@
-
-const API = "https://YOUR-BACKEND-DOMAIN";
+/* Set ?api=https://your-backend.example to point at a separately hosted backend. */
+const configuredAPI = new URLSearchParams(location.search).get("api")
+    || window.CLAYIUM_PROXY_API
+    || location.origin;
+const API = String(configuredAPI).replace(/\/+$/, "");
 
 const address = document.getElementById("address");
 const viewer = document.getElementById("viewer");
@@ -14,13 +17,20 @@ let requestId = 0;
 
 async function checkServer() {
     try {
-        const response = await fetch(API + "/api/health");
-        if (!response.ok) throw new Error();
+        const response = await fetch(API + "/api/health", {
+            headers: { "Accept": "application/json" },
+            cache: "no-store"
+        });
+        if (!response.ok) throw new Error("Health check failed"); // Throw Error 
 
         const data = await response.json();
-        connection.textContent = "● " + data.status.toUpperCase();
+        connection.textContent = "● " + data.status.toUpperCase()
+            + " · " + (data.outbound_protocol || "HTTP/2");
+        connection.title = "Backend: " + API;
     } catch {
         connection.textContent = "● SERVER OFFLINE";
+        connection.title = "Could not reach " + API
+            + ". Configure the backend URL with ?api=https://your-backend.example";
     }
 }
 
@@ -29,7 +39,7 @@ function normalizeURL(value) {
 
     if (!url) throw new Error("Enter a website.");
 
-    if (!/^https:\/\//i.test(url)) {
+    if (!/^https?:\/\//i.test(url)) {
         url = "https://" + url;
     }
 
@@ -37,6 +47,12 @@ function normalizeURL(value) {
 
     if (parsed.protocol !== "https:") {
         throw new Error("HTTPS required.");
+    }
+    if (parsed.username || parsed.password) {
+        throw new Error("URLs containing credentials are not allowed.");
+    }
+    if (parsed.port && parsed.port !== "443") {
+        throw new Error("Only the standard HTTPS port is supported.");
     }
 
     return parsed.href;
@@ -66,34 +82,46 @@ async function navigate(addHistory = true) {
 
 async function fetchWebsite(url) {
     const id = ++requestId;
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 25000);
 
-    status.textContent = "CONNECTING...";
+    status.textContent = "CONNECTING · HTTP/2";
     current.textContent = url;
 
     viewer.replaceChildren();
 
     const loading = document.createElement("h2");
-    loading.textContent = "Loading...";
+    loading.textContent = "Loading over HTTP/2...";
     viewer.appendChild(loading);
 
     try {
         const response = await fetch(API + "/api/fetch", {
             method: "POST",
             headers: {
-                "Content-Type": "application/json"
+                "Content-Type": "application/json",
+                "Accept": "application/json"
             },
-            body: JSON.stringify({url})
+            body: JSON.stringify({url}),
+            signal: controller.signal
         });
 
-        const data = await response.json();
+        let data;
+        try {
+            data = await response.json();
+        } catch {
+            throw new Error("The proxy returned an invalid response.");
+        }
 
         if (id !== requestId) return;
 
         if (!response.ok) {
-            throw new Error(data.error || "Request failed.");
+            const protocol = data.negotiated_protocol
+                ? " (negotiated " + data.negotiated_protocol + ")"
+                : "";
+            throw new Error((data.error || "Request failed.") + protocol);
         }
 
-        status.textContent = "HTTP " + data.status;
+        status.textContent = data.http_version + " · HTTP " + data.status;
 
         const result = document.createElement("section");
         result.className = "result";
@@ -104,7 +132,8 @@ async function fetchWebsite(url) {
         const details = document.createElement("p");
         details.textContent =
             data.content_type + " · " +
-            data.size.toLocaleString() + " bytes";
+            data.size.toLocaleString() + " bytes · " +
+            data.http_version;
 
         const output = document.createElement("pre");
         output.textContent = data.content;
@@ -117,7 +146,11 @@ async function fetchWebsite(url) {
 
     } catch (error) {
         if (id !== requestId) return;
-        showError(error.message);
+        showError(error.name === "AbortError"
+            ? "The request timed out."
+            : error.message);
+    } finally {
+        clearTimeout(timeout);
     }
 }
 
@@ -164,16 +197,16 @@ function goHome() {
     address.value = "";
 
     status.textContent = "READY";
-    current.textContent = "Nova Proxy Home";
+    current.textContent = "Clayium HTTP/2 Proxy Home";
 
     const welcome = document.createElement("section");
     welcome.className = "welcome";
 
     const title = document.createElement("h1");
-    title.textContent = "Welcome to Nova.";
+    title.textContent = "Welcome to Clayium Proxy.";
 
     const description = document.createElement("p");
-    description.textContent = "Your server-powered web fetcher.";
+    description.textContent = "Secure server-side website fetcher using required upstream HTTP/2.";
 
     welcome.append(title, description);
     viewer.replaceChildren(welcome);
@@ -197,3 +230,4 @@ address.addEventListener("keydown", event => {
 });
 
 checkServer();
+updateButtons();
