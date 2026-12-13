@@ -6810,11 +6810,7 @@ document.addEventListener("keydown", event => {
         return;
     }
 
-    if (event.ctrlKey && !event.shiftKey && lower === "f") {
-        event.preventDefault();
-        showFindPanel();
-        return;
-    }
+    /* Ctrl+F is left to the browser's native Find-in-page command. */
 
     if (event.ctrlKey && !event.shiftKey && lower === "p") {
         event.preventDefault();
