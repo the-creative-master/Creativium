@@ -1221,7 +1221,22 @@ body {
 }
 #tab-search-inline:focus { border-color: #8aa9c7; }
 
-:root[data-theme="11"] #browser > .title-bar { display: none !important; }
+:root[data-theme="11"] #browser > .title-bar {
+    display: flex !important;
+    align-items: center;
+    justify-content: space-between;
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 36px;
+    height: 36px;
+    padding: 0 0 0 12px;
+    margin: 0;
+    border: 0;
+    border-radius: 0;
+    background: #f3f3f3 !important;
+    color: #1a1a1a !important;
+    box-shadow: none !important;
+}
 :root[data-theme="11"] #toolbar {
     display: flex;
     flex-wrap: nowrap;
@@ -1251,16 +1266,16 @@ body {
     display: flex;
     align-items: stretch;
     flex: 0 0 auto;
-    height: 38px;
-    margin-left: 4px;
+    height: 36px;
+    margin-left: auto;
     gap: 0;
 }
 :root[data-theme="11"] #address-form > .title-bar-controls button {
     flex: 0 0 46px;
     width: 46px !important;
     min-width: 46px !important;
-    height: 38px !important;
-    min-height: 38px !important;
+    height: 36px !important;
+    min-height: 36px !important;
     margin: 0;
     padding: 0;
     border: 0 !important;
@@ -1282,7 +1297,7 @@ body {
         min-width: 34px !important;
     }
     :root[data-theme="11"] #address-form > .title-bar-controls {
-        margin-left: 0;
+        margin-left: auto;
     }
 }
 
@@ -1368,6 +1383,19 @@ body {
     }
 }
 
+
+:root[data-theme="11"] #browser > .title-bar .title-bar-text {
+    display: flex;
+    align-items: center;
+    min-width: 0;
+    font: 12px "Segoe UI Variable Text", "Segoe UI", sans-serif;
+    color: #444;
+}
+:root[data-theme="11"] #browser > .title-bar .clayium-window-icon {
+    width: 16px;
+    height: 16px;
+    margin-right: 8px;
+}
 /* CHROMEBOOK / CHROME TAB SEARCH CHEVRON */
 
 #tab-search-trigger {
@@ -2838,17 +2866,13 @@ function applyTheme(id) {
     document.documentElement.setAttribute("data-theme", theme.id);
 
     const windowControls = document.querySelector("#browser > .title-bar .title-bar-controls, #address-form > .title-bar-controls");
-    const addressForm = $("address-form");
     const titleBar = document.querySelector("#browser > .title-bar");
-    if (windowControls && addressForm && titleBar) {
+    if (windowControls && titleBar) {
         windowControls.querySelectorAll("button").forEach(button => {
             button.type = "button";
         });
-        if (theme.id === "11") {
-            addressForm.appendChild(windowControls);
-        } else {
-            titleBar.appendChild(windowControls);
-        }
+        /* Caption controls stay in the top window title bar for every theme. */
+        titleBar.appendChild(windowControls);
     }
 
     save(THEME_KEY, theme.id);
