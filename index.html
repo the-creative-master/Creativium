@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#b7d6ef">
-<title>Clayium 160.0.1212.0003</title>
+<title>Clayium 162.4.1373.4954</title>
 
 <script src="public/scramjet/scramjet.js"></script>
 <script src="public/scramjet/controller.api.js"></script>
@@ -2341,6 +2341,14 @@ html[data-theme="11"] #modal .menu-button-list button {
     border-radius: 0 !important;
 }
 </style>
+
+<style id="segoe-ui-address-bar">
+/* Use Segoe UI in the browser's main search/address field. */
+#address,
+#tab-search-inline {
+    font-family: "Segoe UI", "SegoeUI", sans-serif !important;
+}
+</style>
 </head>
 
 <body>
@@ -2352,7 +2360,7 @@ html[data-theme="11"] #modal .menu-button-list button {
             <img class="clayium-window-icon"
                  src="https://i.postimg.cc/CRgv1Nmd/image.png"
                  alt="Clayium">
-            <span id="window-version">Clayium 160.0.1212.0003</span>
+            <span id="window-version">Clayium 162.4.1373.4954</span>
         </div>
 
         <div class="title-bar-controls">
@@ -2621,7 +2629,7 @@ html[data-theme="11"] #modal .menu-button-list button {
             <button type="button" id="zoom-in" title="Zoom in (Ctrl++)" aria-label="Zoom in">+</button>
         </div>
 
-        <p class="status-bar-field" id="status-version">Clayium 160.0.1212.0003</p>
+        <p class="status-bar-field" id="status-version">Clayium 162.4.1373.4954</p>
 
         <p class="status-bar-field" id="status-clock" hidden></p>
     </div>
@@ -2644,7 +2652,7 @@ html[data-theme="11"] #modal .menu-button-list button {
              src="https://i.postimg.cc/CRgv1Nmd/image.png"
              alt="Clayium">
 
-        <p class="closed-kicker" id="closed-version">Clayium 160.0.1212.0003</p>
+        <p class="closed-kicker" id="closed-version">Clayium 162.4.1373.4954</p>
         <h2 class="closed-title">Clayium is closed.</h2>
         <p class="closed-text" id="closed-text">It's now safe to turn off your computer.</p>
 
@@ -2673,7 +2681,7 @@ html[data-theme="11"] #modal .menu-button-list button {
 
 const $ = id => document.getElementById(id);
 
-const BROWSER_VERSION = "160.0.1212.0003";
+const BROWSER_VERSION = "162.4.1373.4954";
 
 /* The name of this release inside the code. It is not shown anywhere:
    the window, the pages and the status bar only ever say the version. */
@@ -6593,7 +6601,7 @@ function showMainMenu() {
                 <p>An Chromium-like interface built using HTML.</p>
                 <p>Includes Incognito tab mode for secure browsing.</p>
                 <p>Colorful web. On your way.</p>
-                <p>Copyright © November 17, 2026 Clayium</p>
+                <p>Copyright © December 12, 2026 Clayium</p>
                 <p>
                     <small>
                         This is running on your web browser. 
@@ -11115,7 +11123,7 @@ ${rows}
 
 const RELEASE_NOTES = [
     {
-        version: "160.0.1212.0003",
+        version: "162.4.1373.4954",
         date: "December 2026",
         changes: [
             "The keyboard is captured in full screen (Chrome and Edge): every shortcut works there, even the keys the browser otherwise keeps for itself, such as Ctrl+T, Ctrl+W, Ctrl+Shift+T and Ctrl+L. Press F11 or choose Fullscreen in the menu; press F11 or hold Esc to leave. It is the experiment \"Capture the keyboard in full screen\".",
