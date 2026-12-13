@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#b7d6ef">
-<title>Clayium 151.5.1209.0003</title>
+<title>Clayium 162.4.1373.4954</title>
 
 <script src="public/scramjet/scramjet.js"></script>
 <script src="public/scramjet/controller.api.js"></script>
@@ -20,6 +20,9 @@
     --blue: #387fb9;
     --line: #a7bed1;
     --text: #294a66;
+    /* Font family extracted from 7.css --w7-font; no 7.css styles are loaded. */
+    --w7-font: 9pt "Segoe UI", "SegoeUI", "Noto Sans", sans-serif;
+    --w7-font-family: "Segoe UI", "SegoeUI", "Noto Sans", sans-serif;
 }
 
 * { box-sizing: border-box; }
@@ -31,8 +34,13 @@ html, body {
     overflow: hidden;
 }
 
+/* Use only the font-family value from 7.css; no 7.css visual rules are imported. */
+html, body, body * {
+    font-family: var(--w7-font-family) !important;
+}
+
 body {
-    font-family: "Segoe UI", Arial, sans-serif;
+    font-family: var(--w7-font-family);
     background:
         radial-gradient(ellipse at 15% 0%, #e4f3ff, transparent 48%),
         linear-gradient(135deg, #b3d5ed, #7298bd);
@@ -516,6 +524,94 @@ body {
     border: 0 !important;
     background: white;
 }
+
+/* SETTINGS CATEGORY BAR */
+
+#settings-nav {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 4px;
+    margin: 0 0 12px;
+    padding: 5px;
+    overflow-x: auto;
+    border: 1px solid #b7cadd;
+    border-radius: 5px;
+    background: linear-gradient(#edf5fc, #dceaf6);
+}
+
+#settings-nav button {
+    flex: 0 0 auto;
+    min-height: 29px;
+    padding: 4px 11px;
+    border: 1px solid transparent;
+    border-radius: 3px;
+    background: transparent;
+    color: #294a66;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+#settings-nav button:hover {
+    background: #eaf3fb;
+    border-color: #b5cadd;
+}
+
+#settings-nav button[aria-selected="true"] {
+    background: #fff;
+    border-color: #9eb9d1;
+    box-shadow: inset 0 -2px #4b91c8;
+    font-weight: 600;
+}
+
+#settings-nav .settings-search-toggle {
+    display: inline-grid;
+    place-items: center;
+    flex: 0 0 30px;
+    width: 30px;
+    min-width: 30px;
+    height: 30px;
+    min-height: 30px;
+    margin-left: auto;
+    padding: 5px;
+    border: 1px solid #a9bfd3;
+    border-radius: 3px;
+    background: #f8fbfe;
+}
+
+#settings-nav .settings-search-toggle:hover,
+#settings-nav .settings-search-toggle[aria-expanded="true"] {
+    background: #e3eff9;
+    border-color: #7fa8ca;
+}
+
+.settings-search-toggle svg {
+    width: 18px;
+    height: 18px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+}
+
+#settings-nav .settings-search-input {
+    flex: 1 1 125px;
+    width: 125px;
+    min-width: 90px;
+    height: 30px;
+    min-height: 30px;
+    padding: 4px 7px;
+    border: 1px solid #9eb9d1;
+    border-radius: 3px;
+    background: #fff;
+    color: #294a66;
+    outline: none;
+}
+
+#settings-nav .settings-search-input:focus {
+    border-color: #4b91c8;
+}
+
+.settings-section[hidden] { display: none !important; }
 
 /* PANELS */
 
@@ -1067,7 +1163,476 @@ body {
     font-size: 10px;
 }
 
+/* TABS IN A COLUMN (clayium://flags): the strip stands down the left
+   of the window and the rest of the body moves aside for it. The
+   strip is placed against the body, so the toolbar, the bookmarks bar
+   and the page keep their order beside it. */
+
+:root.vertical-tabs #browser > .window-body {
+    position: relative !important;
+    padding-left: 220px !important;
+}
+
+:root.vertical-tabs #browser #tab-menu {
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 220px;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    gap: 3px;
+    padding: 6px 6px 0;
+    overflow-x: hidden;
+    overflow-y: auto;
+    border-right: 1px solid rgba(0, 0, 0, 0.15);
+}
+
+:root.vertical-tabs #browser #tab-menu button[role="tab"] {
+    flex: 0 0 auto;
+    width: 100%;
+    min-width: 0;
+    max-width: none;
+}
+
+/* A pinned tab keeps to its icon, as a small square at the top. */
+
+:root.vertical-tabs #browser #tab-menu button[role="tab"].pinned {
+    flex: 0 0 auto;
+    width: 36px;
+    min-width: 36px;
+    max-width: 36px;
+    align-self: flex-start;
+}
+
+:root.vertical-tabs #browser #new-tab {
+    flex: 0 0 auto;
+    width: 100%;
+}
+
+/* Restore the earlier tab-search behavior. */
+#tab-search-inline {
+    display: inline-flex; flex: 0 0 0; width: 0; min-width: 0; height: 32px;
+    box-sizing: border-box; padding: 0; border: 0; border-radius: 18px;
+    outline: none; background: #fff; color: #202124; opacity: 0;
+    overflow: hidden; transition: width .16s ease, opacity .16s ease, padding .16s ease;
+}
+#tab-search-inline.open {
+    flex: 0 0 190px; width: 190px; padding: 0 12px; opacity: 1;
+    border: 1px solid #c7d2df;
+}
+#tab-search-inline:focus { border-color: #8aa9c7; }
+
+:root[data-theme="10"],
+:root[data-theme="11"] #browser > .title-bar {
+    display: flex !important;
+    align-items: center;
+    justify-content: space-between;
+    box-sizing: border-box;
+    position: relative;
+    width: 100%;
+    min-height: 36px;
+    height: 36px;
+    padding: 0 0 0 12px;
+    margin: 0;
+    border: 0;
+    border-radius: 0;
+    background: #f3f3f3 !important;
+    color: #1a1a1a !important;
+    box-shadow: none !important;
+}
+:root[data-theme="10"],
+:root[data-theme="11"] #toolbar {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    min-width: 0;
+    gap: 6px;
+    background: #f3f3f3;
+}
+:root[data-theme="10"],
+:root[data-theme="11"] #address-form {
+    display: flex;
+    flex: 1 1 auto;
+    min-width: 0;
+    height: 40px;
+    gap: 6px;
+    padding: 0 0 0 12px;
+    border-radius: 10px;
+    background: #fff;
+    border: 1px solid #d6d6d6;
+    box-shadow: none;
+    overflow: hidden;
+}
+:root[data-theme="10"],
+:root[data-theme="11"] #address-form:focus-within {
+    border-color: #0067c0;
+    box-shadow: 0 0 0 1px #0067c0;
+}
+:root[data-theme="10"],
+:root[data-theme="11"] #browser > .title-bar > .title-bar-controls {
+    display: flex;
+    align-items: stretch;
+    flex: 0 0 auto;
+    height: 36px;
+    margin-left: auto;
+    gap: 0;
+}
+:root[data-theme="10"],
+:root[data-theme="11"] #browser > .title-bar > .title-bar-controls button {
+    flex: 0 0 46px;
+    width: 46px !important;
+    min-width: 46px !important;
+    height: 36px !important;
+    min-height: 36px !important;
+    margin: 0;
+    padding: 0;
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    background: transparent !important;
+}
+:root[data-theme="10"],
+:root[data-theme="11"] #browser > .title-bar > .title-bar-controls button:hover {
+    background: #e5e5e5 !important;
+}
+:root[data-theme="10"],
+:root[data-theme="11"] #browser > .title-bar > .title-bar-controls button#close-app:hover {
+    background: #c42b1c !important;
+    color: #fff !important;
+}
+@media (max-width: 620px) {
+    :root[data-theme="10"],
+:root[data-theme="11"] #browser > .title-bar > .title-bar-controls button {
+        flex-basis: 34px;
+        width: 34px !important;
+        min-width: 34px !important;
+    }
+    :root[data-theme="10"],
+:root[data-theme="11"] #browser > .title-bar > .title-bar-controls {
+        margin-left: auto;
+    }
+}
+
+/* Windows 11 browser chrome: replace the legacy blue gradients with
+   the neutral surfaces, rounded fields and caption controls of Windows 11. */
+:root[data-theme="10"],
+:root[data-theme="11"] body { background: #f3f3f3 !important; color: #1a1a1a; }
+:root[data-theme="10"],
+:root[data-theme="11"] #browser {
+    border: 0 !important; border-radius: 0 !important;
+    background: #f3f3f3 !important; box-shadow: none !important;
+}
+:root[data-theme="10"],
+:root[data-theme="11"] #tab-menu {
+    min-height: 42px; align-items: center; gap: 4px;
+    padding: 5px 10px 0; background: #f3f3f3 !important; border: 0 !important;
+}
+:root[data-theme="10"],
+:root[data-theme="11"] #tab-menu button[role="tab"] {
+    min-height: 34px; padding: 0 12px; border: 1px solid transparent;
+    border-radius: 8px 8px 0 0; background: transparent; color: #333; box-shadow: none;
+}
+:root[data-theme="10"],
+:root[data-theme="11"] #tab-menu button[role="tab"]:hover { background: #e9e9e9; }
+:root[data-theme="10"],
+:root[data-theme="11"] #tab-menu button[role="tab"].active,
+:root[data-theme="10"],
+:root[data-theme="11"] #tab-menu button[role="tab"][aria-selected="true"] {
+    background: #fff; border-color: #e5e5e5; color: #1a1a1a;
+}
+:root[data-theme="10"],
+:root[data-theme="11"] #toolbar {
+    gap: 6px; padding: 6px 10px; background: #f3f3f3 !important; border: 0 !important;
+}
+:root[data-theme="10"],
+:root[data-theme="11"] #toolbar .icon-button {
+    border: 1px solid transparent; border-radius: 6px;
+    background: transparent; color: #333; box-shadow: none;
+}
+:root[data-theme="10"],
+:root[data-theme="11"] #toolbar .icon-button:hover { background: #e5e5e5; }
+:root[data-theme="10"],
+:root[data-theme="11"] #address-form {
+    height: 40px; border: 1px solid #d1d1d1; border-radius: 9px;
+    background: #fff; box-shadow: none;
+}
+:root[data-theme="10"],
+:root[data-theme="11"] #address {
+    color: #1a1a1a;
+    font: 14px "Segoe UI Variable Text", "Segoe UI", "SegoeUI", sans-serif !important;
+}
+:root[data-theme="10"],
+:root[data-theme="11"] #browser > .title-bar > .title-bar-controls {
+    position: relative; z-index: 2; display: flex !important;
+    flex: 0 0 auto; height: 38px; margin-left: 4px; background: transparent;
+}
+:root[data-theme="10"],
+:root[data-theme="11"] #browser > .title-bar > .title-bar-controls button {
+    position: relative; display: block !important; flex: 0 0 46px;
+    width: 46px !important; min-width: 46px !important; max-width: 46px !important;
+    height: 38px !important; min-height: 38px !important; padding: 0 !important;
+    border: 0 !important; border-radius: 0 !important;
+    background: transparent !important; color: #1a1a1a !important;
+    box-shadow: none !important; cursor: default;
+}
+:root[data-theme="10"],
+:root[data-theme="11"] #browser > .title-bar > .title-bar-controls button::before,
+:root[data-theme="10"],
+:root[data-theme="11"] #browser > .title-bar > .title-bar-controls button::after {
+    content: ""; position: absolute; left: 50%; top: 50%; box-sizing: border-box;
+}
+:root[data-theme="10"],
+:root[data-theme="11"] #browser > .title-bar > .title-bar-controls button[aria-label="Minimize"]::before {
+    width: 10px; height: 1px; margin: 0 0 0 -5px; background: currentColor;
+}
+:root[data-theme="10"],
+:root[data-theme="11"] #browser > .title-bar > .title-bar-controls button[aria-label="Maximize"]::before {
+    width: 10px; height: 9px; margin: -4px 0 0 -5px; border: 1px solid currentColor;
+}
+:root[data-theme="10"],
+:root[data-theme="11"] #browser > .title-bar > .title-bar-controls button[aria-label="Close"]::before,
+:root[data-theme="10"],
+:root[data-theme="11"] #browser > .title-bar > .title-bar-controls button[aria-label="Close"]::after {
+    width: 12px; height: 1px; margin: -0.5px 0 0 -6px; background: currentColor;
+}
+:root[data-theme="10"],
+:root[data-theme="11"] #browser > .title-bar > .title-bar-controls button[aria-label="Close"]::before { transform: rotate(45deg); }
+:root[data-theme="10"],
+:root[data-theme="11"] #browser > .title-bar > .title-bar-controls button[aria-label="Close"]::after { transform: rotate(-45deg); }
+:root[data-theme="10"],
+:root[data-theme="11"] #browser > .title-bar > .title-bar-controls button:hover { background: #e5e5e5 !important; }
+:root[data-theme="10"],
+:root[data-theme="11"] #browser > .title-bar > .title-bar-controls button#close-app:hover {
+    background: #c42b1c !important; color: #fff !important;
+}
+:root[data-theme="10"],
+:root[data-theme="11"] #bookmark-bar {
+    background: #f3f3f3 !important; border-bottom: 1px solid #e5e5e5 !important;
+}
+:root[data-theme="10"],
+:root[data-theme="11"] #bookmark-star,
+:root[data-theme="10"],
+:root[data-theme="11"] #bookmark-list-button { border-radius: 6px; }
+:root[data-theme="10"],
+:root[data-theme="11"] #browser > .status-bar {
+    background: #f3f3f3; border-top: 1px solid #e5e5e5;
+}
+@media (max-width: 620px) {
+    :root[data-theme="10"],
+:root[data-theme="11"] #browser > .title-bar > .title-bar-controls button {
+        flex-basis: 34px; width: 34px !important; min-width: 34px !important; max-width: 34px !important;
+    }
+}
+
+
+:root[data-theme="10"],
+:root[data-theme="11"] #browser > .title-bar .title-bar-text {
+    display: flex;
+    align-items: center;
+    min-width: 0;
+    font: 12px "Segoe UI Variable Text", "Segoe UI", sans-serif;
+    color: #444;
+}
+:root[data-theme="10"],
+:root[data-theme="11"] #browser > .title-bar .clayium-window-icon {
+    width: 16px;
+    height: 16px;
+    margin-right: 8px;
+}
+
+/* WINDOWS 11: its own Fluent-inspired look. Windows 10 keeps the
+   earlier neutral treatment above; this theme uses cooler blue-tinted
+   surfaces, softer tab shapes and the Windows 11 accent. */
+:root[data-theme="11"] body { background: #eaf1f9 !important; color: #202a36; }
+:root[data-theme="11"] #browser { background: #f7f9fc !important; }
+:root[data-theme="11"] #browser > .title-bar {
+    background: #e8eff8 !important; color: #202a36 !important;
+}
+:root[data-theme="11"] #browser > .title-bar .title-bar-text { color: #26384b; }
+:root[data-theme="11"] #tab-menu,
+:root[data-theme="11"] #toolbar { background: #edf3fa !important; }
+:root[data-theme="11"] #tab-menu button[role="tab"] {
+    border-radius: 9px 9px 0 0; color: #33465a;
+}
+:root[data-theme="11"] #tab-menu button[role="tab"]:hover { background: #e0eaf6; }
+:root[data-theme="11"] #tab-menu button[role="tab"].active,
+:root[data-theme="11"] #tab-menu button[role="tab"][aria-selected="true"] {
+    background: #fff; border-color: #d7e3f1; color: #172b40;
+}
+:root[data-theme="11"] #toolbar .icon-button { color: #334b63; }
+:root[data-theme="11"] #toolbar .icon-button:hover { background: #dce8f7; }
+:root[data-theme="11"] #address-form {
+    border: 1px solid #c5d5e8; border-radius: 12px; background: #fff;
+}
+:root[data-theme="11"] #address-form:focus-within {
+    border-color: #0067c0; box-shadow: 0 0 0 1px #0067c0;
+}
+:root[data-theme="11"] #address { color: #202a36; }
+:root[data-theme="11"] #browser > .title-bar > .title-bar-controls button:hover {
+    background: #dce8f7 !important;
+}
+:root[data-theme="11"] #browser > .title-bar > .title-bar-controls button#close-app:hover {
+    background: #c42b1c !important; color: #fff !important;
+}
+:root[data-theme="11"] #bookmark-bar { background: #edf3fa !important; }
+:root[data-theme="11"] #browser > .status-bar { background: #edf3fa; }
+:root[data-theme="11"] #settings-nav { background: #edf3fa; border-color: #d4e1ef; }
+:root[data-theme="11"] #settings-nav button { color: #26384b; }
+:root[data-theme="11"] #settings-nav button[aria-selected="true"] {
+    border-color: #c5d8ed; box-shadow: inset 0 -2px #0067c0;
+}
+
+
+/* Slightly deepen the top title bar behind the Clayium version label. */
+:root[data-theme="10"] #browser > .title-bar {
+    background: #e9e9e9 !important;
+}
+:root[data-theme="11"] #browser > .title-bar {
+    background: #e1e9f2 !important;
+}
+
+/* WINDOWS 11: remove the stacked gradient bands between browser rows. */
+:root[data-theme="11"] #tab-menu,
+:root[data-theme="11"] #toolbar,
+:root[data-theme="11"] #bookmark-bar {
+    background: #e8eff8 !important;
+    border-top: 0 !important;
+    border-bottom: 0 !important;
+    box-shadow: none !important;
+}
+
+/* CHROMEBOOK / CHROME TAB SEARCH CHEVRON */
+
+#tab-search-trigger {
+    display: inline-grid;
+    place-items: center;
+    flex: 0 0 32px;
+    width: 32px;
+    min-width: 32px;
+    height: 32px;
+    min-height: 32px;
+    margin: 0 3px 2px 0;
+    padding: 0;
+    border: 0 !important;
+    border-radius: 50% !important;
+    outline: none !important;
+    background: transparent !important;
+    color: #5f6368;
+    box-shadow: none !important;
+    cursor: pointer;
+}
+
+#tab-search-trigger:hover,
+#tab-search-trigger:focus-visible {
+    background: #dce5f1 !important;
+    color: #202124;
+}
+
+#tab-search-trigger:active {
+    background: #d2deec !important;
+}
+
+#tab-search-trigger svg {
+    display: block;
+    width: 20px;
+    height: 20px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+#tab-search-input {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.tab-search-list {
+    max-height: 320px;
+    margin: 8px 0 0;
+    padding: 0;
+    overflow-y: auto;
+    list-style: none;
+}
+
+.tab-search-list button {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    padding: 8px 10px;
+    border: 0;
+    border-radius: 6px;
+    background: none;
+    color: inherit;
+    text-align: left;
+    cursor: pointer;
+}
+
+.tab-search-list button:hover,
+.tab-search-list button:focus-visible,
+.tab-search-list button.active {
+    background: rgba(26, 115, 232, 0.14);
+}
+
+.tab-search-list img {
+    flex: 0 0 auto;
+    width: 16px;
+    height: 16px;
+}
+
+.tab-search-list .title {
+    flex: 0 1 auto;
+    min-width: 0;
+    overflow: hidden;
+    font-weight: 600;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.tab-search-list small {
+    flex: 1 1 0;
+    min-width: 0;
+    overflow: hidden;
+    color: #5f6368;
+    font-size: 12px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.tab-search-empty {
+    color: #5f6368;
+}
+
+/* CLEAR BROWSING DATA: one row for each kind. */
+
+#clear-data p {
+    margin-top: 0;
+}
+
+.clear-kind {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 8px 0;
+}
+
+.clear-kind label {
+    cursor: pointer;
+}
+
 @media(max-width:760px) {
+    :root.vertical-tabs #browser > .window-body {
+        padding-left: 160px !important;
+    }
+
+    :root.vertical-tabs #browser #tab-menu {
+        width: 160px;
+    }
+
     #toolbar {
         gap: 2px;
         padding: 3px;
@@ -1127,25 +1692,477 @@ body {
     }
 }
 
-/* WINDOWS 7 TITLE BAR ACCENTS — keep these overrides exclusive to 7.
-   Windows 95, 98 and XP use their own native title bars and close-button X art. */
-:root[data-theme="7"] #browser > .title-bar {
-    background: linear-gradient(to bottom, #fffdf2 0%, #fff1bd 48%, #e8c96f 100%) !important;
-    color: #3f3218 !important;
+/* Chrome-inspired flat interface. Window caption controls (_ O X) retain
+   their existing native/theme styling; the rest of the browser UI is flat. */
+:root {
+    --blue: #1a73e8;
+    --line: #dadce0;
+    --text: #202124;
+    --chrome-bg: #f1f3f4;
+    --chrome-hover: #e8eaed;
+    --chrome-muted: #5f6368;
+}
+body {
+    background: #f1f3f4 !important;
+    color: #202124;
+}
+#tab-menu {
+    gap: 0;
+    min-height: 38px;
+    padding: 4px 8px 0;
+    background: #dee1e6 !important;
+    border: 0 !important;
+}
+#tab-menu button[role="tab"] {
+    min-height: 32px;
+    margin-right: 2px;
+    padding: 6px 10px !important;
+    border: 0 !important;
+    border-radius: 8px 8px 0 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    color: #5f6368 !important;
+}
+#tab-menu button[role="tab"].active,
+#tab-menu button[role="tab"][aria-selected="true"] {
+    background: #fff !important;
+    color: #202124 !important;
+}
+#tab-menu button[role="tab"]:hover:not(.active) {
+    background: #e8eaed !important;
+}
+#tab-menu button.private-tab {
+    background: #e8eaed !important;
+}
+.tab-x {
+    border: 0 !important;
+    border-radius: 50% !important;
+    background: transparent !important;
+}
+.tab-x:hover {
+    background: #dadce0 !important;
+    color: #202124 !important;
+    border: 0 !important;
+}
+#toolbar, #bookmark-bar {
+    background: #f1f3f4 !important;
+    border: 0 !important;
+    box-shadow: none !important;
+}
+#toolbar {
+    gap: 6px;
+    padding: 7px 10px;
+}
+#toolbar .icon-button {
+    border: 0 !important;
+    border-radius: 50% !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    color: #5f6368 !important;
+}
+#toolbar .icon-button:hover,
+#bookmark-star:hover,
+#bookmark-list-button:hover {
+    background: #e8eaed !important;
+    border: 0 !important;
+}
+#toolbar .icon-button:active {
+    background: #dadce0 !important;
+}
+#address-form {
+    height: 38px;
+    padding: 0 12px;
+    border: 1px solid transparent !important;
+    border-radius: 22px !important;
+    background: #e8eaed !important;
+    box-shadow: none !important;
+}
+#address-form:focus-within {
+    background: #fff !important;
+    border-color: #1a73e8 !important;
+    box-shadow: 0 0 0 1px #1a73e8 !important;
+}
+#address { color: #202124; }
+#bookmark-star, #bookmark-list-button {
+    border: 0 !important;
+    border-radius: 50% !important;
+    background: transparent !important;
+}
+#bookmark-list-button { border-left: 0 !important; }
+#bookmark-bar {
+    min-height: 34px;
+    padding: 3px 12px;
+}
+.site-button {
+    border: 0 !important;
+    border-radius: 4px !important;
+    background: transparent !important;
+    box-shadow: none !important;
+}
+.site-button:hover { background: #e8eaed !important; }
+#incognito-indicator {
+    background: #303134 !important;
+    border: 0 !important;
+}
+#panel, #modal {
+    border: 0 !important;
+    border-radius: 10px !important;
+    box-shadow: 0 8px 28px #20212430 !important;
+    background: #fff !important;
+}
+#panel > .window-body, #modal > .window-body {
+    background: #fff !important;
+}
+.panel-heading, .panel-section h4, .menu-section h4 {
+    color: #202124 !important;
+}
+.panel-description, .panel-info small {
+    color: #5f6368 !important;
+}
+.panel-item, .menu-section h4, .menu-version {
+    border-color: #dadce0 !important;
+}
+.menu-section {
+    margin: 14px 0 18px;
+}
+.menu-section h4 {
+    margin-bottom: 4px;
+    padding: 0 0 8px;
+    border-bottom: 1px solid #dadce0;
+    font-size: 12px;
+    font-weight: 600;
+}
+.menu-button-list { gap: 0; }
+.menu-button-list button {
+    min-height: 42px;
+    padding: 8px 12px !important;
+    border: 0 !important;
+    border-radius: 6px !important;
+    background: transparent !important;
+    color: #202124 !important;
+    box-shadow: none !important;
+    font: 13px "Segoe UI", Arial, sans-serif;
+    transition: background .12s ease;
+}
+.menu-button-list button:hover,
+.menu-button-list button:focus-visible {
+    background: #f1f3f4 !important;
+    border: 0 !important;
+}
+.menu-button-list button:active { background: #e8eaed !important; }
+.menu-button-icon {
+    width: 22px;
+    height: 22px;
+    color: #5f6368;
+}
+.menu-button-icon svg { width: 18px; height: 18px; }
+.menu-button-arrow { color: #80868b; }
+.menu-version {
+    margin-top: 12px;
+    padding-top: 10px;
+    color: #80868b;
+}
+.settings-section, .extension-card, .ua-check-client-hints,
+.ua-check-row {
+    border: 1px solid #dadce0 !important;
+    border-radius: 8px !important;
+    background: #fff !important;
+    box-shadow: none !important;
+}
+.settings-section { padding: 14px; }
+.settings-section h4 { color: #202124 !important; }
+.settings-section input, .settings-section select,
+.panel-search, input, select, textarea {
+    border-radius: 6px;
+    box-shadow: none !important;
+}
+button:not(.title-bar-controls button):focus-visible {
+    outline: 2px solid #1a73e8;
+    outline-offset: 2px;
+}
+#browser > .status-bar {
+    border-top: 1px solid #dadce0 !important;
+    box-shadow: none !important;
+}
+#go-button {
+    border: 0 !important;
+    border-radius: 50% !important;
+    background: inherit !important;
+    color: #5f6368 !important;
+    box-shadow: none !important;
+}
+#go-button:hover,
+#go-button:active { background: inherit !important; }
+
+
+/* CHROME 2023 REFRESH — Material You-inspired browser chrome */
+:root {
+    --cr23-surface: #f0f4f9;
+    --cr23-surface-high: #e8eef6;
+    --cr23-surface-low: #e3eaf3;
+    --cr23-text: #202124;
+    --cr23-muted: #5f6368;
+    --cr23-accent: #0b57d0;
+    --cr23-outline: #c5ced9;
+}
+#browser {
+    background: var(--cr23-surface) !important;
+    color: var(--cr23-text);
+}
+#tab-menu {
+    align-items: end;
+    gap: 4px;
+    min-height: 43px;
+    padding: 7px 8px 0;
+    background: var(--cr23-surface-high) !important;
+    border: 0 !important;
+}
+#tab-menu button[role="tab"] {
+    min-height: 34px;
+    padding: 6px 13px !important;
+    border: 0 !important;
+    border-radius: 12px 12px 0 0 !important;
+    background: transparent !important;
+    color: var(--cr23-muted) !important;
+    box-shadow: none !important;
+    transition: background .14s ease, color .14s ease;
+}
+#tab-menu button[role="tab"]:hover {
+    background: #dce5f1 !important;
+    color: var(--cr23-text) !important;
+}
+#tab-menu button[role="tab"][aria-selected="true"],
+#tab-menu button[role="tab"].active {
+    background: var(--cr23-surface) !important;
+    color: var(--cr23-text) !important;
+}
+#tab-menu button[role="tab"].split-tab::after {
+    left: 14px;
+    right: 14px;
+    bottom: 2px;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--cr23-accent);
+}
+.tab-x {
+    width: 22px;
+    height: 22px;
+    border: 0;
+    border-radius: 50%;
+    color: var(--cr23-muted);
+}
+.tab-x:hover {
+    color: var(--cr23-text);
+    background: #cbd5e1;
+    border: 0;
+}
+#new-tab {
+    min-width: 30px;
+    width: 30px;
+    height: 30px;
+    border: 0 !important;
+    border-radius: 50% !important;
+    background: transparent !important;
+    color: var(--cr23-muted) !important;
+}
+#new-tab:hover {
+    background: #dce5f1 !important;
+}
+#toolbar {
+    gap: 5px;
+    padding: 7px 10px 5px;
+    background: var(--cr23-surface) !important;
+    border: 0 !important;
+}
+#toolbar .icon-button {
+    flex-basis: 34px;
+    width: 34px;
+    min-width: 34px;
+    height: 34px;
+    min-height: 34px;
+    border: 0 !important;
+    border-radius: 50% !important;
+    background: transparent !important;
+    color: var(--cr23-muted) !important;
+    box-shadow: none !important;
+    transition: background .14s ease, color .14s ease;
+}
+#toolbar .icon-button:hover {
+    background: #dce5f1 !important;
+    color: var(--cr23-text) !important;
+}
+#toolbar .icon-button:active {
+    background: #d2deec !important;
+}
+#address-form {
+    height: 40px;
+    padding: 0 13px;
+    gap: 9px;
+    border: 1px solid transparent !important;
+    border-radius: 22px !important;
+    background: #e3eaf3 !important;
+    box-shadow: none !important;
+    transition: background .15s ease, box-shadow .15s ease;
+}
+#address-form:hover {
+    background: #dce5f1 !important;
+}
+#address-form:focus-within {
+    background: #fff !important;
+    border-color: #a8c7fa !important;
+    box-shadow: 0 0 0 2px #a8c7fa55 !important;
+}
+#address {
+    color: var(--cr23-text) !important;
+    font-size: 14px;
+}
+#site-icon {
+    width: 18px;
+    height: 18px;
+}
+#bookmark-star, #bookmark-list-button {
+    width: 32px;
+    height: 32px;
+    min-width: 32px;
+    border: 0 !important;
+    border-radius: 50% !important;
+    background: transparent !important;
+}
+#bookmark-star:hover, #bookmark-list-button:hover {
+    background: #dce5f1 !important;
+    border: 0 !important;
+}
+#bookmark-star svg, #bookmark-list-button svg {
+    stroke: var(--cr23-muted);
+}
+#bookmark-bar {
+    min-height: 36px;
+    gap: 4px;
+    padding: 3px 10px;
+    background: var(--cr23-surface) !important;
+    border: 0 !important;
+}
+#bookmark-bar .site-button,
+#bookmark-bar button {
+    min-height: 28px;
+    padding: 4px 9px;
+    border: 0 !important;
+    border-radius: 8px !important;
+    background: transparent !important;
+    color: var(--cr23-text);
+    box-shadow: none !important;
+}
+#bookmark-bar .site-button:hover,
+#bookmark-bar button:hover {
+    background: #dce5f1 !important;
+}
+#bookmark-tab-search {
+    width: 30px;
+    height: 30px;
+    border: 0 !important;
+    border-radius: 50% !important;
+    background: transparent !important;
+    color: var(--cr23-muted);
+}
+#bookmark-tab-search:hover {
+    background: #dce5f1 !important;
+}
+#settings-nav {
+    gap: 6px;
+    padding: 6px;
+    border: 0;
+    border-radius: 14px;
+    background: var(--cr23-surface-high);
+}
+#settings-nav button {
+    min-height: 34px;
+    padding: 6px 13px;
+    border: 0;
+    border-radius: 18px;
+    color: var(--cr23-text);
+}
+#settings-nav button:hover {
+    border: 0;
+    background: #dce5f1;
+}
+#settings-nav button[aria-selected="true"] {
+    border: 0;
+    background: #d3e3fd;
+    color: #0842a0;
+    box-shadow: none;
+}
+#settings-nav .settings-search-toggle {
+    flex-basis: 34px;
+    width: 34px;
+    min-width: 34px;
+    height: 34px;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+}
+#settings-nav .settings-search-toggle:hover,
+#settings-nav .settings-search-toggle[aria-expanded="true"] {
+    border: 0;
+    background: #dce5f1;
+}
+#settings-nav .settings-search-input {
+    height: 34px;
+    border: 1px solid var(--cr23-outline);
+    border-radius: 18px;
+    background: #fff;
+    color: var(--cr23-text);
+    padding: 5px 12px;
+}
+.settings-section {
+    border: 1px solid #d8e0eb;
+    border-radius: 14px;
+    background: #f8fafd;
+}
+#panel, #modal {
+    border-radius: 18px;
+    overflow: hidden;
+}
+#panel > .window-body, #modal > .window-body {
+    background: var(--cr23-surface);
+}
+.panel-item {
+    border-bottom-color: #dce3ec;
+}
+.menu-button-list button {
+    min-height: 44px;
+    border: 1px solid #d8e0eb !important;
+    border-radius: 12px !important;
+    background: #f8fafd !important;
+    color: var(--cr23-text) !important;
+    box-shadow: none !important;
+}
+.menu-button-list button:hover {
+    border-color: #c5d5ea !important;
+    background: #eaf1fb !important;
+}
+.menu-button-list button:active {
+    background: #dce8f8 !important;
+}
+#incognito-indicator {
+    border: 0;
+}
+#browser > .status-bar {
+    border-top: 1px solid #d8e0eb;
+    background: var(--cr23-surface-high);
+    color: var(--cr23-muted);
+}
+@media (prefers-reduced-motion: reduce) {
+    #tab-menu button[role="tab"], #toolbar .icon-button, #address-form {
+        transition: none;
+    }
 }
 
-/* Orange Windows 7 close-button face; 7.css supplies the bitmap X. */
-:root[data-theme="7"] #browser > .title-bar .title-bar-controls button#close-app {
-    background: linear-gradient(to bottom, #ffd29d 0%, #ffad60 48%, #e97825 100%) !important;
-    border-color: #b85b19 !important;
-    color: #ffffff !important;
-}
-:root[data-theme="7"] #browser > .title-bar .title-bar-controls button#close-app:hover {
-    background: linear-gradient(to bottom, #ffc184 0%, #ff9744 48%, #d95d16 100%) !important;
-}
 </style>
 
 <link rel="stylesheet" href="public/themes/clayium-themes.css">
+
+
+
 
 <script>
 /* The look of the window is chosen before anything is drawn, so it
@@ -1157,22 +2174,23 @@ body {
         "95": "public/themes/98.css",
         "98": "public/themes/98.css",
         "xp": "public/themes/xp.css",
-        "vista": "public/themes/7.css",
-        "7": "public/themes/7.css",
+        "vista": "public/themes/modern.css",
         "8": "public/themes/modern.css",
         "10": "public/themes/modern.css",
         "11": "public/themes/modern.css"
     };
 
-    var theme = "7";
+    var theme = "11";
 
     try {
-        theme = JSON.parse(localStorage.getItem("clayium_theme")) || "7";
+        theme = JSON.parse(localStorage.getItem("clayium_theme")) || "11";
     } catch (error) {
         // Storage may be unavailable.
     }
 
-    if (!bases[theme]) theme = "7";
+    /* Migrate installs that still have the retired Windows 7 look saved. */
+    if (theme === "7") theme = "11";
+    if (!bases[theme]) theme = "11";
 
     document.documentElement.setAttribute("data-theme", theme);
 
@@ -1180,6 +2198,160 @@ body {
 })();
 </script>
 
+
+<style id="search-button-size-fix">
+/* Flat circular search button: same surface as the address field, no bevel. */
+#address-form > #go-button {
+    font-family: var(--w7-font-family) !important;
+    appearance: none !important;
+    -webkit-appearance: none !important;
+    box-sizing: border-box !important;
+    display: inline-flex !important;
+    flex: 0 0 32px !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 32px !important;
+    min-width: 32px !important;
+    max-width: 32px !important;
+    height: 32px !important;
+    min-height: 32px !important;
+    max-height: 32px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    border-radius: 50% !important;
+    background: transparent !important;
+    color: #315b7e !important;
+    box-shadow: none !important;
+    outline: none !important;
+    line-height: 1 !important;
+    position: relative !important;
+    overflow: hidden !important;
+    cursor: pointer !important;
+}
+#address-form > #go-button::before,
+#address-form > #go-button::after {
+    content: none !important;
+    display: none !important;
+}
+#address-form > #go-button:hover {
+    border: 0 !important;
+    background: #e8eef4 !important;
+    box-shadow: none !important;
+}
+#address-form > #go-button:active {
+    background: #dce5ed !important;
+    box-shadow: none !important;
+}
+#address-form > #go-button:focus,
+#address-form > #go-button:focus-visible {
+    border: 0 !important;
+    outline: none !important;
+    box-shadow: none !important;
+}
+#address-form > #go-button svg {
+    display: block !important;
+    flex: 0 0 18px !important;
+    width: 18px !important;
+    min-width: 18px !important;
+    height: 18px !important;
+    min-height: 18px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    fill: none !important;
+    stroke: currentColor !important;
+    stroke-width: 2 !important;
+    stroke-linecap: round !important;
+    stroke-linejoin: round !important;
+    pointer-events: none !important;
+}
+@media (max-width: 600px) {
+    #address-form > #go-button {
+        flex-basis: 30px !important;
+        width: 30px !important;
+        min-width: 30px !important;
+        max-width: 30px !important;
+        height: 30px !important;
+        min-height: 30px !important;
+        max-height: 30px !important;
+    }
+}
+</style>
+
+<style id="windows11-flat-row-fix">
+/* Final Windows 11 row reset: keep the tab, toolbar and bookmarks
+   surfaces continuous even after the later browser-style sheets. */
+html[data-theme="11"] #browser > .window-body,
+html[data-theme="11"] #tab-menu,
+html[data-theme="11"] #toolbar,
+html[data-theme="11"] #bookmark-bar {
+    background: #e8eff8 !important;
+    border: 0 !important;
+    outline: 0 !important;
+    box-shadow: none !important;
+}
+html[data-theme="11"] #tab-menu,
+html[data-theme="11"] #toolbar,
+html[data-theme="11"] #bookmark-bar {
+    background-image: none !important;
+    border-top: 0 !important;
+    border-right: 0 !important;
+    border-bottom: 0 !important;
+    border-left: 0 !important;
+}
+</style>
+<style id="windows11-rectangular-controls">
+/* Windows 11: rectangular title-bar controls and a subtly rounded tab-search key. */
+html[data-theme="11"] #browser > .title-bar > .title-bar-controls button {
+    border-radius: 0 !important;
+}
+html[data-theme="11"] #browser > .title-bar > .title-bar-controls button:hover {
+    border-radius: 0 !important;
+}
+html[data-theme="11"] #tab-search-trigger {
+    width: 34px !important;
+    min-width: 34px !important;
+    flex-basis: 34px !important;
+    height: 28px !important;
+    min-height: 28px !important;
+    border-radius: 6px !important;
+}
+html[data-theme="11"] #tab-search-trigger:hover,
+html[data-theme="11"] #tab-search-trigger:focus-visible,
+html[data-theme="11"] #tab-search-trigger:active {
+    border-radius: 6px !important;
+}
+</style>
+
+<style id="windows11-tab-strip-spacing">
+/* Bring the tab strip a little closer to the version/title bar.
+   Reset the browser's default menu margins, which add extra vertical space. */
+html[data-theme="11"] #tab-menu {
+    margin: 0 !important;
+    padding-top: 4px !important;
+    min-height: 40px !important;
+}
+</style>
+
+<style id="windows11-square-menu-surfaces">
+/* Windows 11: square-cornered menu panels and the action buttons inside them. */
+html[data-theme="11"] #panel,
+html[data-theme="11"] #modal {
+    border-radius: 0 !important;
+}
+html[data-theme="11"] #panel .menu-button-list button,
+html[data-theme="11"] #modal .menu-button-list button {
+    border-radius: 0 !important;
+}
+</style>
+
+<style id="segoe-ui-address-bar">
+/* Use Segoe UI in the browser's main search/address field. */
+#address,
+#tab-search-inline {
+    font-family: var(--w7-font-family) !important;
+}
+</style>
 </head>
 
 <body>
@@ -1191,7 +2363,7 @@ body {
             <img class="clayium-window-icon"
                  src="https://i.postimg.cc/CRgv1Nmd/image.png"
                  alt="Clayium">
-            <span id="window-version">Clayium 151.5.1209.0003</span>
+            <span id="window-version">Clayium 162.4.1373.4954</span>
         </div>
 
         <div class="title-bar-controls">
@@ -1283,7 +2455,12 @@ body {
 
                 </button>
 
-                <button type="submit" id="go-button">Go</button>
+                <button type="submit" id="go-button" title="Go" aria-label="Go">
+                    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                        <circle cx="10.8" cy="10.8" r="6.3"></circle>
+                        <path d="m15.5 15.5 4.2 4.2"></path>
+                    </svg>
+                </button>
 
             </form>
 
@@ -1455,7 +2632,7 @@ body {
             <button type="button" id="zoom-in" title="Zoom in (Ctrl++)" aria-label="Zoom in">+</button>
         </div>
 
-        <p class="status-bar-field" id="status-version">Clayium 151.5.1209.0003</p>
+        <p class="status-bar-field" id="status-version">Clayium 162.4.1373.4954</p>
 
         <p class="status-bar-field" id="status-clock" hidden></p>
     </div>
@@ -1478,7 +2655,7 @@ body {
              src="https://i.postimg.cc/CRgv1Nmd/image.png"
              alt="Clayium">
 
-        <p class="closed-kicker" id="closed-version">Clayium 151.5.1209.0003</p>
+        <p class="closed-kicker" id="closed-version">Clayium 162.4.1373.4954</p>
         <h2 class="closed-title">Clayium is closed.</h2>
         <p class="closed-text" id="closed-text">It's now safe to turn off your computer.</p>
 
@@ -1497,6 +2674,8 @@ body {
 <input type="file" id="bookmark-file"
        accept=".json,.html,.htm,application/json,text/html" hidden>
 
+<input type="file" id="backup-file"
+       accept=".json,application/json" hidden>
 <input type="file" id="history-file"
        accept=".json,application/json" hidden>
 
@@ -1505,7 +2684,7 @@ body {
 
 const $ = id => document.getElementById(id);
 
-const BROWSER_VERSION = "151.5.1209.0003";
+const BROWSER_VERSION = "162.4.1373.4954";
 
 /* The name of this release inside the code. It is not shown anywhere:
    the window, the pages and the status bar only ever say the version. */
@@ -1800,23 +2979,12 @@ const THEMES = [
     {
         id: "vista",
         name: "Windows Vista",
-        base: "public/themes/7.css",
-        css: "7.css",
+        base: "public/themes/modern.css",
+        css: "modern.css",
         title: "linear-gradient(180deg, #8fb6e6cc, #3572c0cc)",
         text: "#ffffff",
         body: "#f0f0f0",
         frame: "#2b5fa8",
-        radius: "6px 6px 0 0"
-    },
-    {
-        id: "7",
-        name: "Windows 7",
-        base: "public/themes/7.css",
-        css: "7.css",
-        title: "linear-gradient(180deg, #cfe0f3cc, #4580c4cc)",
-        text: "#ffffff",
-        body: "#f0f0f0",
-        frame: "#4a7fb5",
         radius: "6px 6px 0 0"
     },
     {
@@ -1858,7 +3026,7 @@ const THEME_KEY = "clayium_theme";
 
 function themeById(id) {
     return THEMES.find(theme => theme.id === id)
-        || THEMES.find(theme => theme.id === "7");
+        || THEMES.find(theme => theme.id === "10");
 }
 
 function currentTheme() {
@@ -1877,6 +3045,16 @@ function applyTheme(id) {
     }
 
     document.documentElement.setAttribute("data-theme", theme.id);
+
+    const windowControls = document.querySelector("#browser > .title-bar .title-bar-controls, #browser > .title-bar > .title-bar-controls");
+    const titleBar = document.querySelector("#browser > .title-bar");
+    if (windowControls && titleBar) {
+        windowControls.querySelectorAll("button").forEach(button => {
+            button.type = "button";
+        });
+        /* Caption controls stay in the top window title bar for every theme. */
+        titleBar.appendChild(windowControls);
+    }
 
     save(THEME_KEY, theme.id);
 
@@ -1934,7 +3112,9 @@ const FLAG_CATEGORIES = [
 
 /* Every experiment below works in this build. Each one is wired to a
    real behaviour somewhere in this script; nothing here is a
-   placeholder. */
+   placeholder. A choice takes effect at once; the few marked restart
+   are read when Clayium starts, so they wait for the next refresh or
+   relaunch. */
 
 const FLAGS = [
     {
@@ -1944,7 +3124,8 @@ const FLAGS = [
         description:
             "Reopen the tabs that were open when Clayium was " +
             "relaunched, for example after changing experiments.",
-        enabled: true
+        enabled: true,
+        restart: true
     },
     {
         id: "clayium-persistent-session",
@@ -1955,7 +3136,8 @@ const FLAGS = [
             "and reopen them the next time Clayium starts in the same " +
             "browser tab, not only after a relaunch from the " +
             "experiments page.",
-        enabled: false
+        enabled: false,
+        restart: true
     },
     {
         id: "clayium-blank-new-tab",
@@ -2128,6 +3310,64 @@ const FLAGS = [
             "The tab strip moves under the webpage, right above the " +
             "status bar, as in the classic Opera browsers.",
         enabled: false
+    },
+    {
+        id: "clayium-vertical-tabs",
+        category: "appearance",
+        name: "Show the tabs in a column on the left",
+        description:
+            "The tab strip becomes a column down the left side of the " +
+            "window, with the toolbar and the webpage beside it, so " +
+            "every tab shows its whole title.",
+        enabled: false
+    },
+    {
+        id: "clayium-clock-seconds",
+        category: "appearance",
+        name: "Show seconds in the clock",
+        description:
+            "The clock in the status bar counts the seconds as well as " +
+            "the minutes.",
+        enabled: false
+    },
+    {
+        id: "clayium-focus-address",
+        category: "tabs",
+        name: "Put the cursor in the address bar of a new tab",
+        description:
+            "A new tab that opens a website starts with the address " +
+            "bar ready for typing, as in other browsers.",
+        enabled: false
+    },
+    {
+        id: "clayium-tab-search-button",
+        category: "appearance",
+        name: "Show the search-tabs button in the tab strip",
+        description:
+            "A button at the end of the tab strip (at the top of the " +
+            "column with tabs in a column) opens the list of open tabs " +
+            "to search, as Ctrl+Shift+A does.",
+        enabled: true
+    },
+    {
+        id: "clayium-bookmarks-new-tab",
+        category: "tabs",
+        name: "Open the bookmarks bar in a new tab",
+        description:
+            "A site chosen on the bookmarks bar opens in a new tab " +
+            "instead of replacing the page shown.",
+        enabled: false
+    },
+    {
+        id: "clayium-keyboard-capture",
+        category: "desktop",
+        name: "Capture the keyboard in full screen",
+        description:
+            "In full screen, Clayium receives every key, even the ones " +
+            "the browser keeps for itself (Ctrl+T, Ctrl+W, Ctrl+Shift+T, " +
+            "Ctrl+L, F11), so all of its shortcuts work there. Chrome and " +
+            "Edge; other browsers ignore it.",
+        enabled: true
     }
 ];
 
@@ -2137,18 +3377,33 @@ if (!flagOverrides || typeof flagOverrides !== "object") {
     flagOverrides = {};
 }
 
-/* Flags take effect on the next relaunch, so the browser keeps the
-   state it started with until then. */
+/* A choice takes effect at once: the set of experiments in use is
+   worked out again whenever a choice changes, and the interface
+   follows. The few marked restart are read when Clayium starts, so
+   they wait for the next refresh or relaunch. flagsPendingRestart
+   says that one of them has changed since Clayium started, and the
+   experiments page shows its notice while it does. It lives in this
+   script only: a refresh or a relaunch starts the script again, the
+   choice is applied by that start, and the notice is gone. That is
+   how Clayium knows it was refreshed. */
 
-const activeFlags = new Set(
-    FLAGS.filter(flag => {
-        const override = flagOverrides[flag.id];
+let flagsPendingRestart = false;
 
-        return override === "enabled"
-            ? true
-            : override === "disabled" ? false : flag.enabled;
-    }).map(flag => flag.id)
-);
+let activeFlags = new Set();
+
+function refreshActiveFlags() {
+    activeFlags = new Set(
+        FLAGS.filter(flag => {
+            const override = flagOverrides[flag.id];
+
+            return override === "enabled"
+                ? true
+                : override === "disabled" ? false : flag.enabled;
+        }).map(flag => flag.id)
+    );
+}
+
+refreshActiveFlags();
 
 function flagEnabled(id) {
     return activeFlags.has(id);
@@ -2166,11 +3421,39 @@ function setFlagOverride(id, value) {
     }
 
     save("clayium_flags", flagOverrides);
+
+    if (flag.restart) noteFlagsRestart();
+
+    applyFlags();
 }
 
 function resetFlagOverrides() {
+    if (FLAGS.some(flag => flag.restart && flagOverrides[flag.id])) {
+        noteFlagsRestart();
+    }
+
     flagOverrides = {};
+
     save("clayium_flags", flagOverrides);
+
+    applyFlags();
+}
+
+function noteFlagsRestart() {
+    flagsPendingRestart = true;
+}
+
+/* Everything that follows a choice is done again: the classes on the
+   document, and the strips that read the experiments. */
+
+function applyFlags() {
+    refreshActiveFlags();
+
+    applyFlagUI();
+
+    renderBookmarks();
+
+    renderTabs();
 }
 
 /* Experiments that change the interface itself are applied here; the
@@ -2197,6 +3480,11 @@ function applyFlagUI() {
         flagEnabled("clayium-tabs-below")
     );
 
+    document.documentElement.classList.toggle(
+        "vertical-tabs",
+        flagEnabled("clayium-vertical-tabs")
+    );
+
     applyClockFlag();
 
     if (flagEnabled("clayium-address-suggestions")) {
@@ -2206,18 +3494,24 @@ function applyFlagUI() {
     }
 
     updateAddressSuggestions();
+
+    applyKeyboardLock();
 }
 
 /* The clock in the status bar (clayium://flags). */
 
 let clockTimer = null;
+let clockInterval = 0;
 
 function updateClock() {
     const now = new Date();
 
     $("status-clock").textContent =
         String(now.getHours()).padStart(2, "0") + ":"
-        + String(now.getMinutes()).padStart(2, "0");
+        + String(now.getMinutes()).padStart(2, "0")
+        + (flagEnabled("clayium-clock-seconds")
+            ? ":" + String(now.getSeconds()).padStart(2, "0")
+            : "");
 
     $("status-clock").title =
         now.toLocaleDateString() + " " + now.toLocaleTimeString();
@@ -2228,10 +3522,16 @@ function applyClockFlag() {
 
     $("status-clock").hidden = !on;
 
-    if (on && clockTimer === null) {
+    const interval = flagEnabled("clayium-clock-seconds") ? 1000 : 10000;
+
+    if (on && (clockTimer === null || clockInterval !== interval)) {
+        if (clockTimer !== null) clearInterval(clockTimer);
+
         updateClock();
 
-        clockTimer = setInterval(updateClock, 10000);
+        clockTimer = setInterval(updateClock, interval);
+
+        clockInterval = interval;
     } else if (!on && clockTimer !== null) {
         clearInterval(clockTimer);
 
@@ -2938,6 +4238,13 @@ function createTab(
 
     updateTabCount();
 
+    /* The address bar takes the cursor unless the New Tab page has
+       its own box for typing. */
+
+    if (flagEnabled("clayium-focus-address") && !flagEnabled("clayium-blank-new-tab")) {
+        $("address").focus();
+    }
+
     return tab;
 }
 
@@ -2953,11 +4260,60 @@ function displayedTabs() {
 function renderTabs() {
     const menu = $("tab-menu");
 
-    /* Rebuilding the strip must not jump back to its first tab. */
+    /* Rebuilding the strip must not jump back to its first tab, along
+       the strip or down the column. */
 
     const scrollLeft = menu.scrollLeft;
+    const scrollTop = menu.scrollTop;
 
     menu.innerHTML = "";
+
+    /* ChromeOS-style tab search sits at the far left of the tab strip.
+       Its downward chevron opens the searchable list of open tabs. */
+    const search = document.createElement("button");
+    search.id = "tab-search-trigger";
+    search.type = "button";
+    search.title = "Search tabs (Ctrl+Shift+A)";
+    search.setAttribute("aria-label", "Search tabs");
+    search.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>';
+    search.onclick = () => {
+        const input = menu.querySelector("#tab-search-inline");
+        input.classList.toggle("open");
+        if (input.classList.contains("open")) {
+            input.focus();
+        } else {
+            input.value = "";
+            renderTabs();
+        }
+    };
+    menu.appendChild(search);
+
+    const inlineSearch = document.createElement("input");
+    inlineSearch.id = "tab-search-inline";
+    inlineSearch.type = "search";
+    inlineSearch.placeholder = "Search tabs";
+    inlineSearch.setAttribute("aria-label", "Search open tabs");
+    inlineSearch.title = "Search open tabs";
+    inlineSearch.addEventListener("input", () => {
+        const query = inlineSearch.value.trim().toLowerCase();
+        menu.querySelectorAll('button[role="tab"]').forEach(tabButton => {
+            const tab = tabs.find(item => String(item.id) === tabButton.dataset.tabId);
+            tabButton.hidden = Boolean(query) && Boolean(tab)
+                && !(tab.title + " " + tab.url).toLowerCase().includes(query);
+        });
+    });
+    inlineSearch.addEventListener("keydown", event => {
+        if (event.key === "Escape") {
+            inlineSearch.value = "";
+            inlineSearch.classList.remove("open");
+            renderTabs();
+        }
+        if (event.key === "Enter") {
+            const first = menu.querySelector('button[role="tab"]:not([hidden])');
+            if (first) first.click();
+        }
+    });
+    menu.appendChild(inlineSearch);
 
     displayedTabs().forEach(tab => {
         const button = document.createElement("button");
@@ -2974,14 +4330,15 @@ function renderTabs() {
 
         if (tab.id === activeId) button.classList.add("active");
         if (tab.isIncognito) button.classList.add("private-tab");
+        /* The tooltip names the page and its address. */
+
+        button.title = tab.title + "\n" + tab.url;
+
         if (splitTabId !== null && tab.id === splitTabId) {
             button.classList.add("split-tab");
-            button.title = "Shown side by side with the active tab";
+            button.title += "\nShown side by side with the active tab";
         }
-        if (tab.pinned) {
-            button.classList.add("pinned");
-            button.title = tab.title;
-        }
+        if (tab.pinned) button.classList.add("pinned");
 
         const icon = document.createElement("img");
 
@@ -3074,6 +4431,8 @@ function renderTabs() {
 
     menu.scrollLeft = scrollLeft;
 
+    menu.scrollTop = scrollTop;
+
     const add = document.createElement("button");
 
     add.id = "new-tab";
@@ -3083,6 +4442,8 @@ function renderTabs() {
     add.onclick = () => createTab();
 
     menu.appendChild(add);
+
+
 }
 
 function updateSplitViewUI() {
@@ -3683,6 +5044,18 @@ $("address-form").addEventListener("submit", event => {
     $("address").blur();
 });
 
+/* Alt+Enter opens what was typed in a new tab, leaving the page. */
+
+$("address").addEventListener("keydown", event => {
+    if (event.key !== "Enter" || !event.altKey) return;
+
+    event.preventDefault();
+
+    createTab($("address").value);
+
+    $("address").blur();
+});
+
 /* BOOKMARK BAR: DEFAULT SHORTCUTS ONLY */
 
 function renderBookmarks() {
@@ -3726,7 +5099,10 @@ function renderBookmarks() {
 
         button.append(image, label);
         button.title = item.url;
-        button.onclick = () => navigate(item.url);
+        button.onclick = () => {
+            if (flagEnabled("clayium-bookmarks-new-tab")) createTab(item.url);
+            else navigate(item.url);
+        };
 
         /* A middle-click opens the site in a new tab. */
 
@@ -3744,6 +5120,7 @@ function renderBookmarks() {
 
         bar.appendChild(button);
     });
+
 
     refreshBookmarkStar();
 }
@@ -4329,7 +5706,21 @@ function showSettings() {
             Configure your Clayium browser.
          </p>
 
-         <section class="settings-section">
+         <nav id="settings-nav" aria-label="Settings categories" role="tablist">
+            <button type="button" role="tab" data-settings-tab="search" aria-selected="true">Search</button>
+            <button type="button" role="tab" data-settings-tab="network" aria-selected="false">Network</button>
+            <button type="button" role="tab" data-settings-tab="tabs" aria-selected="false">Tabs</button>
+            <button type="button" role="tab" data-settings-tab="experiments" aria-selected="false">Experiments</button>
+            <button type="button" role="tab" data-settings-tab="appearance" aria-selected="false">Appearance</button>
+            <button type="button" role="tab" data-settings-tab="data" aria-selected="false">Data</button>
+            <button type="button" id="settings-search-toggle" class="settings-search-toggle" aria-label="Search settings" title="Search settings">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.3"></circle><path d="m15.5 15.5 5 5"></path></svg>
+            </button>
+            <input type="text" id="settings-search-input" class="settings-search-input" placeholder="Find a setting..." aria-label="Find a setting" hidden>
+         </nav>
+         <p id="settings-search-empty" class="settings-help" hidden>No settings found.</p>
+
+         <section class="settings-section" data-settings-panel="search" role="tabpanel">
             <h4>Search</h4>
 
             <p class="settings-help">
@@ -4342,7 +5733,7 @@ function showSettings() {
             <button type="button" id="settings-engine">Choose the search engine</button>
          </section>
 
-         <section class="settings-section">
+         <section class="settings-section" data-settings-panel="network" role="tabpanel" hidden>
             <h4>Network</h4>
 
             <label for="wisp-url-setting">Wisp server URL</label>
@@ -4366,7 +5757,7 @@ function showSettings() {
             <p class="settings-help" id="wisp-test-result" hidden></p>
          </section>
 
-         <section class="settings-section">
+         <section class="settings-section" data-settings-panel="tabs" role="tabpanel" hidden>
             <h4>Tabs</h4>
 
             <p class="settings-help">
@@ -4382,7 +5773,7 @@ function showSettings() {
             </div>
          </section>
 
-         <section class="settings-section">
+         <section class="settings-section" data-settings-panel="experiments" role="tabpanel" hidden>
             <h4>Experiments</h4>
 
             <p class="settings-help">
@@ -4393,7 +5784,7 @@ function showSettings() {
             </p>
          </section>
 
-         <section class="settings-section">
+         <section class="settings-section" data-settings-panel="appearance" role="tabpanel" hidden>
             <h4>Appearance</h4>
 
             <label for="theme-setting">Look of the window</label>
@@ -4414,7 +5805,7 @@ function showSettings() {
             <p>Version: ${BROWSER_VERSION}</p>
          </section>
 
-         <section class="settings-section">
+         <section class="settings-section" data-settings-panel="data" role="tabpanel" hidden>
             <h4>Data Management</h4>
 
             <div class="panel-actions">
@@ -4422,6 +5813,17 @@ function showSettings() {
                 <button type="button" id="settings-import-history">Import History</button>
                 <button type="button" id="settings-export-bookmarks">Export Bookmarks</button>
                 <button type="button" id="settings-export-history">Export History</button>
+            </div>
+
+            <p class="settings-help">
+                A backup holds everything Clayium keeps in this browser:
+                settings, look, experiments, bookmarks, history, notes,
+                to-do and scores.
+            </p>
+
+            <div class="panel-actions">
+                <button type="button" id="settings-backup">Save a backup</button>
+                <button type="button" id="settings-restore">Restore a backup</button>
             </div>
          </section>
 
@@ -4431,6 +5833,83 @@ function showSettings() {
          </div>
          </form>`
     );
+
+    const settingsNav = $("settings-nav");
+    const settingsPanels = [...$("settings-form").querySelectorAll("[data-settings-panel]")];
+    const settingsSearchToggle = $("settings-search-toggle");
+    const settingsSearchInput = $("settings-search-input");
+    const settingsSearchEmpty = $("settings-search-empty");
+    let activeSettingsTab = "search";
+
+    function filterSettings() {
+        const query = settingsSearchInput.value.trim().toLowerCase();
+
+        if (!query) {
+            settingsPanels.forEach(panel => {
+                panel.hidden = panel.dataset.settingsPanel !== activeSettingsTab;
+            });
+            settingsNav.querySelectorAll("[data-settings-tab]").forEach(tab => {
+                tab.hidden = false;
+            });
+            settingsSearchEmpty.hidden = true;
+            return;
+        }
+
+        let matches = 0;
+
+        settingsPanels.forEach(panel => {
+            const text = (panel.textContent + " " +
+                [...panel.querySelectorAll("input, select, button, textarea")]
+                    .map(control => [control.value, control.placeholder, control.getAttribute("aria-label")].join(" "))
+                    .join(" ")).toLowerCase();
+            const match = text.includes(query);
+            panel.hidden = !match;
+            if (match) matches++;
+        });
+
+        settingsNav.querySelectorAll("[data-settings-tab]").forEach(tab => {
+            const panel = settingsPanels.find(item => item.dataset.settingsPanel === tab.dataset.settingsTab);
+            tab.hidden = !panel || panel.hidden;
+        });
+
+        settingsSearchEmpty.hidden = matches !== 0;
+    }
+
+    settingsNav.querySelectorAll("[data-settings-tab]").forEach(button => {
+        button.onclick = () => {
+            activeSettingsTab = button.dataset.settingsTab;
+            settingsNav.querySelectorAll("[data-settings-tab]").forEach(tab => {
+                tab.setAttribute("aria-selected", tab === button ? "true" : "false");
+            });
+            settingsSearchInput.value = "";
+            filterSettings();
+        };
+    });
+
+    settingsSearchToggle.setAttribute("aria-expanded", "false");
+    settingsSearchToggle.onclick = () => {
+        const opening = settingsSearchInput.hidden;
+        settingsSearchInput.hidden = !opening;
+        settingsSearchToggle.setAttribute("aria-expanded", opening ? "true" : "false");
+
+        if (opening) {
+            settingsSearchInput.focus();
+        } else {
+            settingsSearchInput.value = "";
+            filterSettings();
+        }
+    };
+
+    settingsSearchInput.addEventListener("input", filterSettings);
+    settingsSearchInput.addEventListener("keydown", event => {
+        if (event.key === "Escape") {
+            settingsSearchInput.value = "";
+            settingsSearchInput.hidden = true;
+            settingsSearchToggle.setAttribute("aria-expanded", "false");
+            filterSettings();
+            settingsSearchToggle.focus();
+        }
+    });
 
     $("settings-split").onclick = startSplitPick;
 
@@ -4473,6 +5952,14 @@ function showSettings() {
 
     $("settings-export-history").onclick =
         () => exportJSON("clayium-history.json", historyData);
+
+    $("settings-backup").onclick = exportBackup;
+
+    $("settings-restore").onclick = () => {
+        closePanel();
+
+        $("backup-file").click();
+    };
 
     $("wisp-details").onclick = () => {
         closePanel();
@@ -4547,9 +6034,9 @@ function showSettings() {
 
         save("clayium_settings", settings);
 
-        applyTheme("7");
+        applyTheme("11");
 
-        $("theme-setting").value = "7";
+        $("theme-setting").value = "11";
 
         showSettings();
 
@@ -4587,6 +6074,314 @@ function setEngine(id) {
 
     return engine;
 }
+
+/* A page that shows a choice made elsewhere (the engine page, after
+   the engine changes) is drawn again so that it shows the new state. */
+
+function redrawInternalPage(url) {
+    tabs.forEach(item => {
+        if (item.url === url && item.frame) openInternalPage(item, item.url);
+    });
+}
+
+/* TAB SEARCH (Ctrl+Shift+A, or the button in the tab strip): the open
+   tabs in one list, narrowed as you type; a click or Enter shows the
+   tab. */
+
+function showTabSearch() {
+    showModal("Search tabs", `
+        <div id="tab-search-panel">
+            <input type="text" id="tab-search-input" placeholder="Search tabs" autocomplete="off" aria-label="Search tabs">
+            <ul class="tab-search-list" id="tab-search-list"></ul>
+            <p class="tab-search-empty" id="tab-search-empty" hidden>No tab matches.</p>
+        </div>`);
+
+    const root = $("tab-search-panel");
+    const input = $("tab-search-input");
+    const list = $("tab-search-list");
+
+    const draw = () => {
+        const query = input.value.trim().toLowerCase();
+
+        const items = displayedTabs().filter(tab => !query
+            || (tab.title + " " + tab.url).toLowerCase().includes(query));
+
+        list.innerHTML = items.map(tab => `
+            <li><button type="button" data-tab="${tab.id}" class="${tab.id === activeId ? "active" : ""}">
+                <img src="${esc(tab.favicon || GLOBE)}" alt="">
+                <span class="title">${esc(tab.title)}</span>
+                <small>${esc(tab.url)}</small>
+            </button></li>`).join("");
+
+        $("tab-search-empty").hidden = items.length !== 0;
+    };
+
+    const choose = button => {
+        if (!button) return;
+
+        activeId = Number(button.dataset.tab);
+
+        closeModal();
+
+        renderTabs();
+        activateTab();
+    };
+
+    input.addEventListener("input", draw);
+
+    root.addEventListener("keydown", event => {
+        const buttons = [...list.querySelectorAll("button")];
+
+        const index = buttons.indexOf(document.activeElement);
+
+        if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+            event.preventDefault();
+
+            const next = event.key === "ArrowDown"
+                ? Math.min(index + 1, buttons.length - 1)
+                : Math.max(index - 1, 0);
+
+            if (buttons[next]) buttons[next].focus();
+        } else if (event.key === "Enter") {
+            event.preventDefault();
+
+            choose(index === -1 ? buttons[0] : buttons[index]);
+        }
+    });
+
+    list.addEventListener("click", event => {
+        const button = event.target.closest ? event.target.closest("button[data-tab]") : null;
+
+        choose(button);
+    });
+
+    draw();
+
+    input.focus();
+}
+
+/* FULLSCREEN (F11, or the menu): the whole screen, with no browser of
+   your own around the window. A browser keeps some keys for itself;
+   in full screen, Clayium can take them all (the experiment below). */
+
+let keyboardLocked = false;
+
+function keyboardLockSupported() {
+    return Boolean(navigator.keyboard && typeof navigator.keyboard.lock === "function");
+}
+
+/* navigator.keyboard.lock() asks for every key. It takes effect only in
+   full screen, so it is asked for before full screen is entered, as
+   the Keyboard Lock API advises, and given back when the experiment
+   is turned off. A browser without the API ignores the whole thing,
+   and its own shortcuts stay its own. */
+
+function applyKeyboardLock() {
+    if (!keyboardLockSupported()) return;
+
+    const wanted = flagEnabled("clayium-keyboard-capture");
+
+    if (wanted && !keyboardLocked) {
+        keyboardLocked = true;
+
+        navigator.keyboard.lock().catch(() => {
+            keyboardLocked = false;
+        });
+    } else if (!wanted && keyboardLocked) {
+        keyboardLocked = false;
+
+        navigator.keyboard.unlock();
+    }
+}
+
+/* What the pages say about it, in the browser it runs in. */
+
+function keyboardCaptureNote() {
+    const kept = "Your browser keeps a few keys for itself, such as Ctrl+T, Ctrl+W, Ctrl+Shift+T, Ctrl+L and F11";
+
+    if (!keyboardLockSupported()) {
+        return "This browser does not let a page capture the keyboard. " + kept + ", so they never reach Clayium; the menu has the same actions.";
+    }
+
+    if (!flagEnabled("clayium-keyboard-capture")) {
+        return kept + ". Clayium can capture the keyboard in full screen: turn on \"Capture the keyboard in full screen\" on clayium://flags.";
+    }
+
+    return kept + ". In full screen Clayium captures the keyboard (Chrome and Edge), so every shortcut works there: press F11 or choose Fullscreen in the menu. Press F11, or hold Esc, to leave.";
+}
+
+async function toggleFullscreen() {
+    applyKeyboardLock();
+
+    try {
+        if (!document.fullscreenElement) {
+            await document.documentElement.requestFullscreen();
+
+            setStatus(keyboardLocked
+                ? "Full screen, keyboard captured: every shortcut works. F11 leaves."
+                : "Full screen. F11 leaves.");
+        } else {
+            await document.exitFullscreen();
+
+            setStatus("Full screen off.");
+        }
+    } catch {
+        setStatus("Fullscreen unavailable.");
+    }
+}
+
+/* Leaving full screen another way (Esc held down) is said too. */
+
+document.addEventListener("fullscreenchange", () => {
+    if (!document.fullscreenElement) setStatus("Full screen off.");
+});
+
+/* CLEAR BROWSING DATA (Ctrl+Shift+Delete, or the menu): each kind of
+   what Clayium keeps can be cleared on its own. Settings take the look
+   and the experiments with them; Clayium starts again after that. */
+
+const DATA_KINDS = [
+    ["history", "Browsing history", ["clayium_history"]],
+    ["downloads", "List of exports", ["clayium_downloads"]],
+    ["bookmarks", "Bookmarks", ["clayium_bookmarks"]],
+    ["notes", "Notes", ["clayium_notes"]],
+    ["todo", "To-do list", ["clayium_todo"]],
+    ["settings", "Settings, look and experiments", ["clayium_settings", "clayium_flags", THEME_KEY]]
+];
+
+function showClearData() {
+    const checks = DATA_KINDS.map(([id, label]) => `
+            <div class="clear-kind">
+                <input type="checkbox" id="clear-${id}" value="${id}" checked>
+                <label for="clear-${id}">${label}</label>
+            </div>`).join("");
+
+    showModal("Clear browsing data", `
+        <div id="clear-data">
+            <p>Choose what Clayium should forget. This cannot be undone.</p>
+            ${checks}
+            <div class="panel-actions">
+                <button type="button" id="clear-data-now">Clear</button>
+            </div>
+        </div>`);
+
+    $("clear-data-now").onclick = () => {
+        const chosen = [...$("clear-data").querySelectorAll("input:checked")].map(input => input.value);
+
+        if (!chosen.length) return;
+
+        const done = clearData(chosen);
+
+        closeModal();
+
+        setStatus("Cleared: " + done.join(", ") + ".");
+
+        if (chosen.includes("settings")) location.reload();
+    };
+}
+
+function clearData(kindIds) {
+    const done = [];
+
+    DATA_KINDS.forEach(([id, label, keys]) => {
+        if (!kindIds.includes(id)) return;
+
+        keys.forEach(key => localStorage.removeItem(key));
+
+        if (id === "history") historyData = [];
+        else if (id === "downloads") downloads = [];
+        else if (id === "bookmarks") bookmarks = [];
+
+        done.push(label.toLowerCase());
+    });
+
+    updateAddressSuggestions();
+
+    /* A panel that lists what was cleared is closed, not left stale. */
+
+    closePanel();
+
+    return done;
+}
+
+/* BACKUP: everything Clayium keeps, in one file, and back again. */
+
+const BACKUP_KEYS = [
+    "clayium_settings",
+    "clayium_flags",
+    THEME_KEY,
+    "clayium_bookmarks",
+    "clayium_history",
+    "clayium_downloads",
+    "clayium_notes",
+    "clayium_todo",
+    "clayium_scores"
+];
+
+function buildBackup() {
+    const data = {};
+
+    BACKUP_KEYS.forEach(key => {
+        const value = localStorage.getItem(key);
+
+        if (value !== null) {
+            try {
+                data[key] = JSON.parse(value);
+            } catch {
+                /* A value that is not JSON is not worth keeping. */
+            }
+        }
+    });
+
+    /* What is in use now, even when it was never saved because it
+       never changed from the default. */
+
+    data["clayium_settings"] = settings;
+    data["clayium_flags"] = flagOverrides;
+    data[THEME_KEY] = currentTheme().id;
+
+    return {
+        app: "Clayium",
+        version: BROWSER_VERSION,
+        saved: new Date().toISOString(),
+        data
+    };
+}
+
+function exportBackup() {
+    exportJSON("clayium-backup.json", buildBackup());
+}
+
+$("backup-file").addEventListener("change", async event => {
+    const file = event.target.files?.[0];
+
+    if (!file) return;
+
+    try {
+        const backup = JSON.parse(await file.text());
+
+        if (!backup || backup.app !== "Clayium" || !backup.data || typeof backup.data !== "object") {
+            throw new Error("That is not a Clayium backup file.");
+        }
+
+        const keys = Object.keys(backup.data).filter(key => BACKUP_KEYS.includes(key));
+
+        if (!keys.length) throw new Error("The backup holds nothing Clayium keeps.");
+
+        keys.forEach(key => localStorage.setItem(key, JSON.stringify(backup.data[key])));
+
+        setStatus("Backup restored. Clayium starts again with it...");
+
+        setTimeout(() => location.reload(), 600);
+    } catch (error) {
+        showModal("Restore Failed", `
+            <h3>Unable to restore the backup.</h3>
+            <p>Select a file saved with "Save a backup".</p>
+            <p>${esc(error.message)}</p>`);
+    }
+
+    event.target.value = "";
+});
 
 /* MAIN MENU */
 
@@ -4706,6 +6501,7 @@ function showMainMenu() {
                 ${menuButton("menu-settings", MENU_ICONS.settings, "Settings")}
                 ${menuButton("menu-themes", MENU_ICONS.themes, "Themes")}
                 ${menuButton("menu-downloads", MENU_ICONS.downloads, "Downloads")}
+                ${menuButton("menu-clear-data", MENU_ICONS.history, "Clear Browsing Data")}
             </div>
         </section>
 
@@ -4714,6 +6510,7 @@ function showMainMenu() {
 
             <div class="menu-button-list">
                 ${menuButton("menu-user-agent", MENU_ICONS.userAgent, "User-Agent Check")}
+                ${menuButton("menu-docs", MENU_ICONS.about, "Clayium Docs")}
                 ${menuButton("menu-about", MENU_ICONS.about, "About Clayium")}
             </div>
         </section>
@@ -4739,15 +6536,19 @@ function showMainMenu() {
     $("menu-fullscreen").onclick = async () => {
         closePanel();
 
-        try {
-            if (!document.fullscreenElement) {
-                await document.documentElement.requestFullscreen();
-            } else {
-                await document.exitFullscreen();
-            }
-        } catch {
-            setStatus("Fullscreen unavailable.");
-        }
+        await toggleFullscreen();
+    };
+
+    $("menu-clear-data").onclick = () => {
+        closePanel();
+
+        showClearData();
+    };
+
+    $("menu-docs").onclick = () => {
+        closePanel();
+
+        openClayiumPage("clayium://docs");
     };
 
     $("menu-bookmarks").onclick = () => {
@@ -4803,7 +6604,7 @@ function showMainMenu() {
                 <p>An Chromium-like interface built using HTML.</p>
                 <p>Includes Incognito tab mode for secure browsing.</p>
                 <p>Colorful web. On your way.</p>
-                <p>Copyright © July 2026 Clayium</p>
+                <p>Copyright © December 12, 2026 Clayium</p>
                 <p>
                     <small>
                         This is running on your web browser. 
@@ -5028,6 +6829,21 @@ document.addEventListener("keydown", event => {
         return;
     }
 
+    /* Some browsers keep these two for themselves; the menu and the
+       button in the tab strip are there as well. */
+
+    if (event.ctrlKey && event.shiftKey && lower === "a") {
+        event.preventDefault();
+        showTabSearch();
+        return;
+    }
+
+    if (event.ctrlKey && event.shiftKey && key === "Delete") {
+        event.preventDefault();
+        showClearData();
+        return;
+    }
+
     if (event.ctrlKey && event.shiftKey && (key === "PageUp" || key === "PageDown")) {
         event.preventDefault();
         moveActiveTab(key === "PageUp" ? -1 : 1);
@@ -5037,6 +6853,48 @@ document.addEventListener("keydown", event => {
     if (event.ctrlKey && !event.shiftKey && lower === "t") {
         event.preventDefault();
         createTab();
+        return;
+    }
+
+    /* Chrome-style new-window shortcut falls back to a new Clayium tab. */
+    if (event.ctrlKey && !event.shiftKey && lower === "n") {
+        event.preventDefault();
+        createTab();
+        return;
+    }
+
+    /* Ctrl+A keeps the browser's native Select All behavior. */
+    if (event.ctrlKey && !event.shiftKey && lower === "a") {
+        if (event.target === $("address") || event.target === $("tab-search-inline")) {
+            event.preventDefault();
+            event.target.select();
+        }
+        return;
+    }
+
+    if (event.ctrlKey && !event.shiftKey && lower === "0") {
+        event.preventDefault();
+        const tab = activeTab();
+        if (tab) setZoom(tab, 1);
+        return;
+    }
+
+    if (event.ctrlKey && !event.shiftKey && (key === "+" || key === "=" || key === "-")) {
+        event.preventDefault();
+        const tab = activeTab();
+        if (tab) {
+            const current = tab.zoom || 1;
+            const next = key === "-" ? current / 1.1 : current * 1.1;
+            setZoom(tab, Math.max(0.5, Math.min(2, next)));
+        }
+        return;
+    }
+
+    /* Ctrl+F is left to the browser's native Find-in-page command. */
+
+    if (event.ctrlKey && !event.shiftKey && lower === "p") {
+        event.preventDefault();
+        window.print();
         return;
     }
 
@@ -5149,10 +7007,28 @@ document.addEventListener("keydown", event => {
         return;
     }
 
+    if (key === "F11") {
+        event.preventDefault();
+        toggleFullscreen();
+        return;
+    }
+
     if (key === "Escape") {
+        const somethingOpen = !$("overlay").hidden
+            || !$("modal-overlay").hidden
+            || !$("context-menu").hidden;
+
         closePanel();
         closeModal();
         hideContextMenu();
+
+        /* With the keyboard captured, the browser hands Escape to
+           Clayium. Once nothing is open, leaving full screen is the
+           one thing left for it to do. */
+
+        if (!somethingOpen && document.fullscreenElement) {
+            document.exitFullscreen().catch(() => {});
+        }
 
     }
 });
@@ -5161,6 +7037,17 @@ document.addEventListener("keydown", event => {
 
 function renderDocument(tab, html) {
     tab.usesSrcdoc = true;
+
+    /* Clayium's own tool pages use the same Segoe UI typography as the
+       browser chrome, without changing the appearance of visited sites. */
+    if (isInternalURL(tab.url)) {
+        const fontStyle = '<style id="clayium-font-family">html,body,body *{font-family:var(--w7-font-family)!important}</style>';
+        if (/<head[^>]*>/i.test(html)) {
+            html = html.replace(/<head[^>]*>/i, match => match + fontStyle);
+        } else {
+            html = fontStyle + html;
+        }
+    }
 
     tab.frame.setAttribute(
         "sandbox",
@@ -5187,6 +7074,7 @@ const INTERNAL_PAGES = {
     calculator: ["Calculator", calculatorPageHTML],
     password: ["Password", passwordPageHTML],
     "search-engine": ["Search engine", searchEnginePageHTML],
+    docs: ["Clayium Docs", docsPageHTML],
     shortcuts: ["Keyboard shortcuts", shortcutsPageHTML],
     "whats-new": ["What's new", whatsNewPageHTML]
 };
@@ -5269,7 +7157,7 @@ body {
     padding: 24px 16px;
     background: radial-gradient(ellipse at 50% 0%, #eaf4fd 0%, #ffffff 62%);
     color: #294a66;
-    font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+    font-family: var(--w7-font-family);
 }
 
 body.private {
@@ -5551,6 +7439,13 @@ body {
 
 body.has-restart { padding-bottom: 64px; }
 
+#saved {
+    margin-left: auto;
+    margin-right: 16px;
+    color: #188038;
+    font-size: 13px;
+}
+
 [hidden] { display: none !important; }
 
 a { color: #1a73e8; text-decoration: none; }
@@ -5818,6 +7713,19 @@ const FLAGS_PAGE_SCRIPT = `
     var restart = document.getElementById("restart");
     var noResults = document.getElementById("no-results");
     var changed = false;
+    var savedTimer = null;
+
+    function showSaved() {
+        var note = document.getElementById("saved");
+
+        note.hidden = false;
+
+        clearTimeout(savedTimer);
+
+        savedTimer = setTimeout(function () {
+            note.hidden = true;
+        }, 2500);
+    }
 
     function updateSelect(wrap) {
         var select = wrap.querySelector("select");
@@ -5898,7 +7806,11 @@ const FLAGS_PAGE_SCRIPT = `
             select.addEventListener("change", function () {
                 updateSelect(wrap);
 
-                markChanged();
+                /* Only an experiment that is read at startup waits for
+                   a refresh; the others apply as they are chosen. */
+
+                if (flag.restart) markChanged();
+                else showSaved();
 
                 send({type: "flag", id: flag.id, value: select.value});
             });
@@ -5951,6 +7863,10 @@ const FLAGS_PAGE_SCRIPT = `
     });
 
     document.getElementById("reset").addEventListener("click", function () {
+        var waits = FLAGS.some(function (flag) {
+            return flag.restart && flag.value !== "default";
+        });
+
         document.querySelectorAll(".select").forEach(function (wrap) {
             var select = wrap.querySelector("select");
 
@@ -5958,6 +7874,9 @@ const FLAGS_PAGE_SCRIPT = `
 
             updateSelect(wrap);
         });
+
+        if (waits) markChanged();
+        else showSaved();
 
         send({type: "flags-reset"});
     });
@@ -5983,9 +7902,11 @@ const FLAGS_PAGE_SCRIPT = `
         });
     });
 
-    if (FLAGS.some(function (flag) { return flag.value !== "default"; })) {
-        markChanged();
-    }
+    /* The notice is shown only while a change is waiting for the
+       next start. Clayium clears its note when it starts, so after a
+       refresh this is false and nothing is asked for. */
+
+    if (PENDING) markChanged();
 
     send({type: "title", title: document.title});
 })();
@@ -5998,8 +7919,14 @@ function flagsPageHTML() {
         description: flag.description,
         idText: "#" + flag.id,
         supported: true,
+        restart: Boolean(flag.restart),
         value: flagOverrides[flag.id] || "default"
     }));
+
+    /* True when an experiment that is read at startup has changed
+       since Clayium started; the notice is shown until then. */
+
+    const pending = JSON.stringify(flagsPendingRestart === true);
 
     const data = JSON.stringify(list).replace(/</g, "\\u003c");
 
@@ -6035,6 +7962,7 @@ ${FLAGS_PAGE_CSS}
 <main class="container">
     <div class="title-row">
         <h1>Experiments</h1>
+        <span id="saved" hidden>Saved. It applies at once.</span>
         <span id="version">${BROWSER_VERSION}</span>
     </div>
 
@@ -6048,7 +7976,9 @@ ${FLAGS_PAGE_CSS}
 
     <p class="beta">
         Interested in cool new Clayium features? Visit the
-        <a href="${CLAYIUM_REPOSITORY}" data-clayium>Clayium website</a>.
+        <a href="${CLAYIUM_REPOSITORY}" data-clayium>Clayium website</a>,
+        or read about everything it does on
+        <a href="clayium://docs" data-clayium>clayium://docs</a>.
     </p>
 
     <div class="tabs" role="tablist">
@@ -6066,16 +7996,18 @@ ${FLAGS_PAGE_CSS}
 <div class="restart-bar" id="restart" hidden>
     <div class="container row">
         <span>
-            Your changes will take effect the next time you relaunch
-            Clayium.
+            Saved. This experiment is read when Clayium starts, so it
+            takes effect after a refresh. Every other experiment on
+            this page applies at once.
         </span>
 
-        <button type="button" id="relaunch">Relaunch</button>
+        <button type="button" id="relaunch">Refresh now</button>
     </div>
 </div>
 
 <script>
 const FLAGS = ${data};
+const PENDING = ${pending};
 const TOKEN = ${JSON.stringify(PAGE_TOKEN)};
 ${FLAGS_PAGE_SCRIPT}
 <\/script>
@@ -7499,6 +9431,7 @@ const CLAYIUM_URLS = [
     ["The browser", [
         ["Themes", "clayium://themes", "The look of the window"],
         ["Experiments", "clayium://flags", "Turn experiments on or off"],
+        ["Clayium Docs", "clayium://docs", "How everything works: tabs, shortcuts, pages, settings, experiments and your data"],
         ["What's new", "clayium://whats-new", "The changes of each version"],
         ["About", "clayium://about", "Version, settings and credits"],
         ["Clayium URLs", "clayium://clayium-urls", "This page"]
@@ -8014,6 +9947,18 @@ kbd {
     color: #1a73e8;
 }
 
+/* A note on a tool page, such as where the keys go. */
+
+.note {
+    margin: 0 0 16px;
+    padding: 10px 14px;
+    border-left: 3px solid #1a73e8;
+    border-radius: 0 8px 8px 0;
+    background: #f1f6fd;
+    color: #202124;
+    line-height: 1.5;
+}
+
 /* The search engine page: a card for each engine. */
 
 .engines {
@@ -8234,6 +10179,277 @@ ${cards}
 `
     });
 }
+
+/* CLAYIUM DOCS (clayium://docs): how everything works. The tables of
+   shortcuts, pages, looks and experiments are made from the lists the
+   browser itself uses, so the page cannot fall behind them. */
+
+function docsPageHTML() {
+    const page = url => `<a href="${url}" data-clayium>${url}</a>`;
+
+    const contents = [
+        ["start", "Getting started"],
+        ["tabs", "Tabs"],
+        ["shortcuts", "Keyboard shortcuts"],
+        ["pages", "Clayium pages"],
+        ["looks", "Looks"],
+        ["settings", "Settings"],
+        ["search", "Search and the homepage"],
+        ["experiments", "Experiments"],
+        ["data", "Your data"],
+        ["trouble", "Troubleshooting"]
+    ];
+
+    const shortcutRows = SHORTCUTS.map(([alternatives, text]) => `
+            <tr><td>${keysHTML(alternatives)}</td><td>${esc(text)}</td></tr>`).join("");
+
+    const pageRows = CLAYIUM_URLS.flatMap(([group, list]) => list.map(([name, url, text]) => `
+            <tr><td><small>${esc(group)}</small></td><td>${page(url)}</td><td>${esc(text)}</td></tr>`)).join("");
+
+    const lookRows = THEMES.map(theme => `
+            <tr><td>${esc(theme.name)}</td><td>${esc(theme.base)}</td></tr>`).join("");
+
+    const experimentRows = FLAGS.map(flag => `
+            <tr><td>${esc(flag.name)}</td><td>${flag.enabled ? "On" : "Off"}</td><td><code>#${esc(flag.id)}</code></td></tr>`).join("");
+
+    const engineRows = ENGINES.map(engine => `
+            <tr><td>${esc(engine.name)}</td><td>${esc(engine.home)}</td></tr>`).join("");
+
+    const toc = contents.map(([id, name]) => `<li><a href="#${id}">${esc(name)}</a></li>`).join("");
+
+    return internalPageDocument({
+        title: "Clayium Docs",
+        css: TOOL_PAGE_CSS + DOCS_PAGE_CSS,
+        body: `
+<main class="docs">
+    <h1>Clayium Docs</h1>
+
+    <p class="intro">How everything in Clayium works, for Clayium ${BROWSER_VERSION}. The tables on this page are made from the lists the browser itself uses.</p>
+
+    <nav class="toc" aria-label="Contents">
+        <h2>Contents</h2>
+        <ul>
+            ${toc}
+        </ul>
+    </nav>
+
+    <section id="start">
+        <h2>Getting started</h2>
+        <p>Clayium is a browser that runs inside a web page. Type an address or a search in the address bar and press Enter. The button at the left of the toolbar opens the menu, with new tabs, the homepage, the history, the bookmarks, the downloads, the look, Settings and these docs.</p>
+        <p>Websites are loaded through a Wisp server and drawn inside Clayium, so sites that refuse to be embedded in another page still work. The server can be changed in Settings &rarr; Network, where it can also be tested.</p>
+        <p>${esc(keyboardCaptureNote())}</p>
+    </section>
+
+    <section id="tabs">
+        <h2>Tabs</h2>
+        <ul>
+            <li><strong>Open and close.</strong> Ctrl+T opens a tab and Ctrl+W closes it. A click with the middle mouse button closes a tab too. Double-click an empty part of the tab strip to open a tab there.</li>
+            <li><strong>Move between tabs.</strong> Ctrl+Tab and Ctrl+Shift+Tab, or Ctrl and a number from 1 to 8 for that tab and Ctrl+9 for the last one. With many tabs open, Ctrl+Shift+A or the search button in the tab strip lists them to search by title or address.</li>
+            <li><strong>Right-click a tab</strong> for New tab, Reload, Duplicate, Pin, Reopen closed tab, Close, Close other tabs and Close tabs to the right. Ctrl+Shift+T reopens the tab that was closed last.</li>
+            <li><strong>Move a tab</strong> with Ctrl+Shift+PageUp and Ctrl+Shift+PageDown. Pinned tabs stay at the start of the strip and show only their icon.</li>
+            <li><strong>Two pages at once.</strong> Settings &rarr; Tabs &rarr; Split Tabs, or Ctrl+Shift+S: click one tab, then another, and both are shown side by side.</li>
+            <li><strong>Tabs in a column.</strong> The experiment "Show the tabs in a column on the left" puts the strip down the left of the window, so every tab shows its whole title. See ${page("clayium://flags")}.</li>
+            <li><strong>Incognito tabs</strong> (the menu, or Ctrl+Shift+N) do not save visits to the browsing history.</li>
+            <li><strong>Alt+Enter</strong> in the address bar opens what was typed in a new tab, leaving the page shown.</li>
+            <li><strong>Zoom.</strong> Ctrl and + or &minus;, and Ctrl+0 for 100%. The zoom is kept for each website with the experiment "Remember the zoom level of each website".</li>
+        </ul>
+    </section>
+
+    <section id="shortcuts">
+        <h2>Keyboard shortcuts</h2>
+        <p>Every key combination Clayium knows. ${esc(keyboardCaptureNote())}</p>
+        <table>
+            <thead><tr><th>Keys</th><th>What it does</th></tr></thead>
+            <tbody>${shortcutRows}
+            </tbody>
+        </table>
+        <p>The same list is on ${page("clayium://shortcuts")}.</p>
+    </section>
+
+    <section id="pages">
+        <h2>Clayium pages</h2>
+        <p>Pages of Clayium itself. Every address starts with <code>clayium://</code>; ${page("clayium://clayium-urls")} lists them as well.</p>
+        <table>
+            <thead><tr><th>Group</th><th>Address</th><th>What it is for</th></tr></thead>
+            <tbody>${pageRows}
+            </tbody>
+        </table>
+    </section>
+
+    <section id="looks">
+        <h2>Looks</h2>
+        <p>The whole window is drawn in the style of a version of Windows: the title bar, the tabs, the buttons, the menus, the dialogs and the screen shown when Clayium is closed. Choose one in Settings &rarr; Appearance, from the menu, or on ${page("clayium://themes")}; the choice is kept.</p>
+        <table>
+            <thead><tr><th>Look</th><th>Style sheet</th></tr></thead>
+            <tbody>${lookRows}
+            </tbody>
+        </table>
+    </section>
+
+    <section id="settings">
+        <h2>Settings</h2>
+        <p>Settings is in the menu. The panel is a form: change what you like and press Enter or Save Settings. Reset Defaults brings back the look, the search engine, the network settings and every experiment.</p>
+        <ul>
+            <li><strong>Search.</strong> The engine searches go through, chosen on ${page("clayium://search-engine")}. Its own page is the homepage; there is no separate homepage.</li>
+            <li><strong>Network.</strong> The Wisp server websites are loaded through, with a test of the connection.</li>
+            <li><strong>Tabs.</strong> Split Tabs, and turning a split off.</li>
+            <li><strong>Experiments.</strong> A link to ${page("clayium://flags")}.</li>
+            <li><strong>Appearance.</strong> The look of the window, and a link to the Themes page.</li>
+            <li><strong>Data Management.</strong> Import and export bookmarks and history; save a backup of everything Clayium keeps, and restore one.</li>
+        </ul>
+    </section>
+
+    <section id="search">
+        <h2>Search and the homepage</h2>
+        <p>Words that are not an address are searched. The engine is chosen on ${page("clayium://search-engine")}, and the Home button and a new tab open that engine's own page.</p>
+        <table>
+            <thead><tr><th>Engine</th><th>Its page</th></tr></thead>
+            <tbody>${engineRows}
+            </tbody>
+        </table>
+        <p>Experiments that change searching: "Always use HTTPS", "Show suggestions in the address bar", "Open address bar searches in a new tab", "Search with DuckDuckGo in Incognito tabs" and "Open a blank New Tab page".</p>
+    </section>
+
+    <section id="experiments">
+        <h2>Experiments</h2>
+        <p>${page("clayium://flags")} turns experiments on, off or back to their default. A choice applies at once. Two experiments are read when Clayium starts, "Restore tabs after relaunch" and "Reopen the tabs from last time"; a change to one of them takes effect after a refresh, and the page says so until then.</p>
+        <table>
+            <thead><tr><th>Experiment</th><th>Default</th><th>Id</th></tr></thead>
+            <tbody>${experimentRows}
+            </tbody>
+        </table>
+    </section>
+
+    <section id="data">
+        <h2>Your data</h2>
+        <p>Clayium keeps everything in the storage of the browser it runs in, under names that start with <code>clayium_</code>. Nothing is sent anywhere.</p>
+        <table>
+            <thead><tr><th>What</th><th>Kept as</th></tr></thead>
+            <tbody>
+                <tr><td>Settings (engine, Wisp server)</td><td><code>clayium_settings</code></td></tr>
+                <tr><td>Experiment choices</td><td><code>clayium_flags</code></td></tr>
+                <tr><td>The look</td><td><code>clayium_theme</code></td></tr>
+                <tr><td>Bookmarks</td><td><code>clayium_bookmarks</code></td></tr>
+                <tr><td>Browsing history</td><td><code>clayium_history</code></td></tr>
+                <tr><td>List of exports</td><td><code>clayium_downloads</code></td></tr>
+                <tr><td>Notes</td><td><code>clayium_notes</code></td></tr>
+                <tr><td>To-do list</td><td><code>clayium_todo</code></td></tr>
+                <tr><td>Best score of Clayium Pig</td><td><code>clayium_scores</code></td></tr>
+            </tbody>
+        </table>
+        <ul>
+            <li><strong>Incognito tabs</strong> do not add visits to the history. With "Do not save browsing history" on, no tab does.</li>
+            <li><strong>Clear browsing data</strong> (the menu, or Ctrl+Shift+Delete) removes chosen kinds: history, the list of exports, bookmarks, notes, the to-do list, or the settings with the look and the experiments.</li>
+            <li><strong>A backup</strong> (Settings &rarr; Data Management &rarr; Save a backup) is one file with all of it. Restore a backup reads that file back and starts Clayium again with it.</li>
+            <li><strong>Import and export</strong> of bookmarks (JSON or a browser's HTML) and of history are in the same place.</li>
+        </ul>
+    </section>
+
+    <section id="trouble">
+        <h2>Troubleshooting</h2>
+        <ul>
+            <li><strong>A website does not load.</strong> Check the Wisp server: Settings &rarr; Network &rarr; Test Wisp server, or ${page("clayium://wisp")}. A different server address can be entered there.</li>
+            <li><strong>An experiment did something you do not like.</strong> Set it back to Default on ${page("clayium://flags")}, or Reset all. A choice applies at once; the two that are read at startup apply after a refresh.</li>
+            <li><strong>Settings are not what they were.</strong> Settings &rarr; Reset Defaults, or restore a backup.</li>
+            <li><strong>Clayium itself.</strong> ${page("clayium://about")} shows the version, the look, the engine and what is stored.</li>
+        </ul>
+    </section>
+</main>`,
+        script: ""
+    });
+}
+
+const DOCS_PAGE_CSS = `
+.docs h2 {
+    margin: 30px 0 8px;
+    font-size: 20px;
+    font-weight: 400;
+}
+
+.docs section {
+    scroll-margin-top: 16px;
+}
+
+.docs ul {
+    line-height: 1.6;
+}
+
+.toc {
+    margin: 20px 0 0;
+    padding: 12px 18px;
+    border: 1px solid #dadce0;
+    border-radius: 12px;
+    background: #f8f9fa;
+}
+
+.toc h2 {
+    margin: 0 0 6px;
+    font-size: 13px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    color: #5f6368;
+}
+
+.toc ul {
+    columns: 2;
+    column-gap: 24px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.toc li {
+    break-inside: avoid;
+}
+
+table {
+    width: 100%;
+    margin: 10px 0 16px;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+
+th,
+td {
+    padding: 7px 10px;
+    border-bottom: 1px solid #e0e0e0;
+    text-align: left;
+    vertical-align: top;
+}
+
+th {
+    color: #5f6368;
+    font-weight: 600;
+}
+
+td small {
+    color: #5f6368;
+}
+
+td:first-child {
+    white-space: nowrap;
+}
+
+code {
+    padding: 1px 5px;
+    border-radius: 4px;
+    background: #f1f3f4;
+    font: 12px Consolas, "Courier New", monospace;
+}
+
+kbd {
+    display: inline-block;
+    min-width: 20px;
+    padding: 2px 5px;
+    border: 1px solid #c4c7cc;
+    border-bottom-width: 2px;
+    border-radius: 4px;
+    background: #f8f9fa;
+    font: 12px "Segoe UI", Tahoma, Arial, sans-serif;
+    text-align: center;
+}
+`;
 
 /* BOOKMARKS (clayium://bookmarks) */
 
@@ -8862,6 +11078,10 @@ const SHORTCUTS = [
     [[["Ctrl", "J"]], "Downloads"],
     [[["Ctrl", "+"], ["Ctrl", "-"]], "Zoom in, zoom out"],
     [[["Ctrl", "0"]], "Zoom back to 100%"],
+    [[["Alt", "Enter"]], "Open what was typed in a new tab"],
+    [[["Ctrl", "Shift", "A"]], "Search the open tabs"],
+    [[["Ctrl", "Shift", "Delete"]], "Clear browsing data"],
+    [[["F11"]], "Full screen on or off"],
     [[["Esc"]], "Close the menu, the panel or the dialog"]
 ];
 
@@ -8887,6 +11107,8 @@ function shortcutsPageHTML() {
 
     <p class="intro">What the keys do while Clayium has the focus, as the address box does not.</p>
 
+    <p class="note">${esc(keyboardCaptureNote())}</p>
+
     <table>
         <thead>
             <tr><th>Keys</th><th>Does</th></tr>
@@ -8903,6 +11125,27 @@ ${rows}
    newest first. */
 
 const RELEASE_NOTES = [
+    {
+        version: "162.4.1373.4954",
+        date: "December 2026",
+        changes: [
+            "The keyboard is captured in full screen (Chrome and Edge): every shortcut works there, even the keys the browser otherwise keeps for itself, such as Ctrl+T, Ctrl+W, Ctrl+Shift+T and Ctrl+L. Press F11 or choose Fullscreen in the menu; press F11 or hold Esc to leave. It is the experiment \"Capture the keyboard in full screen\".",
+            "The Keyboard shortcuts page and Clayium Docs say which keys the browser keeps and what to do about it, for the browser Clayium runs in."
+        ]
+    },
+    {
+        version: "160.0.1212.0002",
+        date: "December 2026",
+        changes: [
+            "Vertical Tabs: clayium://flags can put the tab strip in a column down the left of the window, with every tab showing its whole title.",
+            "Experiments apply at once. Only the two that are read when Clayium starts (restoring tabs, reopening the tabs from last time) wait for a refresh, and the notice for them goes away after a refresh.",
+            "Clayium Docs: clayium://docs explains everything (tabs, shortcuts, pages, looks, settings, experiments, your data), with tables made from the browser's own lists. It is in the menu, on the Clayium URLs page and on the About page.",
+            "Search tabs: Ctrl+Shift+A, or the new button in the tab strip, lists the open tabs to find one by title or address.",
+            "Clear browsing data (the menu, or Ctrl+Shift+Delete): history, the list of exports, bookmarks, notes, the to-do list, or the settings with the look and the experiments, each on its own.",
+            "Backup and restore (Settings > Data Management): one file with everything Clayium keeps, and a way to read it back.",
+            "F11 for full screen, Alt+Enter in the address bar to open what was typed in a new tab, and tab tooltips that show the address, and experiments for the cursor in the address bar of a new tab, seconds in the clock, the search-tabs button and opening the bookmarks bar in a new tab."
+        ]
+    },
     {
         version: "151.5.1209.0003",
         date: "December 2026",
@@ -10382,9 +12625,16 @@ window.addEventListener("message", event => {
         case "flag":
             if (!trusted) return;
 
-            setFlagOverride(String(data.id || ""), data.value);
+            {
+                const flag = FLAGS.find(item => item.id === String(data.id || ""));
 
-            setStatus("Experiment saved. Relaunch Clayium to apply it.");
+                setFlagOverride(flag ? flag.id : "", data.value);
+
+                setStatus(flag && flag.restart
+                    ? "Experiment saved. It takes effect after a refresh."
+                    : "Experiment saved. It applies at once.");
+
+            }
             break;
 
         case "flags-reset":
@@ -10409,11 +12659,7 @@ window.addEventListener("message", event => {
 
                 /* The pages that choose the engine show the new one. */
 
-                tabs.forEach(item => {
-                    if (item.url === "clayium://search-engine" && item.frame) {
-                        openInternalPage(item, item.url);
-                    }
-                });
+                redrawInternalPage("clayium://search-engine");
             }
             break;
 
@@ -10599,6 +12845,10 @@ function openClayiumPage(url) {
 }
 
 /* INITIALIZE */
+
+/* Apply the saved appearance after the browser DOM exists. This also
+   relocates the native window controls before the first usable frame. */
+applyTheme(currentTheme().id);
 
 applyFlagUI();
 renderBookmarks();

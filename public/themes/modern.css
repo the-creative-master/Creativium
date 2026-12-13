@@ -83,7 +83,44 @@
 }
 
 :root[data-theme="11"] {
-    /* WINDOWS 11: Mica. Rounded corners, soft cool greys, a title bar
+    /* WINDOWS 11: its own Fluent-inspired palette, distinct from
+       Windows 10's neutral grey treatment. */
+    --m-font: 9pt "Segoe UI Variable Text", "Segoe UI", "SegoeUI", "Noto Sans", sans-serif;
+    --m-fg: #202a36;
+    --m-fg-dim: #66788b;
+    --m-surface: #f7f9fc;
+    --m-line: #dce6f2;
+    --m-accent: #0067c0;
+    --m-accent-fg: #ffffff;
+    --m-win-bd: #c9d8e9;
+    --m-win-r: 10px;
+    --m-win-shadow: 0 10px 28px rgba(36, 65, 96, 0.16), 0 0 0 1px rgba(55, 91, 130, 0.05);
+    --m-title-bg: #e8eff8;
+    --m-title-fg: #202a36;
+    --m-title-font: 12px "Segoe UI Variable Text", "Segoe UI", "SegoeUI", "Noto Sans", sans-serif;
+    --m-title-h: 36px;
+    --m-cap-w: 46px;
+    --m-cap-hover: #dce8f7;
+    --m-cap-close: #c42b1c;
+    --m-cap-close-fg: #ffffff;
+    --m-btn-bg: #ffffff;
+    --m-btn-bg-h: #edf4fc;
+    --m-btn-bg-a: #dce9f8;
+    --m-btn-bd: 1px solid #c5d5e8;
+    --m-btn-bd-h: 1px solid #a9c5e3;
+    --m-btn-bd-a: 1px solid #8eb2da;
+    --m-btn-r: 6px;
+    --m-field-bd: 1px solid #c5d5e8;
+    --m-field-bd-focus: 1px solid #0067c0;
+    --m-field-r: 8px;
+    --m-menu-bg: #f7f9fc;
+    --m-menu-bd: #dce6f2;
+    --m-menu-h: #e5effa;
+    --m-menu-h-bd: #c9dcef;
+}
+
+:root[data-theme="10"] {
+    /* WINDOWS 10: matching neutral Windows 11-style baseline. Rounded corners, soft cool greys, a title bar
        of light rather than a colour, and a lighter red for Close. */
 
     --m-font: 9pt "Segoe UI Variable Text", "Segoe UI", "SegoeUI", "Noto Sans", sans-serif;

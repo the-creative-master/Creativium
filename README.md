@@ -1,6 +1,7 @@
 # Clayium - A web browser running in a web browser
 
-<img width="1365" height="767" alt="image" src="https://github.com/user-attachments/assets/61c5a36e-e002-40a4-a037-518590cde8ad" />
+
+<img width="1364" height="766" alt="image" src="https://github.com/user-attachments/assets/b41c7bd1-d38c-4f9f-b87a-204aa4499688" />
 
 <img width="1364" height="767" alt="image" src="https://github.com/UserArham/clayium/blob/main/photos/Screenshot%202026-12-04%20at%2012.52.21.png" />
 
@@ -36,7 +37,9 @@ Clayium inspires multiple products, including:
 - **Clayium URLs** - `clayium://clayium-urls` lists every page of Clayium itself (nothing but `clayium://` addresses), grouped and filterable, each one click away
 - **Tool pages** - `clayium://bookmarks` (search, open, remove), `clayium://history` (search, clear), `clayium://notes` (a page of notes saved as you type), `clayium://todo`, `clayium://calculator`, `clayium://password` (a random password made in the page), `clayium://shortcuts` and `clayium://whats-new`
 - **More clayium:// pages** - `clayium://about` (version, look, engine, homepage, user agent, what is stored), `clayium://themes`, `clayium://newtab`, `clayium://flags`, `clayium://wisp`, `clayium://pig` (the one game)
-- **Clayium flags** - Type `clayium://flags` in the address bar to turn browser experiments on or off (21 of them): startup, tabs, privacy and appearance, then relaunch Clayium to apply them. Among them: a clock in the status bar, hiding the zoom buttons, tabs below the page, and opening address bar searches in a new tab
+- **Clayium flags** - Type `clayium://flags` in the address bar to turn browser experiments on or off (27 of them): startup, tabs, privacy and appearance. A choice applies at once; only the two read at startup (restoring tabs, reopening the tabs from last time) wait for a refresh, and their notice goes away once Clayium has been refreshed. Among them: **Vertical Tabs** (the tab strip in a column down the left of the window), a clock in the status bar (with seconds if wanted), hiding the zoom buttons, tabs below the page, opening address bar searches in a new tab, the cursor in the address bar of a new tab, the search-tabs button, opening the bookmarks bar in a new tab, and **capturing the keyboard in full screen** (Chrome and Edge): in full screen every shortcut works, even keys the browser otherwise keeps for itself such as Ctrl+T, Ctrl+W, Ctrl+Shift+T and Ctrl+L; press F11 or hold Esc to leave
+- **Clayium Docs** - `clayium://docs` explains everything: getting started, tabs, every keyboard shortcut, every Clayium page, the looks, Settings, search, every experiment and your data, with tables made from the browser's own lists. It is in the menu, on `clayium://clayium-urls` and on the About page
+- **Search tabs, clear data, backup** - Ctrl+Shift+A (or the button in the tab strip) searches the open tabs by title or address; Clear Browsing Data (menu, or Ctrl+Shift+Delete) removes history, exports, bookmarks, notes, the to-do list or the settings each on its own; Settings → Data Management saves a backup of everything Clayium keeps and restores one. F11 is full screen and Alt+Enter opens the typed address in a new tab
 
 And so much more!
 
@@ -50,7 +53,7 @@ Wisp is a protocol by [MercuryWorkshop](https://github.com/MercuryWorkshop). Enc
 
 ## Version
 
-Version: 151.5.1209.0003
+Version: 160.0.1212.0003
 
 
 ## HTTP/2 proxy backend

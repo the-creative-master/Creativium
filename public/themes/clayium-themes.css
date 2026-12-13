@@ -785,3 +785,428 @@ body {
     display: block;
 }
 
+
+
+/* ------------------------------------------------------------------
+   CLAYIUM 158.4 — AERO / MODERN CHROME REFRESH
+   The native title-bar caption controls are intentionally untouched:
+   their existing minimize, maximize and close glyphs remain identical.
+   Windows 95, 98 and XP are intentionally excluded.
+   ------------------------------------------------------------------ */
+
+:root[data-theme="7"] {
+    --c-desktop:
+        radial-gradient(ellipse at 50% 0%, rgba(255,255,255,.9) 0%, rgba(225,242,255,.55) 30%, transparent 62%),
+        linear-gradient(135deg, #9fc9e8 0%, #6d9fc9 52%, #4779a7 100%);
+    --c-toolbar-bg: linear-gradient(180deg, rgba(250,253,255,.96), rgba(211,231,247,.94) 52%, rgba(174,207,232,.98));
+    --c-toolbar-border-top: #ffffff;
+    --c-toolbar-border-bottom: #86aeca;
+    --c-tabbar-bg: linear-gradient(180deg, rgba(240,248,255,.96), rgba(194,220,240,.96));
+    --c-address-bg: linear-gradient(180deg, #ffffff, #f3f9fe);
+    --c-address-bd: 1px solid #8eabc2;
+    --c-address-r: 6px;
+    --c-address-shadow: inset 0 1px 2px rgba(30,65,95,.13), 0 1px 0 rgba(255,255,255,.75);
+    --c-address-focus-bd: 1px solid #3d9bd8;
+    --c-address-focus-shadow: 0 0 0 2px rgba(65,164,224,.25), inset 0 1px 2px rgba(30,65,95,.08);
+    --c-bookbar-bg: linear-gradient(180deg, #e8f4fc, #c5dced);
+    --c-bookbar-bd: 1px solid #91b1ca;
+    --c-panel-bg: linear-gradient(180deg, #fbfdff, #edf5fb);
+    --c-panel-bd: #a9c2d6;
+    --c-panel-r: 7px;
+    --c-panel-heading: #244f73;
+}
+
+:root[data-theme="vista"] {
+    --c-desktop:
+        radial-gradient(ellipse at 50% 0%, rgba(255,255,255,.82), transparent 48%),
+        linear-gradient(145deg, #729dc9, #315f91 72%, #23466f);
+    --c-toolbar-bg: linear-gradient(180deg, rgba(245,251,255,.92), rgba(178,210,237,.88));
+    --c-toolbar-border-bottom: #6e9bc0;
+    --c-tabbar-bg: linear-gradient(180deg, rgba(225,241,253,.9), rgba(151,190,222,.9));
+    --c-address-bg: linear-gradient(#ffffff, #eaf4fc);
+    --c-address-bd: 1px solid #7d9fbd;
+    --c-address-r: 7px;
+    --c-address-shadow: inset 0 1px 3px rgba(0,35,75,.18);
+    --c-bookbar-bg: linear-gradient(#e3f1fb, #b9d4eb);
+    --c-bookbar-bd: 1px solid #7f9fbd;
+    --c-panel-bg: rgba(244,249,254,.96);
+    --c-panel-bd: #8caecc;
+    --c-panel-r: 8px;
+}
+
+:root[data-theme="8"] {
+    --c-desktop: linear-gradient(135deg, #b9d8ed, #6d9fc8);
+    --c-toolbar-bg: #ffffff;
+    --c-toolbar-border-bottom: #cbd8e3;
+    --c-tabbar-bg: #e9edf1;
+    --c-address-bg: #ffffff;
+    --c-address-bd: 1px solid #9ba8b4;
+    --c-address-r: 0;
+    --c-address-shadow: inset 0 1px 2px rgba(0,0,0,.08);
+    --c-address-focus-bd: 1px solid #1ba1e2;
+    --c-address-focus-shadow: 0 0 0 1px #1ba1e2;
+    --c-bookbar-bg: #f2f4f6;
+    --c-bookbar-bd: 1px solid #d5dce2;
+    --c-panel-bg: #ffffff;
+    --c-panel-bd: #cbd3da;
+    --c-panel-r: 0;
+    --c-panel-heading: #176f9d;
+}
+
+:root[data-theme="10"] {
+    --c-desktop:
+        radial-gradient(ellipse at 50% 28%, #2869a8, transparent 58%),
+        linear-gradient(145deg, #0d3158, #071b32);
+    --c-toolbar-bg: #f8f8f8;
+    --c-toolbar-border-bottom: #d1d1d1;
+    --c-tabbar-bg: #eeeeee;
+    --c-address-bg: #ffffff;
+    --c-address-bd: 1px solid #a6a6a6;
+    --c-address-r: 0;
+    --c-address-shadow: none;
+    --c-address-focus-bd: 1px solid #0078d7;
+    --c-address-focus-shadow: 0 0 0 1px #0078d7;
+    --c-bookbar-bg: #f3f3f3;
+    --c-bookbar-bd: 1px solid #d6d6d6;
+    --c-panel-bg: #ffffff;
+    --c-panel-bd: #c9c9c9;
+    --c-panel-r: 0;
+    --c-panel-heading: #202020;
+}
+
+:root[data-theme="11"] {
+    --c-desktop:
+        radial-gradient(ellipse at 18% 0%, #f8fbff, transparent 48%),
+        linear-gradient(145deg, #dfe8f3, #bdcbdc);
+    --c-toolbar-bg: rgba(246,247,249,.96);
+    --c-toolbar-border-top: #ffffff;
+    --c-toolbar-border-bottom: #e1e4e8;
+    --c-tabbar-bg: rgba(243,244,246,.96);
+    --c-address-bg: #ffffff;
+    --c-address-bd: 1px solid #d0d5dc;
+    --c-address-r: 8px;
+    --c-address-shadow: 0 1px 2px rgba(0,0,0,.05);
+    --c-address-focus-bd: 1px solid #0067c0;
+    --c-address-focus-shadow: 0 0 0 3px rgba(0,103,192,.14);
+    --c-bookbar-bg: rgba(243,244,246,.96);
+    --c-bookbar-bd: 1px solid #e1e4e8;
+    --c-panel-bg: #fafafa;
+    --c-panel-bd: #e3e5e8;
+    --c-panel-r: 10px;
+    --c-panel-heading: #202124;
+}
+
+/* Shared polish for the newer desktop families. No caption-control
+   selectors are included, so the _ O X artwork and hit areas stay put. */
+:root:not([data-theme="95"]):not([data-theme="98"]):not([data-theme="xp"]) #toolbar {
+    gap: 6px;
+    padding: 7px 10px;
+}
+
+:root:not([data-theme="95"]):not([data-theme="98"]):not([data-theme="xp"]) #toolbar .icon-button {
+    border-radius: 5px;
+    transition: background .14s ease, border-color .14s ease, box-shadow .14s ease;
+}
+
+:root:not([data-theme="95"]):not([data-theme="98"]):not([data-theme="xp"]) #toolbar .icon-button:hover {
+    background: rgba(255,255,255,.62);
+    border-color: rgba(95,135,170,.35);
+}
+
+:root:not([data-theme="95"]):not([data-theme="98"]):not([data-theme="xp"]) #tab-menu button[role="tab"] {
+    transition: background .14s ease, border-color .14s ease, box-shadow .14s ease;
+}
+
+:root:not([data-theme="95"]):not([data-theme="98"]):not([data-theme="xp"]) #bookmark-bar {
+    gap: 6px;
+}
+
+:root:not([data-theme="95"]):not([data-theme="98"]):not([data-theme="xp"]) .panel-item {
+    transition: background .12s ease;
+}
+
+:root:not([data-theme="95"]):not([data-theme="98"]):not([data-theme="xp"]) .panel-item:hover {
+    background: rgba(110,160,205,.08);
+}
+
+:root:not([data-theme="95"]):not([data-theme="98"]):not([data-theme="xp"]) .menu-button-list button {
+    border-radius: var(--c-panel-r, 5px) !important;
+}
+
+:root:not([data-theme="95"]):not([data-theme="98"]):not([data-theme="xp"]) .settings-section {
+    border-radius: var(--c-panel-r, 6px);
+}
+
+
+/* ------------------------------------------------------------------
+   CLAYIUM 158.4 — CHROME 152–158 INSPIRED BROWSER CHROME
+   Modern tab shapes, compact controls and a pill-shaped omnibox.
+   Windows 95, 98 and XP remain completely untouched. The native
+   title-bar caption controls (_ O X) are deliberately not selected.
+   ------------------------------------------------------------------ */
+
+:root:not([data-theme="95"]):not([data-theme="98"]):not([data-theme="xp"]) {
+    --chrome-ui-bg: #f1f3f4;
+    --chrome-ui-border: #d9dcdf;
+    --chrome-ui-text: #202124;
+    --chrome-ui-muted: #5f6368;
+    --chrome-ui-hover: #e3e6e8;
+    --chrome-ui-active: #ffffff;
+    --chrome-ui-accent: #1a73e8;
+    --chrome-ui-omnibox: #ffffff;
+    --chrome-ui-omnibox-hover: #f8fafd;
+}
+
+:root:not([data-theme="95"]):not([data-theme="98"]):not([data-theme="xp"]) #tab-menu {
+    align-items: end;
+    gap: 2px;
+    min-height: 43px;
+    padding: 7px 8px 0;
+    background: var(--chrome-ui-bg);
+    border-bottom: 1px solid var(--chrome-ui-border);
+}
+
+:root:not([data-theme="95"]):not([data-theme="98"]):not([data-theme="xp"]) #tab-menu button[role="tab"] {
+    position: relative;
+    min-width: 118px;
+    max-width: 240px;
+    min-height: 34px;
+    margin: 0;
+    padding: 5px 12px;
+    gap: 8px;
+    color: var(--chrome-ui-muted);
+    background: transparent;
+    border: 1px solid transparent;
+    border-bottom: 0;
+    border-radius: 10px 10px 0 0;
+    box-shadow: none;
+    font-size: 12px;
+    transition: background .13s ease, color .13s ease;
+}
+
+:root:not([data-theme="95"]):not([data-theme="98"]):not([data-theme="xp"]) #tab-menu button[role="tab"]:hover {
+    color: var(--chrome-ui-text);
+    background: rgba(60,64,67,.08);
+    border-color: transparent;
+}
+
+:root:not([data-theme="95"]):not([data-theme="98"]):not([data-theme="xp"]) #tab-menu button[role="tab"].active {
+    z-index: 1;
+    color: var(--chrome-ui-text);
+    background: var(--chrome-ui-active);
+    border: 1px solid var(--chrome-ui-border);
+    border-bottom: 1px solid var(--chrome-ui-active);
+    box-shadow: 0 -1px 2px rgba(60,64,67,.05);
+}
+
+:root:not([data-theme="95"]):not([data-theme="98"]):not([data-theme="xp"]) #tab-menu button[role="tab"].split-tab::after {
+    bottom: 2px;
+    left: 12px;
+    right: 12px;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--chrome-ui-accent);
+}
+
+:root:not([data-theme="95"]):not([data-theme="98"]):not([data-theme="xp"]) #new-tab {
+    align-self: center;
+    min-width: 28px;
+    width: 28px;
+    height: 28px;
+    margin: 0 0 3px 3px;
+    padding: 0;
+    color: var(--chrome-ui-muted);
+    background: transparent;
+    border: 0;
+    border-radius: 50%;
+}
+
+:root:not([data-theme="95"]):not([data-theme="98"]):not([data-theme="xp"]) #new-tab:hover {
+    color: var(--chrome-ui-text);
+    background: var(--chrome-ui-hover);
+}
+
+:root:not([data-theme="95"]):not([data-theme="98"]):not([data-theme="xp"]) #toolbar {
+    align-items: center;
+    gap: 5px;
+    min-height: 48px;
+    padding: 6px 12px;
+    color: var(--chrome-ui-text);
+    background: var(--chrome-ui-bg);
+    border-top: 0;
+    border-bottom: 0;
+}
+
+:root:not([data-theme="95"]):not([data-theme="98"]):not([data-theme="xp"]) #toolbar .icon-button {
+    flex-basis: 32px;
+    width: 32px;
+    min-width: 32px;
+    height: 32px;
+    min-height: 32px;
+    padding: 6px;
+    color: var(--chrome-ui-muted);
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: 50%;
+    box-shadow: none;
+}
+
+:root:not([data-theme="95"]):not([data-theme="98"]):not([data-theme="xp"]) #toolbar .icon-button:hover,
+:root:not([data-theme="95"]):not([data-theme="98"]):not([data-theme="xp"]) #toolbar .icon-button.active {
+    color: var(--chrome-ui-text);
+    background: var(--chrome-ui-hover);
+    border-color: transparent;
+}
+
+:root:not([data-theme="95"]):not([data-theme="98"]):not([data-theme="xp"]) #toolbar .icon-button:focus-visible,
+:root:not([data-theme="95"]):not([data-theme="98"]):not([data-theme="xp"]) #bookmark-star:focus-visible,
+:root:not([data-theme="95"]):not([data-theme="98"]):not([data-theme="xp"]) #bookmark-list-button:focus-visible {
+    outline: 2px solid var(--chrome-ui-accent);
+    outline-offset: 1px;
+}
+
+:root:not([data-theme="95"]):not([data-theme="98"]):not([data-theme="xp"]) #address-form {
+    min-width: 80px;
+    height: 36px;
+    margin: 0 5px;
+    padding: 0 12px;
+    gap: 9px;
+    color: var(--chrome-ui-text);
+    background: var(--chrome-ui-omnibox);
+    border: 1px solid transparent;
+    border-radius: 18px;
+    box-shadow: inset 0 0 0 1px rgba(60,64,67,.08);
+    transition: background .14s ease, box-shadow .14s ease;
+}
+
+:root:not([data-theme="95"]):not([data-theme="98"]):not([data-theme="xp"]) #address-form:hover {
+    background: var(--chrome-ui-omnibox-hover);
+    box-shadow: inset 0 0 0 1px rgba(60,64,67,.13);
+}
+
+:root:not([data-theme="95"]):not([data-theme="98"]):not([data-theme="xp"]) #address-form:focus-within {
+    background: #ffffff;
+    border-color: transparent;
+    box-shadow: 0 1px 3px rgba(60,64,67,.18), inset 0 0 0 1px rgba(26,115,232,.22);
+}
+
+:root:not([data-theme="95"]):not([data-theme="98"]):not([data-theme="xp"]) #address {
+    color: var(--chrome-ui-text);
+    font-size: 13px;
+}
+
+:root:not([data-theme="95"]):not([data-theme="98"]):not([data-theme="xp"]) #site-icon {
+    width: 18px;
+    height: 18px;
+}
+
+:root:not([data-theme="95"]):not([data-theme="98"]):not([data-theme="xp"]) #bookmark-star,
+:root:not([data-theme="95"]):not([data-theme="98"]):not([data-theme="xp"]) #bookmark-list-button {
+    width: 28px;
+    height: 28px;
+    min-width: 28px;
+    border: 0;
+    border-radius: 50%;
+}
+
+:root:not([data-theme="95"]):not([data-theme="98"]):not([data-theme="xp"]) #bookmark-star:hover,
+:root:not([data-theme="95"]):not([data-theme="98"]):not([data-theme="xp"]) #bookmark-list-button:hover {
+    background: var(--chrome-ui-hover);
+    border: 0;
+}
+
+:root:not([data-theme="95"]):not([data-theme="98"]):not([data-theme="xp"]) #bookmark-star svg,
+:root:not([data-theme="95"]):not([data-theme="98"]):not([data-theme="xp"]) #bookmark-list-button svg {
+    stroke: var(--chrome-ui-muted);
+}
+
+:root:not([data-theme="95"]):not([data-theme="98"]):not([data-theme="xp"]) #bookmark-bar {
+    min-height: 36px;
+    padding: 3px 14px;
+    gap: 4px;
+    color: var(--chrome-ui-text);
+    background: var(--chrome-ui-bg);
+    border-top: 0;
+    border-bottom: 1px solid var(--chrome-ui-border);
+}
+
+:root:not([data-theme="95"]):not([data-theme="98"]):not([data-theme="xp"]) .site-button {
+    min-height: 27px;
+    padding: 3px 8px;
+    border: 1px solid transparent;
+    border-radius: 6px;
+    color: var(--chrome-ui-text);
+    background: transparent;
+    font-size: 12px;
+}
+
+:root:not([data-theme="95"]):not([data-theme="98"]):not([data-theme="xp"]) .site-button:hover {
+    background: var(--chrome-ui-hover);
+}
+
+:root:not([data-theme="95"]):not([data-theme="98"]):not([data-theme="xp"]) .context-menu {
+    padding: 5px;
+    color: #202124;
+    background: #ffffff;
+    border: 1px solid #dadce0;
+    border-radius: 10px;
+    box-shadow: 0 8px 24px rgba(60,64,67,.22), 0 2px 5px rgba(60,64,67,.12);
+    font: 13px/1.35 "Arial", "Segoe UI", sans-serif;
+}
+
+:root:not([data-theme="95"]):not([data-theme="98"]):not([data-theme="xp"]) .context-menu::before {
+    display: none;
+}
+
+:root:not([data-theme="95"]):not([data-theme="98"]):not([data-theme="xp"]) .context-menu li button {
+    min-height: 32px;
+    padding: 6px 12px;
+    border: 1px solid transparent;
+    border-radius: 6px;
+}
+
+:root:not([data-theme="95"]):not([data-theme="98"]):not([data-theme="xp"]) .context-menu li button:hover,
+:root:not([data-theme="95"]):not([data-theme="98"]):not([data-theme="xp"]) .context-menu li button:focus-visible {
+    color: #202124;
+    background: #f1f3f4;
+    border-color: transparent;
+}
+
+:root:not([data-theme="95"]):not([data-theme="98"]):not([data-theme="xp"]) .context-menu li.sep {
+    margin: 5px 4px;
+    background: #e8eaed;
+}
+
+:root:not([data-theme="95"]):not([data-theme="98"]):not([data-theme="xp"]) #panel {
+    border-radius: 12px 0 0 12px;
+    box-shadow: -8px 0 28px rgba(32,33,36,.16);
+}
+
+:root:not([data-theme="95"]):not([data-theme="98"]):not([data-theme="xp"]) .panel-item {
+    border-bottom-color: rgba(60,64,67,.10);
+}
+
+:root:not([data-theme="95"]):not([data-theme="98"]):not([data-theme="xp"]) .settings-section {
+    border-radius: 10px;
+    box-shadow: 0 1px 2px rgba(60,64,67,.06);
+}
+
+@media (max-width: 760px) {
+    :root:not([data-theme="95"]):not([data-theme="98"]):not([data-theme="xp"]) #toolbar {
+        gap: 2px;
+        padding: 5px 6px;
+    }
+
+    :root:not([data-theme="95"]):not([data-theme="98"]):not([data-theme="xp"]) #toolbar .icon-button {
+        flex-basis: 29px;
+        width: 29px;
+        min-width: 29px;
+        height: 29px;
+        min-height: 29px;
+    }
+
+    :root:not([data-theme="95"]):not([data-theme="98"]):not([data-theme="xp"]) #address-form {
+        margin: 0 2px;
+        padding: 0 8px;
+    }
+}
