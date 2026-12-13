@@ -20,7 +20,7 @@
     --blue: #387fb9;
     --line: #a7bed1;
     --text: #294a66;
-    /* Font family extracted from 7.css --w7-font; no 7.css styles are loaded. */
+    /* Keep the same Segoe UI family across Vista, Windows 10 and Windows 11. */
     --w7-font: 9pt "Segoe UI", "SegoeUI", "Noto Sans", sans-serif;
     --w7-font-family: "Segoe UI", "SegoeUI", "Noto Sans", sans-serif;
 }
@@ -34,9 +34,10 @@ html, body {
     overflow: hidden;
 }
 
-/* Use only the font-family value from 7.css; no 7.css visual rules are imported. */
+/* Use Segoe UI throughout the Clayium interface without overriding
+   each theme's own font shorthand or the browser's monospace fields. */
 html, body, body * {
-    font-family: var(--w7-font-family) !important;
+    font-family: var(--w7-font-family);
 }
 
 body {
@@ -87,9 +88,9 @@ body {
 
 /* ORIGINAL 7.CSS WINDOW CONTROLS */
 
-#browser .title-bar-controls button,
-#panel .title-bar-controls button,
-#modal .title-bar-controls button {
+html:not([data-theme="vista"]) #browser .title-bar-controls button,
+html:not([data-theme="vista"]) #panel .title-bar-controls button,
+html:not([data-theme="vista"]) #modal .title-bar-controls button {
     border-radius: 0 !important;
 }
 
@@ -2192,7 +2193,7 @@ button:not(.title-bar-controls button):focus-visible {
         "95": "public/themes/98.css",
         "98": "public/themes/98.css",
         "xp": "public/themes/xp.css",
-        "vista": "public/themes/modern.css",
+        "vista": "public/themes/7.css",
         "8": "public/themes/modern.css",
         "10": "public/themes/modern.css",
         "11": "public/themes/modern.css"
@@ -2341,9 +2342,10 @@ html[data-theme="11"] #tab-search-trigger:active {
 }
 </style>
 
-<style id="windows11-tab-strip-spacing">
-/* Bring the tab strip a little closer to the version/title bar.
-   Reset the browser's default menu margins, which add extra vertical space. */
+<style id="windows10-11-tab-strip-spacing">
+/* Keep the tabs close to the version/title bar in both modern themes.
+   The browser's default menu margins otherwise create a large gap. */
+html[data-theme="10"] #tab-menu,
 html[data-theme="11"] #tab-menu {
     margin: 0 !important;
     padding-top: 4px !important;
@@ -2997,8 +2999,8 @@ const THEMES = [
     {
         id: "vista",
         name: "Windows Vista",
-        base: "public/themes/modern.css",
-        css: "modern.css",
+        base: "public/themes/7.css",
+        css: "7.css",
         title: "linear-gradient(180deg, #8fb6e6cc, #3572c0cc)",
         text: "#ffffff",
         body: "#f0f0f0",
