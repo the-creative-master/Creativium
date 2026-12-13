@@ -31,7 +31,7 @@ html, body {
     overflow: hidden;
 }
 
-/* Match 7.css's Segoe UI font stack across all Clayium browser UI. */
+/* Use only 7.css's Segoe UI font stack; keep all visual styling in Clayium themes. */
 html, body, body * {
     font-family: "Segoe UI", "SegoeUI", "Noto Sans", sans-serif !important;
 }
@@ -2171,7 +2171,7 @@ button:not(.title-bar-controls button):focus-visible {
         "95": "public/themes/98.css",
         "98": "public/themes/98.css",
         "xp": "public/themes/xp.css",
-        "vista": "public/themes/7.css",
+        "vista": "public/themes/modern.css",
         "8": "public/themes/modern.css",
         "10": "public/themes/modern.css",
         "11": "public/themes/modern.css"
@@ -2976,8 +2976,8 @@ const THEMES = [
     {
         id: "vista",
         name: "Windows Vista",
-        base: "public/themes/7.css",
-        css: "7.css",
+        base: "public/themes/modern.css",
+        css: "modern.css",
         title: "linear-gradient(180deg, #8fb6e6cc, #3572c0cc)",
         text: "#ffffff",
         body: "#f0f0f0",
