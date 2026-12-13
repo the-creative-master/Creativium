@@ -560,6 +560,54 @@ body {
     font-weight: 600;
 }
 
+#settings-nav .settings-search-toggle {
+    display: inline-grid;
+    place-items: center;
+    flex: 0 0 30px;
+    width: 30px;
+    min-width: 30px;
+    height: 30px;
+    min-height: 30px;
+    margin-left: auto;
+    padding: 5px;
+    border: 1px solid #a9bfd3;
+    border-radius: 3px;
+    background: #f8fbfe;
+}
+
+#settings-nav .settings-search-toggle:hover,
+#settings-nav .settings-search-toggle[aria-expanded="true"] {
+    background: #e3eff9;
+    border-color: #7fa8ca;
+}
+
+.settings-search-toggle svg {
+    width: 18px;
+    height: 18px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+}
+
+#settings-nav .settings-search-input {
+    flex: 1 1 125px;
+    width: 125px;
+    min-width: 90px;
+    height: 30px;
+    min-height: 30px;
+    padding: 4px 7px;
+    border: 1px solid #9eb9d1;
+    border-radius: 3px;
+    background: #fff;
+    color: #294a66;
+    outline: none;
+}
+
+#settings-nav .settings-search-input:focus {
+    border-color: #4b91c8;
+}
+
 .settings-section[hidden] { display: none !important; }
 
 /* PANELS */
@@ -5241,7 +5289,12 @@ function showSettings() {
             <button type="button" role="tab" data-settings-tab="experiments" aria-selected="false">Experiments</button>
             <button type="button" role="tab" data-settings-tab="appearance" aria-selected="false">Appearance</button>
             <button type="button" role="tab" data-settings-tab="data" aria-selected="false">Data</button>
+            <button type="button" id="settings-search-toggle" class="settings-search-toggle" aria-label="Search settings" title="Search settings">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.3"></circle><path d="m15.5 15.5 5 5"></path></svg>
+            </button>
+            <input type="text" id="settings-search-input" class="settings-search-input" placeholder="Find a setting..." aria-label="Find a setting" hidden>
          </nav>
+         <p id="settings-search-empty" class="settings-help" hidden>No settings found.</p>
 
          <section class="settings-section" data-settings-panel="search" role="tabpanel">
             <h4>Search</h4>
@@ -5358,17 +5411,80 @@ function showSettings() {
     );
 
     const settingsNav = $("settings-nav");
+    const settingsPanels = [...$("settings-form").querySelectorAll("[data-settings-panel]")];
+    const settingsSearchToggle = $("settings-search-toggle");
+    const settingsSearchInput = $("settings-search-input");
+    const settingsSearchEmpty = $("settings-search-empty");
+    let activeSettingsTab = "search";
+
+    function filterSettings() {
+        const query = settingsSearchInput.value.trim().toLowerCase();
+
+        if (!query) {
+            settingsPanels.forEach(panel => {
+                panel.hidden = panel.dataset.settingsPanel !== activeSettingsTab;
+            });
+            settingsNav.querySelectorAll("[data-settings-tab]").forEach(tab => {
+                tab.hidden = false;
+            });
+            settingsSearchEmpty.hidden = true;
+            return;
+        }
+
+        let matches = 0;
+
+        settingsPanels.forEach(panel => {
+            const text = (panel.textContent + " " +
+                [...panel.querySelectorAll("input, select, button, textarea")]
+                    .map(control => [control.value, control.placeholder, control.getAttribute("aria-label")].join(" "))
+                    .join(" ")).toLowerCase();
+            const match = text.includes(query);
+            panel.hidden = !match;
+            if (match) matches++;
+        });
+
+        settingsNav.querySelectorAll("[data-settings-tab]").forEach(tab => {
+            const panel = settingsPanels.find(item => item.dataset.settingsPanel === tab.dataset.settingsTab);
+            tab.hidden = !panel || panel.hidden;
+        });
+
+        settingsSearchEmpty.hidden = matches !== 0;
+    }
+
     settingsNav.querySelectorAll("[data-settings-tab]").forEach(button => {
         button.onclick = () => {
-            const selected = button.dataset.settingsTab;
+            activeSettingsTab = button.dataset.settingsTab;
             settingsNav.querySelectorAll("[data-settings-tab]").forEach(tab => {
-                const active = tab === button;
-                tab.setAttribute("aria-selected", active ? "true" : "false");
+                tab.setAttribute("aria-selected", tab === button ? "true" : "false");
             });
-            document.querySelectorAll("#settings-form [data-settings-panel]").forEach(panel => {
-                panel.hidden = panel.dataset.settingsPanel !== selected;
-            });
+            settingsSearchInput.value = "";
+            filterSettings();
         };
+    });
+
+    settingsSearchToggle.setAttribute("aria-expanded", "false");
+    settingsSearchToggle.onclick = () => {
+        const opening = settingsSearchInput.hidden;
+        settingsSearchInput.hidden = !opening;
+        settingsSearchToggle.setAttribute("aria-expanded", opening ? "true" : "false");
+
+        if (opening) {
+            settingsSearchInput.focus();
+        } else {
+            settingsSearchInput.value = "";
+            filterSettings();
+        }
+    };
+
+    settingsSearchInput.addEventListener("input", filterSettings);
+    settingsSearchInput.addEventListener("keydown", event => {
+        if (event.key === "Escape") {
+            settingsSearchInput.value = "";
+            settingsSearchInput.hidden = true;
+            settingsSearchToggle.setAttribute("aria-expanded", "false");
+            filterSettings();
+            settingsSearchToggle.focus();
+        }
     });
 
     $("settings-split").onclick = startSplitPick;
