@@ -1242,7 +1242,7 @@ body {
 }
 #tab-search-inline:focus { border-color: #8aa9c7; }
 
-:root[data-theme="10"],
+:root[data-theme="10"] #browser > .title-bar ,
 :root[data-theme="11"] #browser > .title-bar {
     display: flex !important;
     align-items: center;
@@ -1260,7 +1260,7 @@ body {
     color: #1a1a1a !important;
     box-shadow: none !important;
 }
-:root[data-theme="10"],
+:root[data-theme="10"] #toolbar ,
 :root[data-theme="11"] #toolbar {
     display: flex;
     flex-wrap: nowrap;
@@ -1269,7 +1269,7 @@ body {
     gap: 6px;
     background: #f3f3f3;
 }
-:root[data-theme="10"],
+:root[data-theme="10"] #address-form ,
 :root[data-theme="11"] #address-form {
     display: flex;
     flex: 1 1 auto;
@@ -1283,12 +1283,12 @@ body {
     box-shadow: none;
     overflow: hidden;
 }
-:root[data-theme="10"],
+:root[data-theme="10"] #address-form:focus-within ,
 :root[data-theme="11"] #address-form:focus-within {
     border-color: #0067c0;
     box-shadow: 0 0 0 1px #0067c0;
 }
-:root[data-theme="10"],
+:root[data-theme="10"] #browser > .title-bar > .title-bar-controls ,
 :root[data-theme="11"] #browser > .title-bar > .title-bar-controls {
     display: flex;
     align-items: stretch;
@@ -1297,7 +1297,7 @@ body {
     margin-left: auto;
     gap: 0;
 }
-:root[data-theme="10"],
+:root[data-theme="10"] #browser > .title-bar > .title-bar-controls button ,
 :root[data-theme="11"] #browser > .title-bar > .title-bar-controls button {
     flex: 0 0 46px;
     width: 46px !important;
@@ -1311,23 +1311,23 @@ body {
     box-shadow: none !important;
     background: transparent !important;
 }
-:root[data-theme="10"],
+:root[data-theme="10"] #browser > .title-bar > .title-bar-controls button:hover ,
 :root[data-theme="11"] #browser > .title-bar > .title-bar-controls button:hover {
     background: #e5e5e5 !important;
 }
-:root[data-theme="10"],
+:root[data-theme="10"] #browser > .title-bar > .title-bar-controls button#close-app:hover ,
 :root[data-theme="11"] #browser > .title-bar > .title-bar-controls button#close-app:hover {
     background: #c42b1c !important;
     color: #fff !important;
 }
 @media (max-width: 620px) {
-    :root[data-theme="10"],
+    :root[data-theme="10"] #browser > .title-bar > .title-bar-controls button ,
 :root[data-theme="11"] #browser > .title-bar > .title-bar-controls button {
         flex-basis: 34px;
         width: 34px !important;
         min-width: 34px !important;
     }
-    :root[data-theme="10"],
+    :root[data-theme="10"] #browser > .title-bar > .title-bar-controls ,
 :root[data-theme="11"] #browser > .title-bar > .title-bar-controls {
         margin-left: auto;
     }
@@ -1335,58 +1335,58 @@ body {
 
 /* Windows 11 browser chrome: replace the legacy blue gradients with
    the neutral surfaces, rounded fields and caption controls of Windows 11. */
-:root[data-theme="10"],
+:root[data-theme="10"] body ,
 :root[data-theme="11"] body { background: #f3f3f3 !important; color: #1a1a1a; }
-:root[data-theme="10"],
+:root[data-theme="10"] #browser ,
 :root[data-theme="11"] #browser {
     border: 0 !important; border-radius: 0 !important;
     background: #f3f3f3 !important; box-shadow: none !important;
 }
-:root[data-theme="10"],
+:root[data-theme="10"] #tab-menu ,
 :root[data-theme="11"] #tab-menu {
     min-height: 42px; align-items: center; gap: 4px;
     padding: 5px 10px 0; background: #f3f3f3 !important; border: 0 !important;
 }
-:root[data-theme="10"],
+:root[data-theme="10"] #tab-menu button[role="tab"] ,
 :root[data-theme="11"] #tab-menu button[role="tab"] {
     min-height: 34px; padding: 0 12px; border: 1px solid transparent;
     border-radius: 8px 8px 0 0; background: transparent; color: #333; box-shadow: none;
 }
-:root[data-theme="10"],
+:root[data-theme="10"] #tab-menu button[role="tab"]:hover ,
 :root[data-theme="11"] #tab-menu button[role="tab"]:hover { background: #e9e9e9; }
-:root[data-theme="10"],
+:root[data-theme="10"] #tab-menu button[role="tab"].active,,
 :root[data-theme="11"] #tab-menu button[role="tab"].active,
-:root[data-theme="10"],
+:root[data-theme="10"] #tab-menu button[role="tab"][aria-selected="true"] ,
 :root[data-theme="11"] #tab-menu button[role="tab"][aria-selected="true"] {
     background: #fff; border-color: #e5e5e5; color: #1a1a1a;
 }
-:root[data-theme="10"],
+:root[data-theme="10"] #toolbar ,
 :root[data-theme="11"] #toolbar {
     gap: 6px; padding: 6px 10px; background: #f3f3f3 !important; border: 0 !important;
 }
-:root[data-theme="10"],
+:root[data-theme="10"] #toolbar .icon-button ,
 :root[data-theme="11"] #toolbar .icon-button {
     border: 1px solid transparent; border-radius: 6px;
     background: transparent; color: #333; box-shadow: none;
 }
-:root[data-theme="10"],
+:root[data-theme="10"] #toolbar .icon-button:hover ,
 :root[data-theme="11"] #toolbar .icon-button:hover { background: #e5e5e5; }
-:root[data-theme="10"],
+:root[data-theme="10"] #address-form ,
 :root[data-theme="11"] #address-form {
     height: 40px; border: 1px solid #d1d1d1; border-radius: 9px;
     background: #fff; box-shadow: none;
 }
-:root[data-theme="10"],
+:root[data-theme="10"] #address ,
 :root[data-theme="11"] #address {
     color: #1a1a1a;
     font: 14px "Segoe UI Variable Text", "Segoe UI", "SegoeUI", sans-serif !important;
 }
-:root[data-theme="10"],
+:root[data-theme="10"] #browser > .title-bar > .title-bar-controls ,
 :root[data-theme="11"] #browser > .title-bar > .title-bar-controls {
     position: relative; z-index: 2; display: flex !important;
     flex: 0 0 auto; height: 38px; margin-left: 4px; background: transparent;
 }
-:root[data-theme="10"],
+:root[data-theme="10"] #browser > .title-bar > .title-bar-controls button ,
 :root[data-theme="11"] #browser > .title-bar > .title-bar-controls button {
     position: relative; display: block !important; flex: 0 0 46px;
     width: 46px !important; min-width: 46px !important; max-width: 46px !important;
@@ -1395,57 +1395,57 @@ body {
     background: transparent !important; color: #1a1a1a !important;
     box-shadow: none !important; cursor: default;
 }
-:root[data-theme="10"],
+:root[data-theme="10"] #browser > .title-bar > .title-bar-controls button::before,,
 :root[data-theme="11"] #browser > .title-bar > .title-bar-controls button::before,
-:root[data-theme="10"],
+:root[data-theme="10"] #browser > .title-bar > .title-bar-controls button::after ,
 :root[data-theme="11"] #browser > .title-bar > .title-bar-controls button::after {
     content: ""; position: absolute; left: 50%; top: 50%; box-sizing: border-box;
 }
-:root[data-theme="10"],
+:root[data-theme="10"] #browser > .title-bar > .title-bar-controls button[aria-label="Minimize"]::before ,
 :root[data-theme="11"] #browser > .title-bar > .title-bar-controls button[aria-label="Minimize"]::before {
     width: 10px; height: 1px; margin: 0 0 0 -5px; background: currentColor;
 }
-:root[data-theme="10"],
+:root[data-theme="10"] #browser > .title-bar > .title-bar-controls button[aria-label="Maximize"]::before ,
 :root[data-theme="11"] #browser > .title-bar > .title-bar-controls button[aria-label="Maximize"]::before {
     width: 10px; height: 9px; margin: -4px 0 0 -5px; border: 1px solid currentColor;
 }
-:root[data-theme="10"],
+:root[data-theme="10"] #browser > .title-bar > .title-bar-controls button[aria-label="Close"]::before,,
 :root[data-theme="11"] #browser > .title-bar > .title-bar-controls button[aria-label="Close"]::before,
-:root[data-theme="10"],
+:root[data-theme="10"] #browser > .title-bar > .title-bar-controls button[aria-label="Close"]::after ,
 :root[data-theme="11"] #browser > .title-bar > .title-bar-controls button[aria-label="Close"]::after {
     width: 12px; height: 1px; margin: -0.5px 0 0 -6px; background: currentColor;
 }
-:root[data-theme="10"],
+:root[data-theme="10"] #browser > .title-bar > .title-bar-controls button[aria-label="Close"]::before ,
 :root[data-theme="11"] #browser > .title-bar > .title-bar-controls button[aria-label="Close"]::before { transform: rotate(45deg); }
-:root[data-theme="10"],
+:root[data-theme="10"] #browser > .title-bar > .title-bar-controls button[aria-label="Close"]::after ,
 :root[data-theme="11"] #browser > .title-bar > .title-bar-controls button[aria-label="Close"]::after { transform: rotate(-45deg); }
-:root[data-theme="10"],
+:root[data-theme="10"] #browser > .title-bar > .title-bar-controls button:hover ,
 :root[data-theme="11"] #browser > .title-bar > .title-bar-controls button:hover { background: #e5e5e5 !important; }
-:root[data-theme="10"],
+:root[data-theme="10"] #browser > .title-bar > .title-bar-controls button#close-app:hover ,
 :root[data-theme="11"] #browser > .title-bar > .title-bar-controls button#close-app:hover {
     background: #c42b1c !important; color: #fff !important;
 }
-:root[data-theme="10"],
+:root[data-theme="10"] #bookmark-bar ,
 :root[data-theme="11"] #bookmark-bar {
     background: #f3f3f3 !important; border-bottom: 1px solid #e5e5e5 !important;
 }
-:root[data-theme="10"],
+:root[data-theme="10"] #bookmark-star,,
 :root[data-theme="11"] #bookmark-star,
-:root[data-theme="10"],
+:root[data-theme="10"] #bookmark-list-button ,
 :root[data-theme="11"] #bookmark-list-button { border-radius: 6px; }
-:root[data-theme="10"],
+:root[data-theme="10"] #browser > .status-bar ,
 :root[data-theme="11"] #browser > .status-bar {
     background: #f3f3f3; border-top: 1px solid #e5e5e5;
 }
 @media (max-width: 620px) {
-    :root[data-theme="10"],
+    :root[data-theme="10"] #browser > .title-bar > .title-bar-controls button ,
 :root[data-theme="11"] #browser > .title-bar > .title-bar-controls button {
         flex-basis: 34px; width: 34px !important; min-width: 34px !important; max-width: 34px !important;
     }
 }
 
 
-:root[data-theme="10"],
+:root[data-theme="10"] #browser > .title-bar .title-bar-text ,
 :root[data-theme="11"] #browser > .title-bar .title-bar-text {
     display: flex;
     align-items: center;
@@ -1453,7 +1453,7 @@ body {
     font: 12px "Segoe UI Variable Text", "Segoe UI", sans-serif;
     color: #444;
 }
-:root[data-theme="10"],
+:root[data-theme="10"] #browser > .title-bar .clayium-window-icon ,
 :root[data-theme="11"] #browser > .title-bar .clayium-window-icon {
     width: 16px;
     height: 16px;
