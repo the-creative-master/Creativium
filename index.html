@@ -1208,6 +1208,36 @@ body {
     width: 100%;
 }
 
+/* Chromebook-style frameless browser: hide the legacy _ O X title bar. */
+#browser > .title-bar { display: none !important; }
+
+/* Inline tab search sits immediately beside its chevron button. */
+#tab-search-inline {
+    display: inline-flex;
+    flex: 0 0 0;
+    width: 0;
+    min-width: 0;
+    height: 32px;
+    box-sizing: border-box;
+    padding: 0;
+    border: 0;
+    border-radius: 18px;
+    outline: none;
+    background: #fff;
+    color: #202124;
+    opacity: 0;
+    overflow: hidden;
+    transition: width .16s ease, opacity .16s ease, padding .16s ease;
+}
+#tab-search-inline.open {
+    flex: 0 0 190px;
+    width: 190px;
+    padding: 0 12px;
+    opacity: 1;
+    border: 1px solid #c7d2df;
+}
+#tab-search-inline:focus { border-color: #8aa9c7; }
+
 /* CHROMEBOOK / CHROME TAB SEARCH CHEVRON */
 
 #tab-search-trigger {
@@ -4166,8 +4196,44 @@ function renderTabs() {
     search.title = "Search tabs (Ctrl+Shift+A)";
     search.setAttribute("aria-label", "Search tabs");
     search.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>';
-    search.onclick = showTabSearch;
+    search.onclick = () => {
+        const input = menu.querySelector("#tab-search-inline");
+        input.classList.toggle("open");
+        if (input.classList.contains("open")) {
+            input.focus();
+        } else {
+            input.value = "";
+            renderTabs();
+        }
+    };
     menu.appendChild(search);
+
+    const inlineSearch = document.createElement("input");
+    inlineSearch.id = "tab-search-inline";
+    inlineSearch.type = "search";
+    inlineSearch.placeholder = "Search tabs";
+    inlineSearch.setAttribute("aria-label", "Search open tabs");
+    inlineSearch.title = "Search open tabs";
+    inlineSearch.addEventListener("input", () => {
+        const query = inlineSearch.value.trim().toLowerCase();
+        menu.querySelectorAll('button[role="tab"]').forEach(tabButton => {
+            const tab = tabs.find(item => String(item.id) === tabButton.dataset.tabId);
+            tabButton.hidden = Boolean(query) && Boolean(tab)
+                && !(tab.title + " " + tab.url).toLowerCase().includes(query);
+        });
+    });
+    inlineSearch.addEventListener("keydown", event => {
+        if (event.key === "Escape") {
+            inlineSearch.value = "";
+            inlineSearch.classList.remove("open");
+            renderTabs();
+        }
+        if (event.key === "Enter") {
+            const first = menu.querySelector('button[role="tab"]:not([hidden])');
+            if (first) first.click();
+        }
+    });
+    menu.appendChild(inlineSearch);
 
     displayedTabs().forEach(tab => {
         const button = document.createElement("button");
@@ -6707,6 +6773,52 @@ document.addEventListener("keydown", event => {
     if (event.ctrlKey && !event.shiftKey && lower === "t") {
         event.preventDefault();
         createTab();
+        return;
+    }
+
+    /* Chrome-style new-window shortcut falls back to a new Clayium tab. */
+    if (event.ctrlKey && !event.shiftKey && lower === "n") {
+        event.preventDefault();
+        createTab();
+        return;
+    }
+
+    /* Ctrl+A keeps the browser's native Select All behavior. */
+    if (event.ctrlKey && !event.shiftKey && lower === "a") {
+        if (event.target === $("address") || event.target === $("tab-search-inline")) {
+            event.preventDefault();
+            event.target.select();
+        }
+        return;
+    }
+
+    if (event.ctrlKey && !event.shiftKey && lower === "0") {
+        event.preventDefault();
+        const tab = activeTab();
+        if (tab) setZoom(tab, 1);
+        return;
+    }
+
+    if (event.ctrlKey && !event.shiftKey && (key === "+" || key === "=" || key === "-")) {
+        event.preventDefault();
+        const tab = activeTab();
+        if (tab) {
+            const current = tab.zoom || 1;
+            const next = key === "-" ? current / 1.1 : current * 1.1;
+            setZoom(tab, Math.max(0.5, Math.min(2, next)));
+        }
+        return;
+    }
+
+    if (event.ctrlKey && !event.shiftKey && lower === "f") {
+        event.preventDefault();
+        showFindPanel();
+        return;
+    }
+
+    if (event.ctrlKey && !event.shiftKey && lower === "p") {
+        event.preventDefault();
+        window.print();
         return;
     }
 
