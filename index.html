@@ -1208,47 +1208,44 @@ body {
     width: 100%;
 }
 
-/* FLAT SEARCH-TABS ICON IN THE BOOKMARKS BAR */
+/* CHROMEBOOK / CHROME TAB SEARCH CHEVRON */
 
-#bookmark-tab-search {
+#tab-search-trigger {
     display: inline-grid;
     place-items: center;
-    flex: 0 0 28px;
-    width: 28px;
-    min-width: 28px;
-    height: 28px;
-    min-height: 28px;
-    margin-left: 3px;
-    padding: 5px;
+    flex: 0 0 32px;
+    width: 32px;
+    min-width: 32px;
+    height: 32px;
+    min-height: 32px;
+    margin: 0 3px 2px 0;
+    padding: 0;
     border: 0 !important;
-    border-radius: 0 !important;
+    border-radius: 50% !important;
     outline: none !important;
     background: transparent !important;
-    color: #315f86;
+    color: #5f6368;
     box-shadow: none !important;
     cursor: pointer;
 }
 
-#bookmark-tab-search:hover,
-#bookmark-tab-search:focus-visible {
-    border: 0 !important;
-    outline: none !important;
-    background: #dceaf6 !important;
-    color: #234d70;
-    box-shadow: none !important;
+#tab-search-trigger:hover,
+#tab-search-trigger:focus-visible {
+    background: #dce5f1 !important;
+    color: #202124;
 }
 
-#bookmark-tab-search:active {
-    background: #cbdff0 !important;
+#tab-search-trigger:active {
+    background: #d2deec !important;
 }
 
-#bookmark-tab-search svg {
+#tab-search-trigger svg {
     display: block;
-    width: 18px;
-    height: 18px;
+    width: 20px;
+    height: 20px;
     fill: none;
     stroke: currentColor;
-    stroke-width: 1.8;
+    stroke-width: 2;
     stroke-linecap: round;
     stroke-linejoin: round;
 }
@@ -4161,6 +4158,17 @@ function renderTabs() {
 
     menu.innerHTML = "";
 
+    /* ChromeOS-style tab search sits at the far left of the tab strip.
+       Its downward chevron opens the searchable list of open tabs. */
+    const search = document.createElement("button");
+    search.id = "tab-search-trigger";
+    search.type = "button";
+    search.title = "Search tabs (Ctrl+Shift+A)";
+    search.setAttribute("aria-label", "Search tabs");
+    search.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>';
+    search.onclick = showTabSearch;
+    menu.appendChild(search);
+
     displayedTabs().forEach(tab => {
         const button = document.createElement("button");
 
@@ -4967,20 +4975,6 @@ function renderBookmarks() {
         bar.appendChild(button);
     });
 
-    /* Keep tab search at the end of the bookmarks bar as a small,
-       plain magnifying-glass icon (not a search field or branded button). */
-    if (flagEnabled("clayium-tab-search-button")) {
-        const search = document.createElement("button");
-
-        search.id = "bookmark-tab-search";
-        search.type = "button";
-        search.title = "Search open tabs (Ctrl+Shift+A)";
-        search.setAttribute("aria-label", "Search open tabs");
-        search.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.3"></circle><path d="m15.5 15.5 4.2 4.2"></path></svg>';
-        search.onclick = showTabSearch;
-
-        bar.appendChild(search);
-    }
 
     refreshBookmarkStar();
 }
