@@ -1213,18 +1213,45 @@ body {
 #tab-search {
     display: inline-grid;
     place-items: center;
-    flex: 0 0 auto;
-    width: 28px;
-    min-width: 28px;
-    height: 28px;
-    margin: 0 0 4px 4px;
-    padding: 2px;
+    flex: 0 0 30px;
+    width: 30px;
+    min-width: 30px;
+    height: 30px;
+    min-height: 30px;
+    margin: 0 0 4px 3px;
+    padding: 5px;
+    border: 0 !important;
+    border-radius: 0 !important;
+    outline: none !important;
+    background: transparent !important;
+    color: #315f86;
+    box-shadow: none !important;
+    cursor: pointer;
+}
+
+#tab-search:hover,
+#tab-search:focus,
+#tab-search:focus-visible {
+    border: 0 !important;
+    outline: none !important;
+    background: #dceaf6 !important;
+    color: #234d70;
+    box-shadow: none !important;
+}
+
+#tab-search:active {
+    background: #cbdff0 !important;
 }
 
 #tab-search svg {
-    width: 14px;
-    height: 14px;
-    fill: currentColor;
+    display: block;
+    width: 18px;
+    height: 18px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
 }
 
 :root.vertical-tabs #browser #tab-search {
