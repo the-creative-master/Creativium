@@ -1,7 +1,7 @@
 # Clayium - A web browser running in a web browser
 
 
-<img width="1364" height="766" alt="image" src="https://github.com/user-attachments/assets/b41c7bd1-d38c-4f9f-b87a-204aa4499688" />
+<img width="1364" height="766" alt="image" src="https://github.com/user-attachments/assets/146925bd-1c2b-4bf1-bce0-1402e892790c" />
 
 <img width="1364" height="767" alt="image" src="https://github.com/UserArham/clayium/blob/main/photos/Screenshot%202026-12-04%20at%2012.52.21.png" />
 
@@ -9,17 +9,14 @@
 ---
 
 
-An **web UI** inspired by Windows 7's last Chrome software update **Chrome 109** and inspired with Frutiger Aero from **Windows Vista**, **Windows Server 2008**, and **Windows 7**.
-
+An **web UI** inspired by Windows 8/8.1 and 10, the latest Chrome updates, and a very lightweight look.
 ## Inspirations
 
 Clayium inspires multiple products, including:
 
-- **Chromium** - an open-source web browser project
-- **Chrome** - an web browser owned by Google and is built using Chromium
-- **Windows Vista** - the first operating system by Microsoft to have Aero
-- **Windows 7** - an refined, stable look of Windows Vista
-- **Windows Server 2008** - Windows Vista for workstation servers
+- **Windows 8/8.1**: Introduced the Metro theme
+- **Windows 10**: Refined the whole Metro theme by bringing the start menu back
+- **Windows 11**: Introduced the rounded theme
 
 ---
 
