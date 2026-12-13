@@ -1,0 +1,458 @@
+/* Clayium modern themes: Windows 8, 10 and 11.
+
+   Loaded instead of 7.css when <html data-theme> is "8", "10" or
+   "11". It draws the parts of a window that Clayium uses with the
+   class names of 7.css, so the page itself does not change: .window,
+   .title-bar, .title-bar-text, .title-bar-controls, .window-body,
+   .status-bar, .status-bar-field, button, input and select.
+
+   Everything is a custom property. The :root block is Windows 10; the
+   two blocks after it say only what Windows 8 and Windows 11 do
+   differently. No rule below knows which version is on screen. */
+
+:root {
+    /* WINDOWS 10: white chrome inside a thin grey frame, flat
+       controls with a blue accent, square corners. */
+
+    --m-font: 9pt "Segoe UI", "SegoeUI", "Noto Sans", sans-serif;
+    --m-fg: #000000;
+    --m-fg-dim: #767676;
+
+    --m-surface: #ffffff;
+    --m-line: #e5e5e5;
+
+    --m-accent: #0078d7;
+    --m-accent-fg: #ffffff;
+
+    --m-win-bd: #7a7a7a;
+    --m-win-r: 0px;
+    --m-win-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
+
+    --m-title-bg: #ffffff;
+    --m-title-fg: #000000;
+    --m-title-font: 12px "Segoe UI", "SegoeUI", "Noto Sans", sans-serif;
+    --m-title-h: 32px;
+    --m-cap-w: 46px;
+    --m-cap-hover: #e5e5e5;
+    --m-cap-close: #e81123;
+    --m-cap-close-fg: #ffffff;
+
+    --m-btn-bg: #e1e1e1;
+    --m-btn-bg-h: #e5f1fb;
+    --m-btn-bg-a: #cce8ff;
+    --m-btn-bd: 1px solid #adadad;
+    --m-btn-bd-h: 1px solid #0078d7;
+    --m-btn-bd-a: 1px solid #005499;
+    --m-btn-r: 0px;
+
+    --m-field-bd: 2px solid #999999;
+    --m-field-bd-focus: 2px solid #0078d7;
+    --m-field-r: 0px;
+
+    --m-menu-bg: #f2f2f2;
+    --m-menu-bd: #a0a0a0;
+    --m-menu-h: #cfe5fc;
+    --m-menu-h-bd: #68b2e8;
+}
+
+:root[data-theme="8"] {
+    /* WINDOWS 8: a white title bar inside a frame in the colour of
+       the desktop, lower caption buttons, and the softly shaded
+       controls of its desktop. */
+
+    --m-win-bd: #7fa3cf;
+    --m-win-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+
+    --m-title-h: 30px;
+    --m-cap-w: 45px;
+
+    --m-btn-bg: linear-gradient(#f9f9f9, #e1e1e1);
+    --m-btn-bg-h: linear-gradient(#eef6fd, #d4e8f8);
+    --m-btn-bg-a: linear-gradient(#e4eef8, #c9def2);
+    --m-btn-bd: 1px solid #8e8f8f;
+    --m-btn-bd-h: 1px solid #3c7fb1;
+    --m-btn-bd-a: 1px solid #2a6a99;
+
+    --m-field-bd: 1px solid #8e8f8f;
+    --m-field-bd-focus: 1px solid #2a6a99;
+
+    --m-menu-bg: #f0f0f0;
+    --m-menu-bd: #979797;
+    --m-menu-h: #dcebfc;
+    --m-menu-h-bd: #aecff7;
+}
+
+:root[data-theme="11"] {
+    /* WINDOWS 11: its own Fluent-inspired palette, distinct from
+       Windows 10's neutral grey treatment. */
+    --m-font: 9pt "Segoe UI Variable Text", "Segoe UI", "SegoeUI", "Noto Sans", sans-serif;
+    --m-fg: #202a36;
+    --m-fg-dim: #66788b;
+    --m-surface: #f7f9fc;
+    --m-line: #dce6f2;
+    --m-accent: #0067c0;
+    --m-accent-fg: #ffffff;
+    --m-win-bd: #c9d8e9;
+    --m-win-r: 10px;
+    --m-win-shadow: 0 10px 28px rgba(36, 65, 96, 0.16), 0 0 0 1px rgba(55, 91, 130, 0.05);
+    --m-title-bg: #e8eff8;
+    --m-title-fg: #202a36;
+    --m-title-font: 12px "Segoe UI Variable Text", "Segoe UI", "SegoeUI", "Noto Sans", sans-serif;
+    --m-title-h: 36px;
+    --m-cap-w: 46px;
+    --m-cap-hover: #dce8f7;
+    --m-cap-close: #c42b1c;
+    --m-cap-close-fg: #ffffff;
+    --m-btn-bg: #ffffff;
+    --m-btn-bg-h: #edf4fc;
+    --m-btn-bg-a: #dce9f8;
+    --m-btn-bd: 1px solid #c5d5e8;
+    --m-btn-bd-h: 1px solid #a9c5e3;
+    --m-btn-bd-a: 1px solid #8eb2da;
+    --m-btn-r: 6px;
+    --m-field-bd: 1px solid #c5d5e8;
+    --m-field-bd-focus: 1px solid #0067c0;
+    --m-field-r: 8px;
+    --m-menu-bg: #f7f9fc;
+    --m-menu-bd: #dce6f2;
+    --m-menu-h: #e5effa;
+    --m-menu-h-bd: #c9dcef;
+}
+
+:root[data-theme="10"] {
+    /* WINDOWS 10: matching neutral Windows 11-style baseline. Rounded corners, soft cool greys, a title bar
+       of light rather than a colour, and a lighter red for Close. */
+
+    --m-font: 9pt "Segoe UI Variable Text", "Segoe UI", "SegoeUI", "Noto Sans", sans-serif;
+    --m-fg: #1a1a1a;
+    --m-fg-dim: #6b6b6b;
+
+    --m-surface: #f3f3f3;
+    --m-line: #e5e5e5;
+
+    --m-accent: #005fb8;
+
+    --m-win-bd: #d1d1d1;
+    --m-win-r: 8px;
+    --m-win-shadow: 0 8px 24px rgba(0, 0, 0, 0.18), 0 0 0 1px rgba(0, 0, 0, 0.04);
+
+    --m-title-bg: linear-gradient(180deg, #f4f6fa 0%, #e9edf4 100%);
+    --m-title-fg: #1a1a1a;
+    --m-title-font: 12px "Segoe UI Variable Text", "Segoe UI", "SegoeUI", "Noto Sans", sans-serif;
+    --m-cap-hover: rgba(0, 0, 0, 0.06);
+    --m-cap-close: #c42b1c;
+
+    --m-btn-bg: #fbfbfb;
+    --m-btn-bg-h: #f5f5f5;
+    --m-btn-bg-a: #e9e9e9;
+    --m-btn-bd: 1px solid #d1d1d1;
+    --m-btn-bd-h: 1px solid #c5c5c5;
+    --m-btn-bd-a: 1px solid #b8b8b8;
+    --m-btn-r: 4px;
+
+    --m-field-bd: 1px solid #8a8a8a;
+    --m-field-bd-focus: 1px solid #005fb8;
+    --m-field-r: 4px;
+
+    --m-menu-bg: #f9f9f9;
+    --m-menu-bd: #e5e5e5;
+    --m-menu-h: #ededed;
+    --m-menu-h-bd: #ededed;
+}
+
+/* WINDOW */
+
+.window,
+.window *,
+.window *::before,
+.window *::after {
+    box-sizing: border-box;
+}
+
+.window {
+    position: relative;
+    z-index: 0;
+    min-width: 0;
+    padding: 0;
+    border: 1px solid var(--m-win-bd);
+    border-radius: var(--m-win-r);
+    background: var(--m-surface);
+    color: var(--m-fg);
+    font: var(--m-font);
+    box-shadow: var(--m-win-shadow);
+}
+
+.window.glass {
+    background: var(--m-surface);
+}
+
+.window-body {
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    background: var(--m-surface);
+}
+
+.window-body.has-space {
+    padding: 14px 16px;
+}
+
+/* TITLE BAR AND CAPTION BUTTONS */
+
+.title-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-width: 0;
+    height: var(--m-title-h);
+    padding: 0 0 0 12px;
+    border-radius: var(--m-win-r) var(--m-win-r) 0 0;
+    background: var(--m-title-bg);
+    color: var(--m-title-fg);
+    font: var(--m-title-font);
+}
+
+.title-bar-text {
+    display: flex;
+    flex: 1 1 auto;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.title-bar-controls {
+    display: flex;
+    flex: 0 0 auto;
+    align-self: stretch;
+}
+
+.title-bar-controls button {
+    position: relative;
+    width: var(--m-cap-w);
+    min-width: 0;
+    height: 100%;
+    min-height: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    color: inherit;
+    box-shadow: none;
+}
+
+.title-bar-controls button:hover,
+.title-bar-controls button:active {
+    border: 0;
+    background: var(--m-cap-hover);
+    box-shadow: none;
+}
+
+.title-bar-controls button:active {
+    filter: brightness(0.92);
+}
+
+/* The glyphs of the three caption buttons, drawn like those of the
+   window: a line, a square and a cross. */
+
+.title-bar-controls button::before,
+.title-bar-controls button::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    box-sizing: border-box;
+}
+
+.title-bar-controls button[aria-label="Minimize"]::before {
+    width: 10px;
+    height: 1px;
+    margin: -0.5px 0 0 -5px;
+    background: currentColor;
+}
+
+.title-bar-controls button[aria-label="Maximize"]::before {
+    width: 10px;
+    height: 9px;
+    margin: -5px 0 0 -5px;
+    border: 1px solid currentColor;
+}
+
+.title-bar-controls button[aria-label="Close"]::before,
+.title-bar-controls button[aria-label="Close"]::after {
+    width: 12px;
+    height: 1px;
+    margin: -0.5px 0 0 -6px;
+    background: currentColor;
+}
+
+.title-bar-controls button[aria-label="Close"]::before {
+    transform: rotate(45deg);
+}
+
+.title-bar-controls button[aria-label="Close"]::after {
+    transform: rotate(-45deg);
+}
+
+.title-bar-controls button[aria-label="Close"]:hover,
+.title-bar-controls button[aria-label="Close"]:active {
+    background: var(--m-cap-close);
+    color: var(--m-cap-close-fg);
+}
+
+/* STATUS BAR */
+
+.status-bar {
+    display: flex;
+    align-items: stretch;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    background: var(--m-surface);
+}
+
+.status-bar-field {
+    flex: 1 1 auto;
+    min-width: 0;
+    margin: 0;
+    padding: 3px 8px;
+    overflow-wrap: anywhere;
+    border: 0;
+    border-top: 1px solid var(--m-line);
+    border-right: 1px solid var(--m-line);
+    color: var(--m-fg);
+    font: var(--m-font);
+}
+
+.status-bar-field:last-child {
+    border-right: 0;
+}
+
+/* BUTTONS */
+
+button {
+    min-width: 75px;
+    min-height: 26px;
+    max-width: 100%;
+    margin: 0;
+    padding: 3px 12px;
+    border: var(--m-btn-bd);
+    border-radius: var(--m-btn-r);
+    background: var(--m-btn-bg);
+    color: var(--m-fg);
+    font: var(--m-font);
+    box-shadow: none;
+    cursor: default;
+}
+
+button:hover {
+    border: var(--m-btn-bd-h);
+    background: var(--m-btn-bg-h);
+}
+
+button:active {
+    border: var(--m-btn-bd-a);
+    background: var(--m-btn-bg-a);
+}
+
+button:disabled {
+    border: var(--m-btn-bd);
+    background: var(--m-btn-bg);
+    color: var(--m-fg-dim);
+}
+
+button.default {
+    border: var(--m-btn-bd-h);
+}
+
+button:focus-visible {
+    outline: 1px dotted var(--m-fg);
+    outline-offset: -4px;
+}
+
+/* Clayium's toolbar buttons, the New Tab button, the bookmark star,
+   the zoom buttons and the like are flat icons, not push buttons,
+   as in the browsers of the time. */
+
+.icon-button,
+#new-tab,
+.site-button,
+#bookmark-star,
+#bookmark-list-button,
+#incognito-button,
+#zoom-out,
+#zoom-in,
+#zoom-level {
+    min-width: 0;
+    padding: 0;
+    border: 1px solid transparent;
+    background: transparent;
+    box-shadow: none;
+}
+
+.icon-button:hover,
+#new-tab:hover,
+.site-button:hover,
+#bookmark-star:hover,
+#bookmark-list-button:hover,
+#incognito-button:hover,
+#zoom-out:hover,
+#zoom-in:hover,
+#zoom-level:hover {
+    border-color: transparent;
+    background: var(--m-cap-hover);
+}
+
+.icon-button:active,
+#new-tab:active,
+.site-button:active,
+#bookmark-star:active,
+#bookmark-list-button:active,
+#incognito-button:active,
+#zoom-out:active,
+#zoom-in:active,
+#zoom-level:active {
+    border-color: transparent;
+    background: var(--m-btn-bg-a);
+    filter: none;
+}
+
+/* TEXT FIELDS AND SELECTS */
+
+input[type="text"],
+input[type="search"],
+select {
+    min-width: 0;
+    max-width: 100%;
+    min-height: 26px;
+    border: var(--m-field-bd);
+    border-radius: var(--m-field-r);
+    background-color: #ffffff;
+    color: var(--m-fg);
+    font: var(--m-font);
+    box-shadow: none;
+}
+
+input[type="text"],
+input[type="search"] {
+    padding: 3px 6px;
+}
+
+select {
+    padding: 2px 28px 2px 8px;
+    background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='9'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23000' stroke-width='1.5'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 8px center;
+    -webkit-appearance: none;
+    appearance: none;
+}
+
+input[type="text"]:focus,
+input[type="search"]:focus,
+select:focus {
+    outline: none;
+    border: var(--m-field-bd-focus);
+}
