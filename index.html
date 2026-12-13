@@ -2297,6 +2297,28 @@ html[data-theme="11"] #bookmark-bar {
     border-left: 0 !important;
 }
 </style>
+<style id="windows11-rectangular-controls">
+/* Windows 11: rectangular title-bar controls and a subtly rounded tab-search key. */
+html[data-theme="11"] #browser > .title-bar > .title-bar-controls button {
+    border-radius: 0 !important;
+}
+html[data-theme="11"] #browser > .title-bar > .title-bar-controls button:hover {
+    border-radius: 0 !important;
+}
+html[data-theme="11"] #tab-search-trigger {
+    width: 34px !important;
+    min-width: 34px !important;
+    flex-basis: 34px !important;
+    height: 28px !important;
+    min-height: 28px !important;
+    border-radius: 6px !important;
+}
+html[data-theme="11"] #tab-search-trigger:hover,
+html[data-theme="11"] #tab-search-trigger:focus-visible,
+html[data-theme="11"] #tab-search-trigger:active {
+    border-radius: 6px !important;
+}
+</style>
 </head>
 
 <body>
