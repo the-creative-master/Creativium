@@ -1226,6 +1226,7 @@ body {
     align-items: center;
     justify-content: space-between;
     box-sizing: border-box;
+    position: relative;
     width: 100%;
     min-height: 36px;
     height: 36px;
@@ -1262,7 +1263,7 @@ body {
     border-color: #0067c0;
     box-shadow: 0 0 0 1px #0067c0;
 }
-:root[data-theme="11"] #address-form > .title-bar-controls {
+:root[data-theme="11"] #browser > .title-bar > .title-bar-controls {
     display: flex;
     align-items: stretch;
     flex: 0 0 auto;
@@ -1270,7 +1271,7 @@ body {
     margin-left: auto;
     gap: 0;
 }
-:root[data-theme="11"] #address-form > .title-bar-controls button {
+:root[data-theme="11"] #browser > .title-bar > .title-bar-controls button {
     flex: 0 0 46px;
     width: 46px !important;
     min-width: 46px !important;
@@ -1283,20 +1284,20 @@ body {
     box-shadow: none !important;
     background: transparent !important;
 }
-:root[data-theme="11"] #address-form > .title-bar-controls button:hover {
+:root[data-theme="11"] #browser > .title-bar > .title-bar-controls button:hover {
     background: #e5e5e5 !important;
 }
-:root[data-theme="11"] #address-form > .title-bar-controls button#close-app:hover {
+:root[data-theme="11"] #browser > .title-bar > .title-bar-controls button#close-app:hover {
     background: #c42b1c !important;
     color: #fff !important;
 }
 @media (max-width: 620px) {
-    :root[data-theme="11"] #address-form > .title-bar-controls button {
+    :root[data-theme="11"] #browser > .title-bar > .title-bar-controls button {
         flex-basis: 34px;
         width: 34px !important;
         min-width: 34px !important;
     }
-    :root[data-theme="11"] #address-form > .title-bar-controls {
+    :root[data-theme="11"] #browser > .title-bar > .title-bar-controls {
         margin-left: auto;
     }
 }
@@ -1337,11 +1338,11 @@ body {
     color: #1a1a1a;
     font: 14px "Segoe UI Variable Text", "Segoe UI", "SegoeUI", sans-serif !important;
 }
-:root[data-theme="11"] #address-form > .title-bar-controls {
+:root[data-theme="11"] #browser > .title-bar > .title-bar-controls {
     position: relative; z-index: 2; display: flex !important;
     flex: 0 0 auto; height: 38px; margin-left: 4px; background: transparent;
 }
-:root[data-theme="11"] #address-form > .title-bar-controls button {
+:root[data-theme="11"] #browser > .title-bar > .title-bar-controls button {
     position: relative; display: block !important; flex: 0 0 46px;
     width: 46px !important; min-width: 46px !important; max-width: 46px !important;
     height: 38px !important; min-height: 38px !important; padding: 0 !important;
@@ -1349,24 +1350,24 @@ body {
     background: transparent !important; color: #1a1a1a !important;
     box-shadow: none !important; cursor: default;
 }
-:root[data-theme="11"] #address-form > .title-bar-controls button::before,
-:root[data-theme="11"] #address-form > .title-bar-controls button::after {
+:root[data-theme="11"] #browser > .title-bar > .title-bar-controls button::before,
+:root[data-theme="11"] #browser > .title-bar > .title-bar-controls button::after {
     content: ""; position: absolute; left: 50%; top: 50%; box-sizing: border-box;
 }
-:root[data-theme="11"] #address-form > .title-bar-controls button[aria-label="Minimize"]::before {
+:root[data-theme="11"] #browser > .title-bar > .title-bar-controls button[aria-label="Minimize"]::before {
     width: 10px; height: 1px; margin: 0 0 0 -5px; background: currentColor;
 }
-:root[data-theme="11"] #address-form > .title-bar-controls button[aria-label="Maximize"]::before {
+:root[data-theme="11"] #browser > .title-bar > .title-bar-controls button[aria-label="Maximize"]::before {
     width: 10px; height: 9px; margin: -4px 0 0 -5px; border: 1px solid currentColor;
 }
-:root[data-theme="11"] #address-form > .title-bar-controls button[aria-label="Close"]::before,
-:root[data-theme="11"] #address-form > .title-bar-controls button[aria-label="Close"]::after {
+:root[data-theme="11"] #browser > .title-bar > .title-bar-controls button[aria-label="Close"]::before,
+:root[data-theme="11"] #browser > .title-bar > .title-bar-controls button[aria-label="Close"]::after {
     width: 12px; height: 1px; margin: -0.5px 0 0 -6px; background: currentColor;
 }
-:root[data-theme="11"] #address-form > .title-bar-controls button[aria-label="Close"]::before { transform: rotate(45deg); }
-:root[data-theme="11"] #address-form > .title-bar-controls button[aria-label="Close"]::after { transform: rotate(-45deg); }
-:root[data-theme="11"] #address-form > .title-bar-controls button:hover { background: #e5e5e5 !important; }
-:root[data-theme="11"] #address-form > .title-bar-controls button#close-app:hover {
+:root[data-theme="11"] #browser > .title-bar > .title-bar-controls button[aria-label="Close"]::before { transform: rotate(45deg); }
+:root[data-theme="11"] #browser > .title-bar > .title-bar-controls button[aria-label="Close"]::after { transform: rotate(-45deg); }
+:root[data-theme="11"] #browser > .title-bar > .title-bar-controls button:hover { background: #e5e5e5 !important; }
+:root[data-theme="11"] #browser > .title-bar > .title-bar-controls button#close-app:hover {
     background: #c42b1c !important; color: #fff !important;
 }
 :root[data-theme="11"] #bookmark-bar {
@@ -1378,7 +1379,7 @@ body {
     background: #f3f3f3; border-top: 1px solid #e5e5e5;
 }
 @media (max-width: 620px) {
-    :root[data-theme="11"] #address-form > .title-bar-controls button {
+    :root[data-theme="11"] #browser > .title-bar > .title-bar-controls button {
         flex-basis: 34px; width: 34px !important; min-width: 34px !important; max-width: 34px !important;
     }
 }
@@ -2865,7 +2866,7 @@ function applyTheme(id) {
 
     document.documentElement.setAttribute("data-theme", theme.id);
 
-    const windowControls = document.querySelector("#browser > .title-bar .title-bar-controls, #address-form > .title-bar-controls");
+    const windowControls = document.querySelector("#browser > .title-bar .title-bar-controls, #browser > .title-bar > .title-bar-controls");
     const titleBar = document.querySelector("#browser > .title-bar");
     if (windowControls && titleBar) {
         windowControls.querySelectorAll("button").forEach(button => {
