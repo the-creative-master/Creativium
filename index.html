@@ -2275,6 +2275,28 @@ button:not(.title-bar-controls button):focus-visible {
 }
 </style>
 
+<style id="windows11-flat-row-fix">
+/* Final Windows 11 row reset: keep the tab, toolbar and bookmarks
+   surfaces continuous even after the later browser-style sheets. */
+html[data-theme="11"] #browser > .window-body,
+html[data-theme="11"] #tab-menu,
+html[data-theme="11"] #toolbar,
+html[data-theme="11"] #bookmark-bar {
+    background: #e8eff8 !important;
+    border: 0 !important;
+    outline: 0 !important;
+    box-shadow: none !important;
+}
+html[data-theme="11"] #tab-menu,
+html[data-theme="11"] #toolbar,
+html[data-theme="11"] #bookmark-bar {
+    background-image: none !important;
+    border-top: 0 !important;
+    border-right: 0 !important;
+    border-bottom: 0 !important;
+    border-left: 0 !important;
+}
+</style>
 </head>
 
 <body>
