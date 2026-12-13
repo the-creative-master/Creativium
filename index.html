@@ -1757,6 +1757,269 @@ button:not(.title-bar-controls button):focus-visible {
 #go-button:hover,
 #go-button:active { background: inherit !important; }
 
+
+/* CHROME 2023 REFRESH — Material You-inspired browser chrome */
+:root {
+    --cr23-surface: #f0f4f9;
+    --cr23-surface-high: #e8eef6;
+    --cr23-surface-low: #e3eaf3;
+    --cr23-text: #202124;
+    --cr23-muted: #5f6368;
+    --cr23-accent: #0b57d0;
+    --cr23-outline: #c5ced9;
+}
+#browser {
+    background: var(--cr23-surface) !important;
+    color: var(--cr23-text);
+}
+#tab-menu {
+    align-items: end;
+    gap: 4px;
+    min-height: 43px;
+    padding: 7px 8px 0;
+    background: var(--cr23-surface-high) !important;
+    border: 0 !important;
+}
+#tab-menu button[role="tab"] {
+    min-height: 34px;
+    padding: 6px 13px !important;
+    border: 0 !important;
+    border-radius: 12px 12px 0 0 !important;
+    background: transparent !important;
+    color: var(--cr23-muted) !important;
+    box-shadow: none !important;
+    transition: background .14s ease, color .14s ease;
+}
+#tab-menu button[role="tab"]:hover {
+    background: #dce5f1 !important;
+    color: var(--cr23-text) !important;
+}
+#tab-menu button[role="tab"][aria-selected="true"],
+#tab-menu button[role="tab"].active {
+    background: var(--cr23-surface) !important;
+    color: var(--cr23-text) !important;
+}
+#tab-menu button[role="tab"].split-tab::after {
+    left: 14px;
+    right: 14px;
+    bottom: 2px;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--cr23-accent);
+}
+.tab-x {
+    width: 22px;
+    height: 22px;
+    border: 0;
+    border-radius: 50%;
+    color: var(--cr23-muted);
+}
+.tab-x:hover {
+    color: var(--cr23-text);
+    background: #cbd5e1;
+    border: 0;
+}
+#new-tab {
+    min-width: 30px;
+    width: 30px;
+    height: 30px;
+    border: 0 !important;
+    border-radius: 50% !important;
+    background: transparent !important;
+    color: var(--cr23-muted) !important;
+}
+#new-tab:hover {
+    background: #dce5f1 !important;
+}
+#toolbar {
+    gap: 5px;
+    padding: 7px 10px 5px;
+    background: var(--cr23-surface) !important;
+    border: 0 !important;
+}
+#toolbar .icon-button {
+    flex-basis: 34px;
+    width: 34px;
+    min-width: 34px;
+    height: 34px;
+    min-height: 34px;
+    border: 0 !important;
+    border-radius: 50% !important;
+    background: transparent !important;
+    color: var(--cr23-muted) !important;
+    box-shadow: none !important;
+    transition: background .14s ease, color .14s ease;
+}
+#toolbar .icon-button:hover {
+    background: #dce5f1 !important;
+    color: var(--cr23-text) !important;
+}
+#toolbar .icon-button:active {
+    background: #d2deec !important;
+}
+#address-form {
+    height: 40px;
+    padding: 0 13px;
+    gap: 9px;
+    border: 1px solid transparent !important;
+    border-radius: 22px !important;
+    background: #e3eaf3 !important;
+    box-shadow: none !important;
+    transition: background .15s ease, box-shadow .15s ease;
+}
+#address-form:hover {
+    background: #dce5f1 !important;
+}
+#address-form:focus-within {
+    background: #fff !important;
+    border-color: #a8c7fa !important;
+    box-shadow: 0 0 0 2px #a8c7fa55 !important;
+}
+#address {
+    color: var(--cr23-text) !important;
+    font-size: 14px;
+}
+#site-icon {
+    width: 18px;
+    height: 18px;
+}
+#bookmark-star, #bookmark-list-button {
+    width: 32px;
+    height: 32px;
+    min-width: 32px;
+    border: 0 !important;
+    border-radius: 50% !important;
+    background: transparent !important;
+}
+#bookmark-star:hover, #bookmark-list-button:hover {
+    background: #dce5f1 !important;
+    border: 0 !important;
+}
+#bookmark-star svg, #bookmark-list-button svg {
+    stroke: var(--cr23-muted);
+}
+#bookmark-bar {
+    min-height: 36px;
+    gap: 4px;
+    padding: 3px 10px;
+    background: var(--cr23-surface) !important;
+    border: 0 !important;
+}
+#bookmark-bar .site-button,
+#bookmark-bar button {
+    min-height: 28px;
+    padding: 4px 9px;
+    border: 0 !important;
+    border-radius: 8px !important;
+    background: transparent !important;
+    color: var(--cr23-text);
+    box-shadow: none !important;
+}
+#bookmark-bar .site-button:hover,
+#bookmark-bar button:hover {
+    background: #dce5f1 !important;
+}
+#bookmark-tab-search {
+    width: 30px;
+    height: 30px;
+    border: 0 !important;
+    border-radius: 50% !important;
+    background: transparent !important;
+    color: var(--cr23-muted);
+}
+#bookmark-tab-search:hover {
+    background: #dce5f1 !important;
+}
+#settings-nav {
+    gap: 6px;
+    padding: 6px;
+    border: 0;
+    border-radius: 14px;
+    background: var(--cr23-surface-high);
+}
+#settings-nav button {
+    min-height: 34px;
+    padding: 6px 13px;
+    border: 0;
+    border-radius: 18px;
+    color: var(--cr23-text);
+}
+#settings-nav button:hover {
+    border: 0;
+    background: #dce5f1;
+}
+#settings-nav button[aria-selected="true"] {
+    border: 0;
+    background: #d3e3fd;
+    color: #0842a0;
+    box-shadow: none;
+}
+#settings-nav .settings-search-toggle {
+    flex-basis: 34px;
+    width: 34px;
+    min-width: 34px;
+    height: 34px;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+}
+#settings-nav .settings-search-toggle:hover,
+#settings-nav .settings-search-toggle[aria-expanded="true"] {
+    border: 0;
+    background: #dce5f1;
+}
+#settings-nav .settings-search-input {
+    height: 34px;
+    border: 1px solid var(--cr23-outline);
+    border-radius: 18px;
+    background: #fff;
+    color: var(--cr23-text);
+    padding: 5px 12px;
+}
+.settings-section {
+    border: 1px solid #d8e0eb;
+    border-radius: 14px;
+    background: #f8fafd;
+}
+#panel, #modal {
+    border-radius: 18px;
+    overflow: hidden;
+}
+#panel > .window-body, #modal > .window-body {
+    background: var(--cr23-surface);
+}
+.panel-item {
+    border-bottom-color: #dce3ec;
+}
+.menu-button-list button {
+    min-height: 44px;
+    border: 1px solid #d8e0eb !important;
+    border-radius: 12px !important;
+    background: #f8fafd !important;
+    color: var(--cr23-text) !important;
+    box-shadow: none !important;
+}
+.menu-button-list button:hover {
+    border-color: #c5d5ea !important;
+    background: #eaf1fb !important;
+}
+.menu-button-list button:active {
+    background: #dce8f8 !important;
+}
+#incognito-indicator {
+    border: 0;
+}
+#browser > .status-bar {
+    border-top: 1px solid #d8e0eb;
+    background: var(--cr23-surface-high);
+    color: var(--cr23-muted);
+}
+@media (prefers-reduced-motion: reduce) {
+    #tab-menu button[role="tab"], #toolbar .icon-button, #address-form {
+        transition: none;
+    }
+}
+
 </style>
 
 <link rel="stylesheet" href="public/themes/clayium-themes.css">
