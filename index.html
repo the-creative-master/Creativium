@@ -1222,20 +1222,68 @@ body {
 #tab-search-inline:focus { border-color: #8aa9c7; }
 
 :root[data-theme="11"] #browser > .title-bar { display: none !important; }
-:root[data-theme="11"] #toolbar { background: #f3f3f3; gap: 6px; }
-:root[data-theme="11"] #toolbar > .title-bar-controls {
-    display: flex; align-items: center; flex: 0 0 auto;
-    margin-left: auto; height: 40px; gap: 0; padding-left: 8px;
+:root[data-theme="11"] #toolbar {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    min-width: 0;
+    gap: 6px;
+    background: #f3f3f3;
 }
-:root[data-theme="11"] #toolbar > .title-bar-controls button {
-    width: 46px !important; min-width: 46px !important;
-    height: 40px !important; min-height: 40px !important;
-    border: 0 !important; border-radius: 0 !important;
-    box-shadow: none !important; background: transparent !important;
+:root[data-theme="11"] #address-form {
+    display: flex;
+    flex: 1 1 auto;
+    min-width: 0;
+    height: 40px;
+    gap: 6px;
+    padding: 0 0 0 12px;
+    border-radius: 10px;
+    background: #fff;
+    border: 1px solid #d6d6d6;
+    box-shadow: none;
+    overflow: hidden;
 }
-:root[data-theme="11"] #toolbar > .title-bar-controls button:hover { background: #e5e5e5 !important; }
-:root[data-theme="11"] #toolbar > .title-bar-controls button#close-app:hover {
-    background: #c42b1c !important; color: #fff !important;
+:root[data-theme="11"] #address-form:focus-within {
+    border-color: #0067c0;
+    box-shadow: 0 0 0 1px #0067c0;
+}
+:root[data-theme="11"] #address-form > .title-bar-controls {
+    display: flex;
+    align-items: stretch;
+    flex: 0 0 auto;
+    height: 38px;
+    margin-left: 4px;
+    gap: 0;
+}
+:root[data-theme="11"] #address-form > .title-bar-controls button {
+    flex: 0 0 46px;
+    width: 46px !important;
+    min-width: 46px !important;
+    height: 38px !important;
+    min-height: 38px !important;
+    margin: 0;
+    padding: 0;
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    background: transparent !important;
+}
+:root[data-theme="11"] #address-form > .title-bar-controls button:hover {
+    background: #e5e5e5 !important;
+}
+:root[data-theme="11"] #address-form > .title-bar-controls button#close-app:hover {
+    background: #c42b1c !important;
+    color: #fff !important;
+}
+@media (max-width: 620px) {
+    :root[data-theme="11"] #address-form > .title-bar-controls button {
+        flex-basis: 34px;
+        width: 34px !important;
+        min-width: 34px !important;
+    }
+    :root[data-theme="11"] #address-form > .title-bar-controls {
+        margin-left: 0;
+    }
 }
 
 /* CHROMEBOOK / CHROME TAB SEARCH CHEVRON */
@@ -2175,15 +2223,15 @@ html, body {
         "11": "public/themes/modern.css"
     };
 
-    var theme = "7";
+    var theme = "11";
 
     try {
-        theme = JSON.parse(localStorage.getItem("clayium_theme")) || "7";
+        theme = JSON.parse(localStorage.getItem("clayium_theme")) || "11";
     } catch (error) {
         // Storage may be unavailable.
     }
 
-    if (!bases[theme]) theme = "7";
+    if (!bases[theme]) theme = "11";
 
     document.documentElement.setAttribute("data-theme", theme);
 
@@ -2956,7 +3004,7 @@ const THEME_KEY = "clayium_theme";
 
 function themeById(id) {
     return THEMES.find(theme => theme.id === id)
-        || THEMES.find(theme => theme.id === "7");
+        || THEMES.find(theme => theme.id === "11");
 }
 
 function currentTheme() {
@@ -2976,12 +3024,18 @@ function applyTheme(id) {
 
     document.documentElement.setAttribute("data-theme", theme.id);
 
-    const windowControls = document.querySelector("#browser > .title-bar .title-bar-controls, #toolbar > .title-bar-controls");
-    const toolbar = $("toolbar");
+    const windowControls = document.querySelector("#browser > .title-bar .title-bar-controls, #address-form > .title-bar-controls");
+    const addressForm = $("address-form");
     const titleBar = document.querySelector("#browser > .title-bar");
-    if (windowControls && toolbar && titleBar) {
-        if (theme.id === "11") toolbar.appendChild(windowControls);
-        else titleBar.appendChild(windowControls);
+    if (windowControls && addressForm && titleBar) {
+        if (theme.id === "11") {
+            windowControls.querySelectorAll("button").forEach(button => {
+                button.type = "button";
+            });
+            addressForm.appendChild(windowControls);
+        } else {
+            titleBar.appendChild(windowControls);
+        }
     }
 
     save(THEME_KEY, theme.id);
@@ -5962,9 +6016,9 @@ function showSettings() {
 
         save("clayium_settings", settings);
 
-        applyTheme("7");
+        applyTheme("11");
 
-        $("theme-setting").value = "7";
+        $("theme-setting").value = "11";
 
         showSettings();
 
@@ -12773,6 +12827,10 @@ function openClayiumPage(url) {
 }
 
 /* INITIALIZE */
+
+/* Apply the saved appearance after the browser DOM exists. This also
+   relocates the native window controls before the first usable frame. */
+applyTheme(currentTheme().id);
 
 applyFlagUI();
 renderBookmarks();
