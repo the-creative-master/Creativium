@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#b7d6ef">
-<title>Clayium 158.4.1722.9423</title>
+<title>Clayium 160.0.1212.0003</title>
 
 <script src="public/scramjet/scramjet.js"></script>
 <script src="public/scramjet/controller.api.js"></script>
@@ -1072,7 +1072,166 @@ body {
     font-size: 10px;
 }
 
+/* TABS IN A COLUMN (clayium://flags): the strip stands down the left
+   of the window and the rest of the body moves aside for it. The
+   strip is placed against the body, so the toolbar, the bookmarks bar
+   and the page keep their order beside it. */
+
+:root.vertical-tabs #browser > .window-body {
+    position: relative !important;
+    padding-left: 220px !important;
+}
+
+:root.vertical-tabs #browser #tab-menu {
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 220px;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    gap: 3px;
+    padding: 6px 6px 0;
+    overflow-x: hidden;
+    overflow-y: auto;
+    border-right: 1px solid rgba(0, 0, 0, 0.15);
+}
+
+:root.vertical-tabs #browser #tab-menu button[role="tab"] {
+    flex: 0 0 auto;
+    width: 100%;
+    min-width: 0;
+    max-width: none;
+}
+
+/* A pinned tab keeps to its icon, as a small square at the top. */
+
+:root.vertical-tabs #browser #tab-menu button[role="tab"].pinned {
+    flex: 0 0 auto;
+    width: 36px;
+    min-width: 36px;
+    max-width: 36px;
+    align-self: flex-start;
+}
+
+:root.vertical-tabs #browser #new-tab {
+    flex: 0 0 auto;
+    width: 100%;
+}
+
+/* THE SEARCH FOR TABS: its button in the strip, and its list. */
+
+#tab-search {
+    display: inline-grid;
+    place-items: center;
+    flex: 0 0 auto;
+    width: 28px;
+    min-width: 28px;
+    height: 28px;
+    margin: 0 0 4px 4px;
+    padding: 2px;
+}
+
+#tab-search svg {
+    width: 14px;
+    height: 14px;
+    fill: currentColor;
+}
+
+:root.vertical-tabs #browser #tab-search {
+    width: 100%;
+    margin: 0 0 2px;
+}
+
+#tab-search-input {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.tab-search-list {
+    max-height: 320px;
+    margin: 8px 0 0;
+    padding: 0;
+    overflow-y: auto;
+    list-style: none;
+}
+
+.tab-search-list button {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    padding: 8px 10px;
+    border: 0;
+    border-radius: 6px;
+    background: none;
+    color: inherit;
+    text-align: left;
+    cursor: pointer;
+}
+
+.tab-search-list button:hover,
+.tab-search-list button:focus-visible,
+.tab-search-list button.active {
+    background: rgba(26, 115, 232, 0.14);
+}
+
+.tab-search-list img {
+    flex: 0 0 auto;
+    width: 16px;
+    height: 16px;
+}
+
+.tab-search-list .title {
+    flex: 0 1 auto;
+    min-width: 0;
+    overflow: hidden;
+    font-weight: 600;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.tab-search-list small {
+    flex: 1 1 0;
+    min-width: 0;
+    overflow: hidden;
+    color: #5f6368;
+    font-size: 12px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.tab-search-empty {
+    color: #5f6368;
+}
+
+/* CLEAR BROWSING DATA: one row for each kind. */
+
+#clear-data p {
+    margin-top: 0;
+}
+
+.clear-kind {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 8px 0;
+}
+
+.clear-kind label {
+    cursor: pointer;
+}
+
 @media(max-width:760px) {
+    :root.vertical-tabs #browser > .window-body {
+        padding-left: 160px !important;
+    }
+
+    :root.vertical-tabs #browser #tab-menu {
+        width: 160px;
+    }
+
     #toolbar {
         gap: 2px;
         padding: 3px;
@@ -1724,7 +1883,7 @@ html, body {
             <img class="clayium-window-icon"
                  src="https://i.postimg.cc/CRgv1Nmd/image.png"
                  alt="Clayium">
-            <span id="window-version">Clayium 158.4.1722.9423</span>
+            <span id="window-version">Clayium 160.0.1212.0003</span>
         </div>
 
         <div class="title-bar-controls">
@@ -1993,7 +2152,7 @@ html, body {
             <button type="button" id="zoom-in" title="Zoom in (Ctrl++)" aria-label="Zoom in">+</button>
         </div>
 
-        <p class="status-bar-field" id="status-version">Clayium 158.4.1722.9423</p>
+        <p class="status-bar-field" id="status-version">Clayium 160.0.1212.0003</p>
 
         <p class="status-bar-field" id="status-clock" hidden></p>
     </div>
@@ -2016,7 +2175,7 @@ html, body {
              src="https://i.postimg.cc/CRgv1Nmd/image.png"
              alt="Clayium">
 
-        <p class="closed-kicker" id="closed-version">Clayium 158.4.1722.9423</p>
+        <p class="closed-kicker" id="closed-version">Clayium 160.0.1212.0003</p>
         <h2 class="closed-title">Clayium is closed.</h2>
         <p class="closed-text" id="closed-text">It's now safe to turn off your computer.</p>
 
@@ -2035,6 +2194,8 @@ html, body {
 <input type="file" id="bookmark-file"
        accept=".json,.html,.htm,application/json,text/html" hidden>
 
+<input type="file" id="backup-file"
+       accept=".json,application/json" hidden>
 <input type="file" id="history-file"
        accept=".json,application/json" hidden>
 
@@ -2043,7 +2204,7 @@ html, body {
 
 const $ = id => document.getElementById(id);
 
-const BROWSER_VERSION = "158.4.1722.9423";
+const BROWSER_VERSION = "160.0.1212.0003";
 
 /* The name of this release inside the code. It is not shown anywhere:
    the window, the pages and the status bar only ever say the version. */
@@ -2472,7 +2633,9 @@ const FLAG_CATEGORIES = [
 
 /* Every experiment below works in this build. Each one is wired to a
    real behaviour somewhere in this script; nothing here is a
-   placeholder. */
+   placeholder. A choice takes effect at once; the few marked restart
+   are read when Clayium starts, so they wait for the next refresh or
+   relaunch. */
 
 const FLAGS = [
     {
@@ -2482,7 +2645,8 @@ const FLAGS = [
         description:
             "Reopen the tabs that were open when Clayium was " +
             "relaunched, for example after changing experiments.",
-        enabled: true
+        enabled: true,
+        restart: true
     },
     {
         id: "clayium-persistent-session",
@@ -2493,7 +2657,8 @@ const FLAGS = [
             "and reopen them the next time Clayium starts in the same " +
             "browser tab, not only after a relaunch from the " +
             "experiments page.",
-        enabled: false
+        enabled: false,
+        restart: true
     },
     {
         id: "clayium-blank-new-tab",
@@ -2666,6 +2831,64 @@ const FLAGS = [
             "The tab strip moves under the webpage, right above the " +
             "status bar, as in the classic Opera browsers.",
         enabled: false
+    },
+    {
+        id: "clayium-vertical-tabs",
+        category: "appearance",
+        name: "Show the tabs in a column on the left",
+        description:
+            "The tab strip becomes a column down the left side of the " +
+            "window, with the toolbar and the webpage beside it, so " +
+            "every tab shows its whole title.",
+        enabled: false
+    },
+    {
+        id: "clayium-clock-seconds",
+        category: "appearance",
+        name: "Show seconds in the clock",
+        description:
+            "The clock in the status bar counts the seconds as well as " +
+            "the minutes.",
+        enabled: false
+    },
+    {
+        id: "clayium-focus-address",
+        category: "tabs",
+        name: "Put the cursor in the address bar of a new tab",
+        description:
+            "A new tab that opens a website starts with the address " +
+            "bar ready for typing, as in other browsers.",
+        enabled: false
+    },
+    {
+        id: "clayium-tab-search-button",
+        category: "appearance",
+        name: "Show the search-tabs button in the tab strip",
+        description:
+            "A button at the end of the tab strip (at the top of the " +
+            "column with tabs in a column) opens the list of open tabs " +
+            "to search, as Ctrl+Shift+A does.",
+        enabled: true
+    },
+    {
+        id: "clayium-bookmarks-new-tab",
+        category: "tabs",
+        name: "Open the bookmarks bar in a new tab",
+        description:
+            "A site chosen on the bookmarks bar opens in a new tab " +
+            "instead of replacing the page shown.",
+        enabled: false
+    },
+    {
+        id: "clayium-keyboard-capture",
+        category: "desktop",
+        name: "Capture the keyboard in full screen",
+        description:
+            "In full screen, Clayium receives every key, even the ones " +
+            "the browser keeps for itself (Ctrl+T, Ctrl+W, Ctrl+Shift+T, " +
+            "Ctrl+L, F11), so all of its shortcuts work there. Chrome and " +
+            "Edge; other browsers ignore it.",
+        enabled: true
     }
 ];
 
@@ -2675,18 +2898,33 @@ if (!flagOverrides || typeof flagOverrides !== "object") {
     flagOverrides = {};
 }
 
-/* Flags take effect on the next relaunch, so the browser keeps the
-   state it started with until then. */
+/* A choice takes effect at once: the set of experiments in use is
+   worked out again whenever a choice changes, and the interface
+   follows. The few marked restart are read when Clayium starts, so
+   they wait for the next refresh or relaunch. flagsPendingRestart
+   says that one of them has changed since Clayium started, and the
+   experiments page shows its notice while it does. It lives in this
+   script only: a refresh or a relaunch starts the script again, the
+   choice is applied by that start, and the notice is gone. That is
+   how Clayium knows it was refreshed. */
 
-const activeFlags = new Set(
-    FLAGS.filter(flag => {
-        const override = flagOverrides[flag.id];
+let flagsPendingRestart = false;
 
-        return override === "enabled"
-            ? true
-            : override === "disabled" ? false : flag.enabled;
-    }).map(flag => flag.id)
-);
+let activeFlags = new Set();
+
+function refreshActiveFlags() {
+    activeFlags = new Set(
+        FLAGS.filter(flag => {
+            const override = flagOverrides[flag.id];
+
+            return override === "enabled"
+                ? true
+                : override === "disabled" ? false : flag.enabled;
+        }).map(flag => flag.id)
+    );
+}
+
+refreshActiveFlags();
 
 function flagEnabled(id) {
     return activeFlags.has(id);
@@ -2704,11 +2942,39 @@ function setFlagOverride(id, value) {
     }
 
     save("clayium_flags", flagOverrides);
+
+    if (flag.restart) noteFlagsRestart();
+
+    applyFlags();
 }
 
 function resetFlagOverrides() {
+    if (FLAGS.some(flag => flag.restart && flagOverrides[flag.id])) {
+        noteFlagsRestart();
+    }
+
     flagOverrides = {};
+
     save("clayium_flags", flagOverrides);
+
+    applyFlags();
+}
+
+function noteFlagsRestart() {
+    flagsPendingRestart = true;
+}
+
+/* Everything that follows a choice is done again: the classes on the
+   document, and the strips that read the experiments. */
+
+function applyFlags() {
+    refreshActiveFlags();
+
+    applyFlagUI();
+
+    renderBookmarks();
+
+    renderTabs();
 }
 
 /* Experiments that change the interface itself are applied here; the
@@ -2735,6 +3001,11 @@ function applyFlagUI() {
         flagEnabled("clayium-tabs-below")
     );
 
+    document.documentElement.classList.toggle(
+        "vertical-tabs",
+        flagEnabled("clayium-vertical-tabs")
+    );
+
     applyClockFlag();
 
     if (flagEnabled("clayium-address-suggestions")) {
@@ -2744,18 +3015,24 @@ function applyFlagUI() {
     }
 
     updateAddressSuggestions();
+
+    applyKeyboardLock();
 }
 
 /* The clock in the status bar (clayium://flags). */
 
 let clockTimer = null;
+let clockInterval = 0;
 
 function updateClock() {
     const now = new Date();
 
     $("status-clock").textContent =
         String(now.getHours()).padStart(2, "0") + ":"
-        + String(now.getMinutes()).padStart(2, "0");
+        + String(now.getMinutes()).padStart(2, "0")
+        + (flagEnabled("clayium-clock-seconds")
+            ? ":" + String(now.getSeconds()).padStart(2, "0")
+            : "");
 
     $("status-clock").title =
         now.toLocaleDateString() + " " + now.toLocaleTimeString();
@@ -2766,10 +3043,16 @@ function applyClockFlag() {
 
     $("status-clock").hidden = !on;
 
-    if (on && clockTimer === null) {
+    const interval = flagEnabled("clayium-clock-seconds") ? 1000 : 10000;
+
+    if (on && (clockTimer === null || clockInterval !== interval)) {
+        if (clockTimer !== null) clearInterval(clockTimer);
+
         updateClock();
 
-        clockTimer = setInterval(updateClock, 10000);
+        clockTimer = setInterval(updateClock, interval);
+
+        clockInterval = interval;
     } else if (!on && clockTimer !== null) {
         clearInterval(clockTimer);
 
@@ -3476,6 +3759,13 @@ function createTab(
 
     updateTabCount();
 
+    /* The address bar takes the cursor unless the New Tab page has
+       its own box for typing. */
+
+    if (flagEnabled("clayium-focus-address") && !flagEnabled("clayium-blank-new-tab")) {
+        $("address").focus();
+    }
+
     return tab;
 }
 
@@ -3491,9 +3781,11 @@ function displayedTabs() {
 function renderTabs() {
     const menu = $("tab-menu");
 
-    /* Rebuilding the strip must not jump back to its first tab. */
+    /* Rebuilding the strip must not jump back to its first tab, along
+       the strip or down the column. */
 
     const scrollLeft = menu.scrollLeft;
+    const scrollTop = menu.scrollTop;
 
     menu.innerHTML = "";
 
@@ -3512,14 +3804,15 @@ function renderTabs() {
 
         if (tab.id === activeId) button.classList.add("active");
         if (tab.isIncognito) button.classList.add("private-tab");
+        /* The tooltip names the page and its address. */
+
+        button.title = tab.title + "\n" + tab.url;
+
         if (splitTabId !== null && tab.id === splitTabId) {
             button.classList.add("split-tab");
-            button.title = "Shown side by side with the active tab";
+            button.title += "\nShown side by side with the active tab";
         }
-        if (tab.pinned) {
-            button.classList.add("pinned");
-            button.title = tab.title;
-        }
+        if (tab.pinned) button.classList.add("pinned");
 
         const icon = document.createElement("img");
 
@@ -3612,6 +3905,8 @@ function renderTabs() {
 
     menu.scrollLeft = scrollLeft;
 
+    menu.scrollTop = scrollTop;
+
     const add = document.createElement("button");
 
     add.id = "new-tab";
@@ -3621,6 +3916,23 @@ function renderTabs() {
     add.onclick = () => createTab();
 
     menu.appendChild(add);
+
+    /* The search for open tabs has its place in the strip: at the end
+       of it, or at the top of the column. */
+
+    if (flagEnabled("clayium-tab-search-button")) {
+        const search = document.createElement("button");
+
+        search.id = "tab-search";
+        search.type = "button";
+        search.title = "Search tabs (Ctrl+Shift+A)";
+        search.setAttribute("aria-label", "Search tabs");
+        search.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 14h-.79l-.28-.27a6.5 6.5 0 1 0-.7.7l.27.28v.79l5 4.99L20.49 19zm-6 0A4.5 4.5 0 1 1 14 9.5 4.5 4.5 0 0 1 9.5 14"/></svg>';
+        search.onclick = showTabSearch;
+
+        if (flagEnabled("clayium-vertical-tabs")) menu.prepend(search);
+        else menu.appendChild(search);
+    }
 }
 
 function updateSplitViewUI() {
@@ -4221,6 +4533,18 @@ $("address-form").addEventListener("submit", event => {
     $("address").blur();
 });
 
+/* Alt+Enter opens what was typed in a new tab, leaving the page. */
+
+$("address").addEventListener("keydown", event => {
+    if (event.key !== "Enter" || !event.altKey) return;
+
+    event.preventDefault();
+
+    createTab($("address").value);
+
+    $("address").blur();
+});
+
 /* BOOKMARK BAR: DEFAULT SHORTCUTS ONLY */
 
 function renderBookmarks() {
@@ -4264,7 +4588,10 @@ function renderBookmarks() {
 
         button.append(image, label);
         button.title = item.url;
-        button.onclick = () => navigate(item.url);
+        button.onclick = () => {
+            if (flagEnabled("clayium-bookmarks-new-tab")) createTab(item.url);
+            else navigate(item.url);
+        };
 
         /* A middle-click opens the site in a new tab. */
 
@@ -4961,6 +5288,17 @@ function showSettings() {
                 <button type="button" id="settings-export-bookmarks">Export Bookmarks</button>
                 <button type="button" id="settings-export-history">Export History</button>
             </div>
+
+            <p class="settings-help">
+                A backup holds everything Clayium keeps in this browser:
+                settings, look, experiments, bookmarks, history, notes,
+                to-do and scores.
+            </p>
+
+            <div class="panel-actions">
+                <button type="button" id="settings-backup">Save a backup</button>
+                <button type="button" id="settings-restore">Restore a backup</button>
+            </div>
          </section>
 
          <div class="panel-actions">
@@ -5011,6 +5349,14 @@ function showSettings() {
 
     $("settings-export-history").onclick =
         () => exportJSON("clayium-history.json", historyData);
+
+    $("settings-backup").onclick = exportBackup;
+
+    $("settings-restore").onclick = () => {
+        closePanel();
+
+        $("backup-file").click();
+    };
 
     $("wisp-details").onclick = () => {
         closePanel();
@@ -5125,6 +5471,314 @@ function setEngine(id) {
 
     return engine;
 }
+
+/* A page that shows a choice made elsewhere (the engine page, after
+   the engine changes) is drawn again so that it shows the new state. */
+
+function redrawInternalPage(url) {
+    tabs.forEach(item => {
+        if (item.url === url && item.frame) openInternalPage(item, item.url);
+    });
+}
+
+/* TAB SEARCH (Ctrl+Shift+A, or the button in the tab strip): the open
+   tabs in one list, narrowed as you type; a click or Enter shows the
+   tab. */
+
+function showTabSearch() {
+    showModal("Search tabs", `
+        <div id="tab-search-panel">
+            <input type="text" id="tab-search-input" placeholder="Search tabs" autocomplete="off" aria-label="Search tabs">
+            <ul class="tab-search-list" id="tab-search-list"></ul>
+            <p class="tab-search-empty" id="tab-search-empty" hidden>No tab matches.</p>
+        </div>`);
+
+    const root = $("tab-search-panel");
+    const input = $("tab-search-input");
+    const list = $("tab-search-list");
+
+    const draw = () => {
+        const query = input.value.trim().toLowerCase();
+
+        const items = displayedTabs().filter(tab => !query
+            || (tab.title + " " + tab.url).toLowerCase().includes(query));
+
+        list.innerHTML = items.map(tab => `
+            <li><button type="button" data-tab="${tab.id}" class="${tab.id === activeId ? "active" : ""}">
+                <img src="${esc(tab.favicon || GLOBE)}" alt="">
+                <span class="title">${esc(tab.title)}</span>
+                <small>${esc(tab.url)}</small>
+            </button></li>`).join("");
+
+        $("tab-search-empty").hidden = items.length !== 0;
+    };
+
+    const choose = button => {
+        if (!button) return;
+
+        activeId = Number(button.dataset.tab);
+
+        closeModal();
+
+        renderTabs();
+        activateTab();
+    };
+
+    input.addEventListener("input", draw);
+
+    root.addEventListener("keydown", event => {
+        const buttons = [...list.querySelectorAll("button")];
+
+        const index = buttons.indexOf(document.activeElement);
+
+        if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+            event.preventDefault();
+
+            const next = event.key === "ArrowDown"
+                ? Math.min(index + 1, buttons.length - 1)
+                : Math.max(index - 1, 0);
+
+            if (buttons[next]) buttons[next].focus();
+        } else if (event.key === "Enter") {
+            event.preventDefault();
+
+            choose(index === -1 ? buttons[0] : buttons[index]);
+        }
+    });
+
+    list.addEventListener("click", event => {
+        const button = event.target.closest ? event.target.closest("button[data-tab]") : null;
+
+        choose(button);
+    });
+
+    draw();
+
+    input.focus();
+}
+
+/* FULLSCREEN (F11, or the menu): the whole screen, with no browser of
+   your own around the window. A browser keeps some keys for itself;
+   in full screen, Clayium can take them all (the experiment below). */
+
+let keyboardLocked = false;
+
+function keyboardLockSupported() {
+    return Boolean(navigator.keyboard && typeof navigator.keyboard.lock === "function");
+}
+
+/* navigator.keyboard.lock() asks for every key. It takes effect only in
+   full screen, so it is asked for before full screen is entered, as
+   the Keyboard Lock API advises, and given back when the experiment
+   is turned off. A browser without the API ignores the whole thing,
+   and its own shortcuts stay its own. */
+
+function applyKeyboardLock() {
+    if (!keyboardLockSupported()) return;
+
+    const wanted = flagEnabled("clayium-keyboard-capture");
+
+    if (wanted && !keyboardLocked) {
+        keyboardLocked = true;
+
+        navigator.keyboard.lock().catch(() => {
+            keyboardLocked = false;
+        });
+    } else if (!wanted && keyboardLocked) {
+        keyboardLocked = false;
+
+        navigator.keyboard.unlock();
+    }
+}
+
+/* What the pages say about it, in the browser it runs in. */
+
+function keyboardCaptureNote() {
+    const kept = "Your browser keeps a few keys for itself, such as Ctrl+T, Ctrl+W, Ctrl+Shift+T, Ctrl+L and F11";
+
+    if (!keyboardLockSupported()) {
+        return "This browser does not let a page capture the keyboard. " + kept + ", so they never reach Clayium; the menu has the same actions.";
+    }
+
+    if (!flagEnabled("clayium-keyboard-capture")) {
+        return kept + ". Clayium can capture the keyboard in full screen: turn on \"Capture the keyboard in full screen\" on clayium://flags.";
+    }
+
+    return kept + ". In full screen Clayium captures the keyboard (Chrome and Edge), so every shortcut works there: press F11 or choose Fullscreen in the menu. Press F11, or hold Esc, to leave.";
+}
+
+async function toggleFullscreen() {
+    applyKeyboardLock();
+
+    try {
+        if (!document.fullscreenElement) {
+            await document.documentElement.requestFullscreen();
+
+            setStatus(keyboardLocked
+                ? "Full screen, keyboard captured: every shortcut works. F11 leaves."
+                : "Full screen. F11 leaves.");
+        } else {
+            await document.exitFullscreen();
+
+            setStatus("Full screen off.");
+        }
+    } catch {
+        setStatus("Fullscreen unavailable.");
+    }
+}
+
+/* Leaving full screen another way (Esc held down) is said too. */
+
+document.addEventListener("fullscreenchange", () => {
+    if (!document.fullscreenElement) setStatus("Full screen off.");
+});
+
+/* CLEAR BROWSING DATA (Ctrl+Shift+Delete, or the menu): each kind of
+   what Clayium keeps can be cleared on its own. Settings take the look
+   and the experiments with them; Clayium starts again after that. */
+
+const DATA_KINDS = [
+    ["history", "Browsing history", ["clayium_history"]],
+    ["downloads", "List of exports", ["clayium_downloads"]],
+    ["bookmarks", "Bookmarks", ["clayium_bookmarks"]],
+    ["notes", "Notes", ["clayium_notes"]],
+    ["todo", "To-do list", ["clayium_todo"]],
+    ["settings", "Settings, look and experiments", ["clayium_settings", "clayium_flags", THEME_KEY]]
+];
+
+function showClearData() {
+    const checks = DATA_KINDS.map(([id, label]) => `
+            <div class="clear-kind">
+                <input type="checkbox" id="clear-${id}" value="${id}" checked>
+                <label for="clear-${id}">${label}</label>
+            </div>`).join("");
+
+    showModal("Clear browsing data", `
+        <div id="clear-data">
+            <p>Choose what Clayium should forget. This cannot be undone.</p>
+            ${checks}
+            <div class="panel-actions">
+                <button type="button" id="clear-data-now">Clear</button>
+            </div>
+        </div>`);
+
+    $("clear-data-now").onclick = () => {
+        const chosen = [...$("clear-data").querySelectorAll("input:checked")].map(input => input.value);
+
+        if (!chosen.length) return;
+
+        const done = clearData(chosen);
+
+        closeModal();
+
+        setStatus("Cleared: " + done.join(", ") + ".");
+
+        if (chosen.includes("settings")) location.reload();
+    };
+}
+
+function clearData(kindIds) {
+    const done = [];
+
+    DATA_KINDS.forEach(([id, label, keys]) => {
+        if (!kindIds.includes(id)) return;
+
+        keys.forEach(key => localStorage.removeItem(key));
+
+        if (id === "history") historyData = [];
+        else if (id === "downloads") downloads = [];
+        else if (id === "bookmarks") bookmarks = [];
+
+        done.push(label.toLowerCase());
+    });
+
+    updateAddressSuggestions();
+
+    /* A panel that lists what was cleared is closed, not left stale. */
+
+    closePanel();
+
+    return done;
+}
+
+/* BACKUP: everything Clayium keeps, in one file, and back again. */
+
+const BACKUP_KEYS = [
+    "clayium_settings",
+    "clayium_flags",
+    THEME_KEY,
+    "clayium_bookmarks",
+    "clayium_history",
+    "clayium_downloads",
+    "clayium_notes",
+    "clayium_todo",
+    "clayium_scores"
+];
+
+function buildBackup() {
+    const data = {};
+
+    BACKUP_KEYS.forEach(key => {
+        const value = localStorage.getItem(key);
+
+        if (value !== null) {
+            try {
+                data[key] = JSON.parse(value);
+            } catch {
+                /* A value that is not JSON is not worth keeping. */
+            }
+        }
+    });
+
+    /* What is in use now, even when it was never saved because it
+       never changed from the default. */
+
+    data["clayium_settings"] = settings;
+    data["clayium_flags"] = flagOverrides;
+    data[THEME_KEY] = currentTheme().id;
+
+    return {
+        app: "Clayium",
+        version: BROWSER_VERSION,
+        saved: new Date().toISOString(),
+        data
+    };
+}
+
+function exportBackup() {
+    exportJSON("clayium-backup.json", buildBackup());
+}
+
+$("backup-file").addEventListener("change", async event => {
+    const file = event.target.files?.[0];
+
+    if (!file) return;
+
+    try {
+        const backup = JSON.parse(await file.text());
+
+        if (!backup || backup.app !== "Clayium" || !backup.data || typeof backup.data !== "object") {
+            throw new Error("That is not a Clayium backup file.");
+        }
+
+        const keys = Object.keys(backup.data).filter(key => BACKUP_KEYS.includes(key));
+
+        if (!keys.length) throw new Error("The backup holds nothing Clayium keeps.");
+
+        keys.forEach(key => localStorage.setItem(key, JSON.stringify(backup.data[key])));
+
+        setStatus("Backup restored. Clayium starts again with it...");
+
+        setTimeout(() => location.reload(), 600);
+    } catch (error) {
+        showModal("Restore Failed", `
+            <h3>Unable to restore the backup.</h3>
+            <p>Select a file saved with "Save a backup".</p>
+            <p>${esc(error.message)}</p>`);
+    }
+
+    event.target.value = "";
+});
 
 /* MAIN MENU */
 
@@ -5244,6 +5898,7 @@ function showMainMenu() {
                 ${menuButton("menu-settings", MENU_ICONS.settings, "Settings")}
                 ${menuButton("menu-themes", MENU_ICONS.themes, "Themes")}
                 ${menuButton("menu-downloads", MENU_ICONS.downloads, "Downloads")}
+                ${menuButton("menu-clear-data", MENU_ICONS.history, "Clear Browsing Data")}
             </div>
         </section>
 
@@ -5252,6 +5907,7 @@ function showMainMenu() {
 
             <div class="menu-button-list">
                 ${menuButton("menu-user-agent", MENU_ICONS.userAgent, "User-Agent Check")}
+                ${menuButton("menu-docs", MENU_ICONS.about, "Clayium Docs")}
                 ${menuButton("menu-about", MENU_ICONS.about, "About Clayium")}
             </div>
         </section>
@@ -5277,15 +5933,19 @@ function showMainMenu() {
     $("menu-fullscreen").onclick = async () => {
         closePanel();
 
-        try {
-            if (!document.fullscreenElement) {
-                await document.documentElement.requestFullscreen();
-            } else {
-                await document.exitFullscreen();
-            }
-        } catch {
-            setStatus("Fullscreen unavailable.");
-        }
+        await toggleFullscreen();
+    };
+
+    $("menu-clear-data").onclick = () => {
+        closePanel();
+
+        showClearData();
+    };
+
+    $("menu-docs").onclick = () => {
+        closePanel();
+
+        openClayiumPage("clayium://docs");
     };
 
     $("menu-bookmarks").onclick = () => {
@@ -5566,6 +6226,21 @@ document.addEventListener("keydown", event => {
         return;
     }
 
+    /* Some browsers keep these two for themselves; the menu and the
+       button in the tab strip are there as well. */
+
+    if (event.ctrlKey && event.shiftKey && lower === "a") {
+        event.preventDefault();
+        showTabSearch();
+        return;
+    }
+
+    if (event.ctrlKey && event.shiftKey && key === "Delete") {
+        event.preventDefault();
+        showClearData();
+        return;
+    }
+
     if (event.ctrlKey && event.shiftKey && (key === "PageUp" || key === "PageDown")) {
         event.preventDefault();
         moveActiveTab(key === "PageUp" ? -1 : 1);
@@ -5687,10 +6362,28 @@ document.addEventListener("keydown", event => {
         return;
     }
 
+    if (key === "F11") {
+        event.preventDefault();
+        toggleFullscreen();
+        return;
+    }
+
     if (key === "Escape") {
+        const somethingOpen = !$("overlay").hidden
+            || !$("modal-overlay").hidden
+            || !$("context-menu").hidden;
+
         closePanel();
         closeModal();
         hideContextMenu();
+
+        /* With the keyboard captured, the browser hands Escape to
+           Clayium. Once nothing is open, leaving full screen is the
+           one thing left for it to do. */
+
+        if (!somethingOpen && document.fullscreenElement) {
+            document.exitFullscreen().catch(() => {});
+        }
 
     }
 });
@@ -5736,6 +6429,7 @@ const INTERNAL_PAGES = {
     calculator: ["Calculator", calculatorPageHTML],
     password: ["Password", passwordPageHTML],
     "search-engine": ["Search engine", searchEnginePageHTML],
+    docs: ["Clayium Docs", docsPageHTML],
     shortcuts: ["Keyboard shortcuts", shortcutsPageHTML],
     "whats-new": ["What's new", whatsNewPageHTML]
 };
@@ -6100,6 +6794,13 @@ body {
 
 body.has-restart { padding-bottom: 64px; }
 
+#saved {
+    margin-left: auto;
+    margin-right: 16px;
+    color: #188038;
+    font-size: 13px;
+}
+
 [hidden] { display: none !important; }
 
 a { color: #1a73e8; text-decoration: none; }
@@ -6367,6 +7068,19 @@ const FLAGS_PAGE_SCRIPT = `
     var restart = document.getElementById("restart");
     var noResults = document.getElementById("no-results");
     var changed = false;
+    var savedTimer = null;
+
+    function showSaved() {
+        var note = document.getElementById("saved");
+
+        note.hidden = false;
+
+        clearTimeout(savedTimer);
+
+        savedTimer = setTimeout(function () {
+            note.hidden = true;
+        }, 2500);
+    }
 
     function updateSelect(wrap) {
         var select = wrap.querySelector("select");
@@ -6447,7 +7161,11 @@ const FLAGS_PAGE_SCRIPT = `
             select.addEventListener("change", function () {
                 updateSelect(wrap);
 
-                markChanged();
+                /* Only an experiment that is read at startup waits for
+                   a refresh; the others apply as they are chosen. */
+
+                if (flag.restart) markChanged();
+                else showSaved();
 
                 send({type: "flag", id: flag.id, value: select.value});
             });
@@ -6500,6 +7218,10 @@ const FLAGS_PAGE_SCRIPT = `
     });
 
     document.getElementById("reset").addEventListener("click", function () {
+        var waits = FLAGS.some(function (flag) {
+            return flag.restart && flag.value !== "default";
+        });
+
         document.querySelectorAll(".select").forEach(function (wrap) {
             var select = wrap.querySelector("select");
 
@@ -6507,6 +7229,9 @@ const FLAGS_PAGE_SCRIPT = `
 
             updateSelect(wrap);
         });
+
+        if (waits) markChanged();
+        else showSaved();
 
         send({type: "flags-reset"});
     });
@@ -6532,9 +7257,11 @@ const FLAGS_PAGE_SCRIPT = `
         });
     });
 
-    if (FLAGS.some(function (flag) { return flag.value !== "default"; })) {
-        markChanged();
-    }
+    /* The notice is shown only while a change is waiting for the
+       next start. Clayium clears its note when it starts, so after a
+       refresh this is false and nothing is asked for. */
+
+    if (PENDING) markChanged();
 
     send({type: "title", title: document.title});
 })();
@@ -6547,8 +7274,14 @@ function flagsPageHTML() {
         description: flag.description,
         idText: "#" + flag.id,
         supported: true,
+        restart: Boolean(flag.restart),
         value: flagOverrides[flag.id] || "default"
     }));
+
+    /* True when an experiment that is read at startup has changed
+       since Clayium started; the notice is shown until then. */
+
+    const pending = JSON.stringify(flagsPendingRestart === true);
 
     const data = JSON.stringify(list).replace(/</g, "\\u003c");
 
@@ -6584,6 +7317,7 @@ ${FLAGS_PAGE_CSS}
 <main class="container">
     <div class="title-row">
         <h1>Experiments</h1>
+        <span id="saved" hidden>Saved. It applies at once.</span>
         <span id="version">${BROWSER_VERSION}</span>
     </div>
 
@@ -6597,7 +7331,9 @@ ${FLAGS_PAGE_CSS}
 
     <p class="beta">
         Interested in cool new Clayium features? Visit the
-        <a href="${CLAYIUM_REPOSITORY}" data-clayium>Clayium website</a>.
+        <a href="${CLAYIUM_REPOSITORY}" data-clayium>Clayium website</a>,
+        or read about everything it does on
+        <a href="clayium://docs" data-clayium>clayium://docs</a>.
     </p>
 
     <div class="tabs" role="tablist">
@@ -6615,16 +7351,18 @@ ${FLAGS_PAGE_CSS}
 <div class="restart-bar" id="restart" hidden>
     <div class="container row">
         <span>
-            Your changes will take effect the next time you relaunch
-            Clayium.
+            Saved. This experiment is read when Clayium starts, so it
+            takes effect after a refresh. Every other experiment on
+            this page applies at once.
         </span>
 
-        <button type="button" id="relaunch">Relaunch</button>
+        <button type="button" id="relaunch">Refresh now</button>
     </div>
 </div>
 
 <script>
 const FLAGS = ${data};
+const PENDING = ${pending};
 const TOKEN = ${JSON.stringify(PAGE_TOKEN)};
 ${FLAGS_PAGE_SCRIPT}
 <\/script>
@@ -8048,6 +8786,7 @@ const CLAYIUM_URLS = [
     ["The browser", [
         ["Themes", "clayium://themes", "The look of the window"],
         ["Experiments", "clayium://flags", "Turn experiments on or off"],
+        ["Clayium Docs", "clayium://docs", "How everything works: tabs, shortcuts, pages, settings, experiments and your data"],
         ["What's new", "clayium://whats-new", "The changes of each version"],
         ["About", "clayium://about", "Version, settings and credits"],
         ["Clayium URLs", "clayium://clayium-urls", "This page"]
@@ -8563,6 +9302,18 @@ kbd {
     color: #1a73e8;
 }
 
+/* A note on a tool page, such as where the keys go. */
+
+.note {
+    margin: 0 0 16px;
+    padding: 10px 14px;
+    border-left: 3px solid #1a73e8;
+    border-radius: 0 8px 8px 0;
+    background: #f1f6fd;
+    color: #202124;
+    line-height: 1.5;
+}
+
 /* The search engine page: a card for each engine. */
 
 .engines {
@@ -8783,6 +9534,277 @@ ${cards}
 `
     });
 }
+
+/* CLAYIUM DOCS (clayium://docs): how everything works. The tables of
+   shortcuts, pages, looks and experiments are made from the lists the
+   browser itself uses, so the page cannot fall behind them. */
+
+function docsPageHTML() {
+    const page = url => `<a href="${url}" data-clayium>${url}</a>`;
+
+    const contents = [
+        ["start", "Getting started"],
+        ["tabs", "Tabs"],
+        ["shortcuts", "Keyboard shortcuts"],
+        ["pages", "Clayium pages"],
+        ["looks", "Looks"],
+        ["settings", "Settings"],
+        ["search", "Search and the homepage"],
+        ["experiments", "Experiments"],
+        ["data", "Your data"],
+        ["trouble", "Troubleshooting"]
+    ];
+
+    const shortcutRows = SHORTCUTS.map(([alternatives, text]) => `
+            <tr><td>${keysHTML(alternatives)}</td><td>${esc(text)}</td></tr>`).join("");
+
+    const pageRows = CLAYIUM_URLS.flatMap(([group, list]) => list.map(([name, url, text]) => `
+            <tr><td><small>${esc(group)}</small></td><td>${page(url)}</td><td>${esc(text)}</td></tr>`)).join("");
+
+    const lookRows = THEMES.map(theme => `
+            <tr><td>${esc(theme.name)}</td><td>${esc(theme.base)}</td></tr>`).join("");
+
+    const experimentRows = FLAGS.map(flag => `
+            <tr><td>${esc(flag.name)}</td><td>${flag.enabled ? "On" : "Off"}</td><td><code>#${esc(flag.id)}</code></td></tr>`).join("");
+
+    const engineRows = ENGINES.map(engine => `
+            <tr><td>${esc(engine.name)}</td><td>${esc(engine.home)}</td></tr>`).join("");
+
+    const toc = contents.map(([id, name]) => `<li><a href="#${id}">${esc(name)}</a></li>`).join("");
+
+    return internalPageDocument({
+        title: "Clayium Docs",
+        css: TOOL_PAGE_CSS + DOCS_PAGE_CSS,
+        body: `
+<main class="docs">
+    <h1>Clayium Docs</h1>
+
+    <p class="intro">How everything in Clayium works, for Clayium ${BROWSER_VERSION}. The tables on this page are made from the lists the browser itself uses.</p>
+
+    <nav class="toc" aria-label="Contents">
+        <h2>Contents</h2>
+        <ul>
+            ${toc}
+        </ul>
+    </nav>
+
+    <section id="start">
+        <h2>Getting started</h2>
+        <p>Clayium is a browser that runs inside a web page. Type an address or a search in the address bar and press Enter. The button at the left of the toolbar opens the menu, with new tabs, the homepage, the history, the bookmarks, the downloads, the look, Settings and these docs.</p>
+        <p>Websites are loaded through a Wisp server and drawn inside Clayium, so sites that refuse to be embedded in another page still work. The server can be changed in Settings &rarr; Network, where it can also be tested.</p>
+        <p>${esc(keyboardCaptureNote())}</p>
+    </section>
+
+    <section id="tabs">
+        <h2>Tabs</h2>
+        <ul>
+            <li><strong>Open and close.</strong> Ctrl+T opens a tab and Ctrl+W closes it. A click with the middle mouse button closes a tab too. Double-click an empty part of the tab strip to open a tab there.</li>
+            <li><strong>Move between tabs.</strong> Ctrl+Tab and Ctrl+Shift+Tab, or Ctrl and a number from 1 to 8 for that tab and Ctrl+9 for the last one. With many tabs open, Ctrl+Shift+A or the search button in the tab strip lists them to search by title or address.</li>
+            <li><strong>Right-click a tab</strong> for New tab, Reload, Duplicate, Pin, Reopen closed tab, Close, Close other tabs and Close tabs to the right. Ctrl+Shift+T reopens the tab that was closed last.</li>
+            <li><strong>Move a tab</strong> with Ctrl+Shift+PageUp and Ctrl+Shift+PageDown. Pinned tabs stay at the start of the strip and show only their icon.</li>
+            <li><strong>Two pages at once.</strong> Settings &rarr; Tabs &rarr; Split Tabs, or Ctrl+Shift+S: click one tab, then another, and both are shown side by side.</li>
+            <li><strong>Tabs in a column.</strong> The experiment "Show the tabs in a column on the left" puts the strip down the left of the window, so every tab shows its whole title. See ${page("clayium://flags")}.</li>
+            <li><strong>Incognito tabs</strong> (the menu, or Ctrl+Shift+N) do not save visits to the browsing history.</li>
+            <li><strong>Alt+Enter</strong> in the address bar opens what was typed in a new tab, leaving the page shown.</li>
+            <li><strong>Zoom.</strong> Ctrl and + or &minus;, and Ctrl+0 for 100%. The zoom is kept for each website with the experiment "Remember the zoom level of each website".</li>
+        </ul>
+    </section>
+
+    <section id="shortcuts">
+        <h2>Keyboard shortcuts</h2>
+        <p>Every key combination Clayium knows. ${esc(keyboardCaptureNote())}</p>
+        <table>
+            <thead><tr><th>Keys</th><th>What it does</th></tr></thead>
+            <tbody>${shortcutRows}
+            </tbody>
+        </table>
+        <p>The same list is on ${page("clayium://shortcuts")}.</p>
+    </section>
+
+    <section id="pages">
+        <h2>Clayium pages</h2>
+        <p>Pages of Clayium itself. Every address starts with <code>clayium://</code>; ${page("clayium://clayium-urls")} lists them as well.</p>
+        <table>
+            <thead><tr><th>Group</th><th>Address</th><th>What it is for</th></tr></thead>
+            <tbody>${pageRows}
+            </tbody>
+        </table>
+    </section>
+
+    <section id="looks">
+        <h2>Looks</h2>
+        <p>The whole window is drawn in the style of a version of Windows: the title bar, the tabs, the buttons, the menus, the dialogs and the screen shown when Clayium is closed. Choose one in Settings &rarr; Appearance, from the menu, or on ${page("clayium://themes")}; the choice is kept.</p>
+        <table>
+            <thead><tr><th>Look</th><th>Style sheet</th></tr></thead>
+            <tbody>${lookRows}
+            </tbody>
+        </table>
+    </section>
+
+    <section id="settings">
+        <h2>Settings</h2>
+        <p>Settings is in the menu. The panel is a form: change what you like and press Enter or Save Settings. Reset Defaults brings back the look, the search engine, the network settings and every experiment.</p>
+        <ul>
+            <li><strong>Search.</strong> The engine searches go through, chosen on ${page("clayium://search-engine")}. Its own page is the homepage; there is no separate homepage.</li>
+            <li><strong>Network.</strong> The Wisp server websites are loaded through, with a test of the connection.</li>
+            <li><strong>Tabs.</strong> Split Tabs, and turning a split off.</li>
+            <li><strong>Experiments.</strong> A link to ${page("clayium://flags")}.</li>
+            <li><strong>Appearance.</strong> The look of the window, and a link to the Themes page.</li>
+            <li><strong>Data Management.</strong> Import and export bookmarks and history; save a backup of everything Clayium keeps, and restore one.</li>
+        </ul>
+    </section>
+
+    <section id="search">
+        <h2>Search and the homepage</h2>
+        <p>Words that are not an address are searched. The engine is chosen on ${page("clayium://search-engine")}, and the Home button and a new tab open that engine's own page.</p>
+        <table>
+            <thead><tr><th>Engine</th><th>Its page</th></tr></thead>
+            <tbody>${engineRows}
+            </tbody>
+        </table>
+        <p>Experiments that change searching: "Always use HTTPS", "Show suggestions in the address bar", "Open address bar searches in a new tab", "Search with DuckDuckGo in Incognito tabs" and "Open a blank New Tab page".</p>
+    </section>
+
+    <section id="experiments">
+        <h2>Experiments</h2>
+        <p>${page("clayium://flags")} turns experiments on, off or back to their default. A choice applies at once. Two experiments are read when Clayium starts, "Restore tabs after relaunch" and "Reopen the tabs from last time"; a change to one of them takes effect after a refresh, and the page says so until then.</p>
+        <table>
+            <thead><tr><th>Experiment</th><th>Default</th><th>Id</th></tr></thead>
+            <tbody>${experimentRows}
+            </tbody>
+        </table>
+    </section>
+
+    <section id="data">
+        <h2>Your data</h2>
+        <p>Clayium keeps everything in the storage of the browser it runs in, under names that start with <code>clayium_</code>. Nothing is sent anywhere.</p>
+        <table>
+            <thead><tr><th>What</th><th>Kept as</th></tr></thead>
+            <tbody>
+                <tr><td>Settings (engine, Wisp server)</td><td><code>clayium_settings</code></td></tr>
+                <tr><td>Experiment choices</td><td><code>clayium_flags</code></td></tr>
+                <tr><td>The look</td><td><code>clayium_theme</code></td></tr>
+                <tr><td>Bookmarks</td><td><code>clayium_bookmarks</code></td></tr>
+                <tr><td>Browsing history</td><td><code>clayium_history</code></td></tr>
+                <tr><td>List of exports</td><td><code>clayium_downloads</code></td></tr>
+                <tr><td>Notes</td><td><code>clayium_notes</code></td></tr>
+                <tr><td>To-do list</td><td><code>clayium_todo</code></td></tr>
+                <tr><td>Best score of Clayium Pig</td><td><code>clayium_scores</code></td></tr>
+            </tbody>
+        </table>
+        <ul>
+            <li><strong>Incognito tabs</strong> do not add visits to the history. With "Do not save browsing history" on, no tab does.</li>
+            <li><strong>Clear browsing data</strong> (the menu, or Ctrl+Shift+Delete) removes chosen kinds: history, the list of exports, bookmarks, notes, the to-do list, or the settings with the look and the experiments.</li>
+            <li><strong>A backup</strong> (Settings &rarr; Data Management &rarr; Save a backup) is one file with all of it. Restore a backup reads that file back and starts Clayium again with it.</li>
+            <li><strong>Import and export</strong> of bookmarks (JSON or a browser's HTML) and of history are in the same place.</li>
+        </ul>
+    </section>
+
+    <section id="trouble">
+        <h2>Troubleshooting</h2>
+        <ul>
+            <li><strong>A website does not load.</strong> Check the Wisp server: Settings &rarr; Network &rarr; Test Wisp server, or ${page("clayium://wisp")}. A different server address can be entered there.</li>
+            <li><strong>An experiment did something you do not like.</strong> Set it back to Default on ${page("clayium://flags")}, or Reset all. A choice applies at once; the two that are read at startup apply after a refresh.</li>
+            <li><strong>Settings are not what they were.</strong> Settings &rarr; Reset Defaults, or restore a backup.</li>
+            <li><strong>Clayium itself.</strong> ${page("clayium://about")} shows the version, the look, the engine and what is stored.</li>
+        </ul>
+    </section>
+</main>`,
+        script: ""
+    });
+}
+
+const DOCS_PAGE_CSS = `
+.docs h2 {
+    margin: 30px 0 8px;
+    font-size: 20px;
+    font-weight: 400;
+}
+
+.docs section {
+    scroll-margin-top: 16px;
+}
+
+.docs ul {
+    line-height: 1.6;
+}
+
+.toc {
+    margin: 20px 0 0;
+    padding: 12px 18px;
+    border: 1px solid #dadce0;
+    border-radius: 12px;
+    background: #f8f9fa;
+}
+
+.toc h2 {
+    margin: 0 0 6px;
+    font-size: 13px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    color: #5f6368;
+}
+
+.toc ul {
+    columns: 2;
+    column-gap: 24px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.toc li {
+    break-inside: avoid;
+}
+
+table {
+    width: 100%;
+    margin: 10px 0 16px;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+
+th,
+td {
+    padding: 7px 10px;
+    border-bottom: 1px solid #e0e0e0;
+    text-align: left;
+    vertical-align: top;
+}
+
+th {
+    color: #5f6368;
+    font-weight: 600;
+}
+
+td small {
+    color: #5f6368;
+}
+
+td:first-child {
+    white-space: nowrap;
+}
+
+code {
+    padding: 1px 5px;
+    border-radius: 4px;
+    background: #f1f3f4;
+    font: 12px Consolas, "Courier New", monospace;
+}
+
+kbd {
+    display: inline-block;
+    min-width: 20px;
+    padding: 2px 5px;
+    border: 1px solid #c4c7cc;
+    border-bottom-width: 2px;
+    border-radius: 4px;
+    background: #f8f9fa;
+    font: 12px "Segoe UI", Tahoma, Arial, sans-serif;
+    text-align: center;
+}
+`;
 
 /* BOOKMARKS (clayium://bookmarks) */
 
@@ -9411,6 +10433,10 @@ const SHORTCUTS = [
     [[["Ctrl", "J"]], "Downloads"],
     [[["Ctrl", "+"], ["Ctrl", "-"]], "Zoom in, zoom out"],
     [[["Ctrl", "0"]], "Zoom back to 100%"],
+    [[["Alt", "Enter"]], "Open what was typed in a new tab"],
+    [[["Ctrl", "Shift", "A"]], "Search the open tabs"],
+    [[["Ctrl", "Shift", "Delete"]], "Clear browsing data"],
+    [[["F11"]], "Full screen on or off"],
     [[["Esc"]], "Close the menu, the panel or the dialog"]
 ];
 
@@ -9436,6 +10462,8 @@ function shortcutsPageHTML() {
 
     <p class="intro">What the keys do while Clayium has the focus, as the address box does not.</p>
 
+    <p class="note">${esc(keyboardCaptureNote())}</p>
+
     <table>
         <thead>
             <tr><th>Keys</th><th>Does</th></tr>
@@ -9453,7 +10481,28 @@ ${rows}
 
 const RELEASE_NOTES = [
     {
-        version: "158.4.1722.9423",
+        version: "160.0.1212.0003",
+        date: "December 2026",
+        changes: [
+            "The keyboard is captured in full screen (Chrome and Edge): every shortcut works there, even the keys the browser otherwise keeps for itself, such as Ctrl+T, Ctrl+W, Ctrl+Shift+T and Ctrl+L. Press F11 or choose Fullscreen in the menu; press F11 or hold Esc to leave. It is the experiment \"Capture the keyboard in full screen\".",
+            "The Keyboard shortcuts page and Clayium Docs say which keys the browser keeps and what to do about it, for the browser Clayium runs in."
+        ]
+    },
+    {
+        version: "160.0.1212.0002",
+        date: "December 2026",
+        changes: [
+            "Vertical Tabs: clayium://flags can put the tab strip in a column down the left of the window, with every tab showing its whole title.",
+            "Experiments apply at once. Only the two that are read when Clayium starts (restoring tabs, reopening the tabs from last time) wait for a refresh, and the notice for them goes away after a refresh.",
+            "Clayium Docs: clayium://docs explains everything (tabs, shortcuts, pages, looks, settings, experiments, your data), with tables made from the browser's own lists. It is in the menu, on the Clayium URLs page and on the About page.",
+            "Search tabs: Ctrl+Shift+A, or the new button in the tab strip, lists the open tabs to find one by title or address.",
+            "Clear browsing data (the menu, or Ctrl+Shift+Delete): history, the list of exports, bookmarks, notes, the to-do list, or the settings with the look and the experiments, each on its own.",
+            "Backup and restore (Settings > Data Management): one file with everything Clayium keeps, and a way to read it back.",
+            "F11 for full screen, Alt+Enter in the address bar to open what was typed in a new tab, and tab tooltips that show the address, and experiments for the cursor in the address bar of a new tab, seconds in the clock, the search-tabs button and opening the bookmarks bar in a new tab."
+        ]
+    },
+    {
+        version: "151.5.1209.0003",
         date: "December 2026",
         changes: [
             "The search engine is chosen on clayium://search-engine, a page with a button for each engine. The switcher on the New Tab page and the homepage setting are gone: the engine's own page is the homepage."
@@ -10931,9 +11980,16 @@ window.addEventListener("message", event => {
         case "flag":
             if (!trusted) return;
 
-            setFlagOverride(String(data.id || ""), data.value);
+            {
+                const flag = FLAGS.find(item => item.id === String(data.id || ""));
 
-            setStatus("Experiment saved. Relaunch Clayium to apply it.");
+                setFlagOverride(flag ? flag.id : "", data.value);
+
+                setStatus(flag && flag.restart
+                    ? "Experiment saved. It takes effect after a refresh."
+                    : "Experiment saved. It applies at once.");
+
+            }
             break;
 
         case "flags-reset":
@@ -10958,11 +12014,7 @@ window.addEventListener("message", event => {
 
                 /* The pages that choose the engine show the new one. */
 
-                tabs.forEach(item => {
-                    if (item.url === "clayium://search-engine" && item.frame) {
-                        openInternalPage(item, item.url);
-                    }
-                });
+                redrawInternalPage("clayium://search-engine");
             }
             break;
 
