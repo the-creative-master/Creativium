@@ -3414,6 +3414,75 @@ button, input, select { font-family:"Segoe UI",Arial,sans-serif; }
 }
 </style>
 
+<style id="clayium-windows-panel-caption-controls">
+/* Windows caption-style close button on every Clayium panel/dialog. */
+#panel > .title-bar,
+#modal > .title-bar {
+  position:relative !important;
+  display:flex !important;
+  align-items:stretch !important;
+  justify-content:space-between !important;
+  min-height:38px !important;
+  height:38px !important;
+  padding:0 0 0 12px !important;
+  overflow:hidden !important;
+}
+#panel > .title-bar .title-bar-text,
+#modal > .title-bar .title-bar-text {
+  display:flex !important;
+  flex:1 1 auto !important;
+  align-items:center !important;
+  min-width:0 !important;
+}
+#panel > .title-bar .title-bar-controls,
+#modal > .title-bar .title-bar-controls {
+  display:flex !important;
+  flex:0 0 46px !important;
+  align-self:stretch !important;
+  width:46px !important;
+  height:38px !important;
+  margin:0 !important;
+  padding:0 !important;
+}
+#panel-close,
+#modal-close {
+  appearance:none !important;
+  display:flex !important;
+  flex:0 0 46px !important;
+  align-items:center !important;
+  justify-content:center !important;
+  box-sizing:border-box !important;
+  width:46px !important;
+  min-width:46px !important;
+  max-width:46px !important;
+  height:38px !important;
+  min-height:38px !important;
+  max-height:38px !important;
+  margin:0 !important;
+  padding:0 0 3px !important;
+  border:0 !important;
+  border-radius:0 !important;
+  background:transparent !important;
+  color:var(--cr23-text,#202124) !important;
+  font-family:"Segoe UI",Arial,sans-serif !important;
+  font-size:17px !important;
+  font-weight:400 !important;
+  line-height:1 !important;
+  box-shadow:none !important;
+  cursor:default !important;
+}
+#panel-close:hover,
+#modal-close:hover {
+  background:#c42b1c !important;
+  color:#fff !important;
+}
+#panel-close:active,
+#modal-close:active {
+  background:#a82016 !important;
+  color:#fff !important;
+}
+</style>
+
 </head>
 
 <body>
