@@ -105,6 +105,9 @@ Laptop tested: Unknown
 
 # Total Lighthouse score:
 
-According to PageSpeed, **97-99**.
+<img width="950" height="96" alt="image" src="https://github.com/user-attachments/assets/e6adc32b-0a4f-4a18-bf06-55fb5b6c1961" />
+<img width="950" height="96" alt="image" src="https://github.com/user-attachments/assets/db852dc9-4baa-471c-9c71-845f2b85f71b" />
+
+
 
 
