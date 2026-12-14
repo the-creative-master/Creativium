@@ -5247,17 +5247,8 @@ function navigate(input, replace = false, selectedTab = null) {
 
     applyZoom(tab);
 
-    /*
-       Google explicitly supports embedded homepage and search pages
-       with igu=1. Use its dedicated iframe mode because Google's
-       anti-embedding behavior can interfere with the Scramjet route.
-       Other external websites continue to use Scramjet.
-    */
-    if (isGoogleURL(url)) {
-        loadDirect(tab, url);
-    } else {
-        loadThroughScramjet(tab, url);
-    }
+    /* All external websites, including Google, use Scramjet. */
+    loadThroughScramjet(tab, url);
 
     if (activeId === tab.id) {
         $("address").value = url;
@@ -11855,6 +11846,13 @@ function loadScramjetRuntime() {
 
     return promise;
 }
+
+/* Initialize the runtime during Clayium startup rather than waiting for the
+   first website navigation. Navigation still awaits this shared promise,
+   so an early click cannot race the script downloads. */
+loadScramjetRuntime().catch(error => {
+    console.error("Scramjet runtime preload failed:", error);
+});
 
 /* Start Scramjet's service-worker proxy once and share it between tabs. */
 function getScramjetController() {
