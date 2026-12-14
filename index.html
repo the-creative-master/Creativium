@@ -4367,14 +4367,11 @@ function resolveURL(input, tab = activeTab()) {
    Google's igu=1 pages misbehave there, so the address is left alone
    on the Wisp path. */
 
-function isGoogleSearchURL(url) {
+function isGoogleURL(url) {
     try {
         const target = new URL(url);
-
-        return (
-            (target.hostname === "google.com" || target.hostname === "www.google.com") &&
-            target.pathname === "/search"
-        );
+        return target.protocol === "https:"
+            && (target.hostname === "google.com" || target.hostname === "www.google.com");
     } catch {
         return false;
     }
@@ -5251,13 +5248,16 @@ function navigate(input, replace = false, selectedTab = null) {
     applyZoom(tab);
 
     /*
-       Every external website must use Scramjet. Do not gate this on an
-       experiment flag or bypass Google Search: either branch would
-       load the site directly in an iframe, which only displays the
-       top-level HTML and cannot proxy the site's scripts, APIs, workers,
-       stylesheets, or other subresources.
+       Google explicitly supports embedded homepage and search pages
+       with igu=1. Use its dedicated iframe mode because Google's
+       anti-embedding behavior can interfere with the Scramjet route.
+       Other external websites continue to use Scramjet.
     */
-    loadThroughScramjet(tab, url);
+    if (isGoogleURL(url)) {
+        loadDirect(tab, url);
+    } else {
+        loadThroughScramjet(tab, url);
+    }
 
     if (activeId === tab.id) {
         $("address").value = url;
