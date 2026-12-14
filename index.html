@@ -7018,6 +7018,160 @@ function showModal(title, content) {
 
 function closeModal() {
     $("modal-overlay").hidden = true;
+    $("modal").style.width = "";
+    $("modal-content").style.maxHeight = "";
+}
+
+/* AI Mode runs on the Clayium page's real HTTPS origin. It is deliberately
+   not hosted inside the sandboxed srcdoc frame used for internal pages:
+   WebLLM needs same-origin browser storage for its model cache. */
+const AI_MODEL_ID = "Llama-3.2-1B-Instruct-q4f32_1-MLC";
+let aiEngine = null;
+let aiEnginePromise = null;
+let aiConversation = [];
+
+function showAIMode() {
+    showModal("AI Mode · Llama 3.2", `
+        <style>
+            #ai-mode-panel { display:flex; flex-direction:column; gap:12px; min-height:360px; }
+            #ai-mode-note { margin:0; color:#5f6368; font-size:12px; line-height:1.5; }
+            #ai-mode-status { min-height:18px; color:#5f6368; font-size:12px; }
+            #ai-mode-log { display:flex; flex-direction:column; gap:10px; height:min(52vh,520px); min-height:220px; overflow:auto; padding:14px; border:1px solid #dadce0; border-radius:16px; background:#f8fafd; }
+            .ai-mode-message { max-width:88%; padding:11px 14px; border-radius:16px; color:#202124; font:14px/1.55 Roboto,Arial,sans-serif; white-space:pre-wrap; overflow-wrap:anywhere; }
+            .ai-mode-message.user { align-self:flex-end; background:#e8f0fe; border-bottom-right-radius:5px; }
+            .ai-mode-message.assistant { align-self:flex-start; background:#fff; border:1px solid #e8eaed; border-bottom-left-radius:5px; }
+            #ai-mode-form { display:flex; align-items:flex-end; gap:8px; }
+            #ai-mode-input { flex:1; min-width:0; min-height:44px; max-height:120px; resize:vertical; padding:11px 14px; border:1px solid #dadce0; border-radius:16px; font:14px Roboto,Arial,sans-serif; }
+            #ai-mode-input:focus { outline:2px solid rgba(26,115,232,.25); border-color:#1a73e8; }
+            #ai-mode-send { min-height:42px; padding:0 18px; border:0; border-radius:22px; background:#1a73e8; color:#fff; font:500 13px Roboto,Arial,sans-serif; cursor:pointer; }
+            #ai-mode-send:disabled,#ai-mode-load:disabled { opacity:.55; cursor:default; }
+            #ai-mode-load { align-self:flex-start; min-height:36px; padding:0 16px; border:1px solid #dadce0; border-radius:18px; background:#fff; color:#1a73e8; font:500 13px Roboto,Arial,sans-serif; cursor:pointer; }
+        </style>
+        <section id="ai-mode-panel">
+            <p id="ai-mode-note">Llama 3.2 runs locally in your browser with WebLLM. Your prompts stay on this device. The first launch downloads and caches the model; WebGPU is required.</p>
+            <div id="ai-mode-status" role="status">Model not loaded.</div>
+            <button type="button" id="ai-mode-load">Load Llama 3.2</button>
+            <div id="ai-mode-log" role="log" aria-live="polite"></div>
+            <form id="ai-mode-form">
+                <textarea id="ai-mode-input" rows="1" placeholder="Ask Llama 3.2..." disabled></textarea>
+                <button id="ai-mode-send" type="submit" disabled>Send</button>
+            </form>
+        </section>`);
+    $("modal").style.width = "min(900px, calc(100vw - 32px))";
+    $("modal-content").style.maxHeight = "calc(100vh - 110px)";
+
+    const status = $("ai-mode-status");
+    const loadButton = $("ai-mode-load");
+    const input = $("ai-mode-input");
+    const sendButton = $("ai-mode-send");
+    const log = $("ai-mode-log");
+
+    const addBubble = (role, content) => {
+        const bubble = document.createElement("div");
+        bubble.className = "ai-mode-message " + role;
+        bubble.textContent = content;
+        log.appendChild(bubble);
+        log.scrollTop = log.scrollHeight;
+        return bubble;
+    };
+
+    aiConversation.slice(1).forEach(message => addBubble(message.role, message.content));
+
+    const ensureEngine = async () => {
+        if (aiEngine) return aiEngine;
+        if (aiEnginePromise) return aiEnginePromise;
+        if (!navigator.gpu) {
+            throw new Error("WebGPU is unavailable in this browser. AI Mode needs a WebGPU-compatible browser and graphics driver.");
+        }
+
+        loadButton.disabled = true;
+        status.textContent = "Loading WebLLM...";
+        aiEnginePromise = (async () => {
+            const webllm = await import("https://esm.run/@mlc-ai/web-llm@0.2.89");
+            return await webllm.CreateMLCEngine(AI_MODEL_ID, {
+                initProgressCallback: report => {
+                    status.textContent = report.text || "Preparing Llama 3.2...";
+                }
+            }, {
+                context_window_size: 2048
+            });
+        })();
+
+        try {
+            aiEngine = await aiEnginePromise;
+            status.textContent = "Llama 3.2 is ready. Running locally on this device.";
+            input.disabled = false;
+            sendButton.disabled = false;
+            loadButton.hidden = true;
+            input.focus();
+            return aiEngine;
+        } catch (error) {
+            aiEnginePromise = null;
+            loadButton.disabled = false;
+            status.textContent = "Could not load Llama 3.2: " + String(error?.message || error);
+            throw error;
+        }
+    };
+
+    loadButton.onclick = () => {
+        ensureEngine().catch(error => console.error("Clayium AI Mode model load failed:", error));
+    };
+
+    $("ai-mode-form").addEventListener("submit", async event => {
+        event.preventDefault();
+        const prompt = input.value.trim();
+        if (!prompt || !aiEngine || sendButton.disabled) return;
+
+        if (!aiConversation.length) {
+            aiConversation.push({
+                role: "system",
+                content: "You are Clayium AI, a helpful, accurate, age-appropriate assistant. Be clear about uncertainty and do not claim to have performed actions you cannot perform."
+            });
+        }
+
+        aiConversation.push({role: "user", content: prompt});
+        addBubble("user", prompt);
+        input.value = "";
+        input.disabled = true;
+        sendButton.disabled = true;
+        status.textContent = "Generating on this device...";
+        const responseBubble = addBubble("assistant", "");
+        let responseText = "";
+
+        try {
+            const stream = await aiEngine.chat.completions.create({
+                messages: aiConversation,
+                stream: true,
+                temperature: 0.7,
+                max_tokens: 512
+            });
+            for await (const chunk of stream) {
+                responseText += chunk.choices[0]?.delta?.content || "";
+                responseBubble.textContent = responseText;
+                log.scrollTop = log.scrollHeight;
+            }
+            if (!responseText) responseText = "The model returned an empty response.";
+            responseBubble.textContent = responseText;
+            aiConversation.push({role: "assistant", content: responseText});
+            if (aiConversation.length > 21) aiConversation.splice(1, 2);
+            status.textContent = "Ready · Llama 3.2 · local inference";
+        } catch (error) {
+            responseBubble.textContent = "Generation failed: " + String(error?.message || error);
+            status.textContent = "Generation failed.";
+            console.error("Clayium AI Mode generation failed:", error);
+        } finally {
+            input.disabled = false;
+            sendButton.disabled = false;
+            input.focus();
+        }
+    });
+
+    if (aiEngine) {
+        loadButton.hidden = true;
+        input.disabled = false;
+        sendButton.disabled = false;
+        status.textContent = "Llama 3.2 is ready. Running locally on this device.";
+    }
 }
 
 $("modal-close").onclick = closeModal;
@@ -7466,28 +7620,33 @@ const NEW_TAB_PAGE_CSS = `
 :root { color-scheme: light; --ntp-bg: #fff; --ntp-text: #202124; --ntp-muted: #5f6368; --ntp-search: #f1f3f4; --ntp-hover: #e8eaed; --ntp-outline: #dadce0; --ntp-accent: #1a73e8; }
 * { box-sizing: border-box; }
 html, body { margin: 0; min-height: 100%; }
-body { display: flex; align-items: center; justify-content: center; min-height: 100vh; padding: 40px 24px 64px; background: var(--ntp-bg); color: var(--ntp-text); font-family: Roboto, Arial, sans-serif; }
+body { display: flex; align-items: center; justify-content: center; min-height: 100vh; padding: 36px 24px 76px; background: var(--ntp-bg); color: var(--ntp-text); font-family: Roboto, Arial, sans-serif; }
 body.private { color-scheme: dark; --ntp-bg: #202124; --ntp-text: #e8eaed; --ntp-muted: #9aa0a6; --ntp-search: #303134; --ntp-hover: #3c4043; --ntp-outline: #5f6368; --ntp-accent: #8ab4f8; }
-main { width: 600px; max-width: 100%; text-align: center; transform: translateY(-18px); }
-.logo { display: block; width: 84px; height: 84px; object-fit: contain; margin: 0 auto 16px; }
-h1 { margin: 0 0 28px; color: var(--ntp-text); font-size: 32px; line-height: 40px; font-weight: 400; letter-spacing: 0; }
-form { display: flex; align-items: center; width: 100%; min-height: 48px; gap: 10px; padding: 0 16px; border: 1px solid transparent; border-radius: 24px; background: var(--ntp-search); transition: background .15s ease, box-shadow .15s ease; }
-form:hover { background: var(--ntp-hover); box-shadow: 0 1px 3px rgba(60, 64, 67, .18); }
-form:focus-within { background: var(--ntp-bg); border-color: var(--ntp-outline); box-shadow: 0 1px 6px rgba(32, 33, 36, .22); }
+main { width: 680px; max-width: 100%; text-align: center; transform: translateY(-14px); }
+.logo { display: block; width: 92px; height: 92px; object-fit: contain; margin: 0 auto 28px; }
+h1 { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+#search { display: flex; align-items: center; width: 100%; min-height: 48px; gap: 10px; padding: 0 14px 0 18px; border: 1px solid transparent; border-radius: 24px; background: var(--ntp-search); transition: background .15s ease, box-shadow .15s ease; }
+#search:hover { background: var(--ntp-hover); box-shadow: 0 1px 3px rgba(60, 64, 67, .18); }
+#search:focus-within { background: var(--ntp-bg); border-color: var(--ntp-outline); box-shadow: 0 1px 6px rgba(32, 33, 36, .22); }
 .engine-box { display: flex; flex: 0 0 auto; align-items: center; gap: 7px; min-height: 32px; padding: 0 8px; border: 0; border-radius: 16px; background: transparent; color: var(--ntp-muted); font: 13px Roboto, Arial, sans-serif; white-space: nowrap; }
-.engine-box img { width: 16px; height: 16px; object-fit: contain; }
-input { flex: 1; min-width: 0; height: 46px; padding: 0; border: 0; outline: 0; background: transparent; color: var(--ntp-text); font: 16px Roboto, Arial, sans-serif; }
-input::placeholder { color: var(--ntp-muted); opacity: 1; }
-.go { display: inline-flex; flex: 0 0 auto; align-items: center; justify-content: center; width: 36px; height: 36px; padding: 0; border: 0; border-radius: 50%; background: transparent; color: var(--ntp-muted); font: 500 13px Roboto, Arial, sans-serif; cursor: pointer; transition: background .15s ease, color .15s ease; }
+.engine-box img { width: 18px; height: 18px; object-fit: contain; }
+#q { flex: 1; min-width: 0; height: 46px; padding: 0; border: 0; outline: 0; background: transparent; color: var(--ntp-text); font: 16px Roboto, Arial, sans-serif; }
+#q::placeholder { color: var(--ntp-muted); opacity: 1; }
+.go { display: inline-flex; flex: 0 0 auto; align-items: center; justify-content: center; width: 38px; height: 38px; padding: 0; border: 0; border-radius: 50%; background: transparent; color: var(--ntp-muted); cursor: pointer; transition: background .15s ease, color .15s ease; }
 .go:hover { background: var(--ntp-hover); color: var(--ntp-text); }
-.go:focus-visible, .sites button:focus-visible { outline: 2px solid var(--ntp-accent); outline-offset: 2px; }
-.sites { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 8px; margin: 30px auto 0; }
-.sites button { display: flex; flex: 0 0 104px; flex-direction: column; align-items: center; gap: 8px; min-height: 96px; padding: 8px 6px; border: 0; border-radius: 8px; background: transparent; color: var(--ntp-text); font: 13px Roboto, Arial, sans-serif; cursor: pointer; transition: background .15s ease; }
+.go svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+.go:focus-visible, .sites button:focus-visible, .ai-mode-button:focus-visible { outline: 2px solid var(--ntp-accent); outline-offset: 2px; }
+.ai-mode-row { display: flex; justify-content: center; margin: 16px 0 0; }
+.ai-mode-button { display: inline-flex; align-items: center; gap: 8px; min-height: 38px; padding: 0 18px; border: 1px solid var(--ntp-outline); border-radius: 20px; background: var(--ntp-bg); color: var(--ntp-text); font: 500 13px Roboto, Arial, sans-serif; cursor: pointer; transition: background .15s ease, box-shadow .15s ease; }
+.ai-mode-button:hover { background: var(--ntp-search); box-shadow: 0 1px 2px rgba(60,64,67,.18); }
+.ai-mode-button svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.sites { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 8px; margin: 28px auto 0; }
+.sites button { display: flex; flex: 0 0 112px; flex-direction: column; align-items: center; gap: 8px; min-height: 104px; padding: 8px 6px; border: 0; border-radius: 8px; background: transparent; color: var(--ntp-text); font: 13px Roboto, Arial, sans-serif; cursor: pointer; transition: background .15s ease; }
 .sites button:hover { background: var(--ntp-search); }
 .sites img { width: 48px; height: 48px; padding: 12px; border-radius: 50%; background: var(--ntp-search); object-fit: contain; }
 .sites button:hover img { background: var(--ntp-hover); }
-.hint { margin: 28px 0 0; color: var(--ntp-muted); font-size: 12px; line-height: 18px; }
-@media (max-width: 520px) { body { padding: 28px 16px 48px; } main { transform: none; } .logo { width: 72px; height: 72px; } h1 { margin-bottom: 22px; font-size: 28px; } form { gap: 4px; padding: 0 10px; } .engine-box { gap: 4px; padding: 0 4px; } .engine-box span { max-width: 68px; overflow: hidden; text-overflow: ellipsis; } .sites { gap: 8px 2px; margin-top: 22px; } .sites button { flex-basis: 88px; } }
+.hint { margin: 22px 0 0; color: var(--ntp-muted); font-size: 12px; line-height: 18px; }
+@media (max-width: 520px) { body { padding: 28px 16px 48px; } main { transform: none; } .logo { width: 76px; height: 76px; margin-bottom: 22px; } #search { gap: 4px; padding: 0 8px 0 10px; } .engine-box { gap: 4px; padding: 0 4px; } .engine-box span { max-width: 68px; overflow: hidden; text-overflow: ellipsis; } .sites { gap: 8px 2px; margin-top: 22px; } .sites button { flex-basis: 88px; } }
 `;
 
 /* Written without template literals so it can live inside one. */
@@ -7554,6 +7713,10 @@ const NEW_TAB_PAGE_SCRIPT = `
         });
     });
 
+    document.getElementById("ai-mode").addEventListener("click", function () {
+        send({type: "ai-mode"});
+    });
+
     send({type: "title", title: "New Tab"});
 })();
 `;
@@ -7593,8 +7756,17 @@ ${NEW_TAB_PAGE_CSS}
             <span id="engine-name">${esc(currentEngine().name)}</span>
         </div>
         <input id="q" type="text" placeholder="Search or enter address" autocomplete="off" autofocus>
-        <button type="submit" class="go">Go</button>
+        <button type="submit" class="go" aria-label="Search">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg>
+        </button>
     </form>
+
+    <div class="ai-mode-row">
+        <button type="button" class="ai-mode-button" id="ai-mode">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3Z"></path><path d="m19 15 .9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9L19 15Z"></path></svg>
+            <span>AI Mode</span>
+        </button>
+    </div>
 
     <div class="sites">${sites}
     </div>
@@ -12925,6 +13097,10 @@ window.addEventListener("message", event => {
 
                 setStatus("Look: " + theme.name + ".");
             }
+            break;
+
+        case "ai-mode":
+            if (trusted && tab.url === "clayium://newtab") showAIMode();
             break;
 
         case "engine":
