@@ -8346,13 +8346,18 @@ document.addEventListener("keydown", event => {
 function renderDocument(tab, html) {
     tab.usesSrcdoc = true;
 
-    /* Clayium-owned pages use the requested Segoe UI typography.
-       Place the rule after page styles so older Roboto declarations cannot
-       override it. External websites keep their own typography. */
+    /* Segoe UI on Windows; Selawik is Microsoft's OFL-licensed,
+       Segoe-compatible fallback for ChromeOS and other platforms. */
     if (isInternalURL(tab.url)) {
         const fontStyles =
             '<style id="clayium-font-family">' +
-            'html,body,body *{font-family:"Segoe UI","Segoe UI Variable",Arial,sans-serif!important}' +
+            '@font-face{font-family:Selawik;src:url(https://cdn.jsdelivr.net/gh/kiwix/kiwix-desktop@main/resources/fonts/Selawik/selawk.ttf) format("truetype");font-style:normal;font-weight:400;font-display:swap}' +
+            '@font-face{font-family:Selawik;src:url(https://cdn.jsdelivr.net/gh/kiwix/kiwix-desktop@main/resources/fonts/Selawik/selawkb.ttf) format("truetype");font-style:normal;font-weight:700;font-display:swap}' +
+            '@font-face{font-family:Selawik;src:url(https://cdn.jsdelivr.net/gh/kiwix/kiwix-desktop@main/resources/fonts/Selawik/selawkl.ttf) format("truetype");font-style:normal;font-weight:300;font-display:swap}' +
+            '@font-face{font-family:Selawik;src:url(https://cdn.jsdelivr.net/gh/kiwix/kiwix-desktop@main/resources/fonts/Selawik/selawksb.ttf) format("truetype");font-style:normal;font-weight:600;font-display:swap}' +
+            'html,body{font-family:"Segoe UI","Segoe UI Variable",Selawik,Arial,sans-serif!important}' +
+            'body button,body input,body select,body textarea{font-family:"Segoe UI","Segoe UI Variable",Selawik,Arial,sans-serif!important}' +
+            'body :is(h1,h2,h3,h4,h5,h6,p,a,label,li,td,th,summary){font-family:"Segoe UI","Segoe UI Variable",Selawik,Arial,sans-serif!important}' +
             '</style>';
         if (/<\/head>/i.test(html)) {
             html = html.replace(/<\/head>/i, fontStyles + '</head>');
@@ -8658,7 +8663,7 @@ html, body { margin: 0; padding: 0; }
 body {
     background: #fff;
     color: #202124;
-    font-family: Roboto, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    font-family:"Segoe UI","Segoe UI Variable",Selawik,Arial,sans-serif;
     font-size: 14px;
     line-height: 20px;
 }
@@ -12478,7 +12483,7 @@ html, body { margin: 0; }
 body {
     background: #fff;
     color: #646464;
-    font-family: Roboto, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    font-family:"Segoe UI","Segoe UI Variable",Selawik,Arial,sans-serif;
     font-size: 14px;
 }
 
@@ -12521,7 +12526,7 @@ button {
     padding: 0 16px;
     border: 0;
     border-radius: 4px;
-    font: 500 14px Roboto, "Segoe UI", Arial, sans-serif;
+    font:500 14px "Segoe UI","Segoe UI Variable",Selawik,Arial,sans-serif;
     cursor: pointer;
 }
 
@@ -12620,7 +12625,7 @@ html, body { margin: 0; padding: 0; }
 body {
     background: #fff;
     color: #202124;
-    font-family: Roboto, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    font-family:"Segoe UI","Segoe UI Variable",Selawik,Arial,sans-serif;
     font-size: 14px;
     line-height: 20px;
 }
