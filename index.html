@@ -2176,6 +2176,277 @@ button:not(.title-bar-controls button):focus-visible {
     }
 }
 
+
+/* WINDOWS 8 — AUTHENTIC METRO / MODERN UI
+   Keep this block last so the shared Chrome-inspired rules above cannot
+   leak into the Windows 8 theme. Flat colour, square geometry, Metro blue. */
+:root[data-theme="8"] {
+    --w8-blue: #0078d7;
+    --w8-blue-dark: #005a9e;
+    --w8-cyan: #00a4ef;
+    --w8-ink: #1b1b1b;
+    --w8-muted: #666666;
+    --w8-chrome: #f2f2f2;
+    --w8-line: #d6d6d6;
+    --w8-hover: #e5f3fb;
+    --w8-selected: #cce8f7;
+    --cr23-surface: #ffffff;
+    --cr23-surface-high: #f2f2f2;
+    --cr23-text: #1b1b1b;
+    --cr23-muted: #666666;
+    --cr23-outline: #a6a6a6;
+    color: var(--w8-ink);
+    background: #0078d7;
+}
+:root[data-theme="8"] body {
+    background: #0078d7 !important;
+    color: var(--w8-ink);
+}
+:root[data-theme="8"] #browser {
+    background: #ffffff !important;
+    border: 1px solid #005a9e !important;
+    border-radius: 0 !important;
+    box-shadow: 0 3px 14px rgba(0,0,0,.22) !important;
+}
+:root[data-theme="8"] #browser > .title-bar {
+    height: 32px;
+    padding-left: 12px;
+    color: #1b1b1b;
+    background: #ffffff;
+    border: 0;
+    border-radius: 0;
+    font-size: 12px;
+}
+:root[data-theme="8"] #browser > .title-bar .title-bar-text {
+    font-size: 12px;
+    font-weight: 400;
+}
+:root[data-theme="8"] #tab-menu {
+    min-height: 39px !important;
+    gap: 0 !important;
+    padding: 0 8px !important;
+    align-items: stretch !important;
+    background: #e6e6e6 !important;
+    border: 0 !important;
+    border-bottom: 1px solid #c8c8c8 !important;
+}
+:root[data-theme="8"] #tab-menu button[role="tab"] {
+    min-width: 120px !important;
+    min-height: 39px !important;
+    max-width: 230px !important;
+    margin: 0 !important;
+    padding: 0 12px !important;
+    border: 0 !important;
+    border-right: 1px solid #d2d2d2 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    color: #444 !important;
+    box-shadow: none !important;
+    font-size: 12px !important;
+}
+:root[data-theme="8"] #tab-menu button[role="tab"]:hover {
+    background: #d9eaf5 !important;
+    color: #111 !important;
+}
+:root[data-theme="8"] #tab-menu button[role="tab"].active {
+    background: #ffffff !important;
+    color: #111 !important;
+    border-top: 3px solid #0078d7 !important;
+    border-right: 1px solid #d2d2d2 !important;
+}
+:root[data-theme="8"] #tab-menu button[role="tab"].split-tab::after {
+    left: 10px !important;
+    right: 10px !important;
+    bottom: 2px !important;
+    height: 2px !important;
+    border-radius: 0 !important;
+    background: #0078d7 !important;
+}
+:root[data-theme="8"] #new-tab {
+    min-width: 34px !important;
+    width: 34px !important;
+    height: 34px !important;
+    margin: 2px 0 0 4px !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    color: #333 !important;
+    background: transparent !important;
+}
+:root[data-theme="8"] #new-tab:hover {
+    background: #d2e8f5 !important;
+}
+:root[data-theme="8"] #toolbar {
+    min-height: 48px !important;
+    gap: 4px !important;
+    padding: 6px 10px !important;
+    color: #333 !important;
+    background: #f2f2f2 !important;
+    border: 0 !important;
+    border-bottom: 1px solid #d6d6d6 !important;
+}
+:root[data-theme="8"] #toolbar .icon-button {
+    width: 34px !important;
+    min-width: 34px !important;
+    height: 34px !important;
+    min-height: 34px !important;
+    flex-basis: 34px !important;
+    padding: 7px !important;
+    border: 1px solid transparent !important;
+    border-radius: 0 !important;
+    color: #333 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+}
+:root[data-theme="8"] #toolbar .icon-button:hover,
+:root[data-theme="8"] #toolbar .icon-button.active {
+    border-color: #b7d9ed !important;
+    background: #dff1fb !important;
+    color: #005a9e !important;
+}
+:root[data-theme="8"] #address-form {
+    height: 34px !important;
+    margin: 0 5px !important;
+    padding: 0 9px !important;
+    border: 1px solid #a6a6a6 !important;
+    border-radius: 0 !important;
+    background: #ffffff !important;
+    box-shadow: none !important;
+}
+:root[data-theme="8"] #address-form:hover {
+    background: #ffffff !important;
+    border-color: #777 !important;
+}
+:root[data-theme="8"] #address-form:focus-within {
+    border: 2px solid #0078d7 !important;
+    box-shadow: none !important;
+}
+:root[data-theme="8"] #address {
+    color: #1b1b1b !important;
+    font-size: 13px !important;
+}
+:root[data-theme="8"] #bookmark-bar {
+    min-height: 34px !important;
+    padding: 2px 9px !important;
+    gap: 3px !important;
+    background: #f2f2f2 !important;
+    border: 0 !important;
+    border-bottom: 1px solid #d6d6d6 !important;
+}
+:root[data-theme="8"] .site-button {
+    min-height: 28px !important;
+    padding: 3px 8px !important;
+    border: 1px solid transparent !important;
+    border-radius: 0 !important;
+    color: #333 !important;
+    background: transparent !important;
+}
+:root[data-theme="8"] .site-button:hover,
+:root[data-theme="8"] #bookmark-star:hover,
+:root[data-theme="8"] #bookmark-list-button:hover {
+    border-color: #b7d9ed !important;
+    border-radius: 0 !important;
+    background: #dff1fb !important;
+}
+:root[data-theme="8"] #bookmark-star,
+:root[data-theme="8"] #bookmark-list-button {
+    border-radius: 0 !important;
+}
+:root[data-theme="8"] #settings-nav {
+    gap: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    border-bottom: 1px solid #d6d6d6 !important;
+    border-radius: 0 !important;
+    background: #f2f2f2 !important;
+}
+:root[data-theme="8"] #settings-nav button {
+    min-height: 42px !important;
+    padding: 8px 16px !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    color: #333 !important;
+}
+:root[data-theme="8"] #settings-nav button:hover,
+:root[data-theme="8"] #settings-nav .settings-search-toggle:hover {
+    background: #dff1fb !important;
+}
+:root[data-theme="8"] #settings-nav button[aria-selected="true"] {
+    border: 0 !important;
+    border-bottom: 3px solid #0078d7 !important;
+    border-radius: 0 !important;
+    background: #ffffff !important;
+    color: #005a9e !important;
+    box-shadow: none !important;
+}
+:root[data-theme="8"] #settings-nav .settings-search-input {
+    border: 1px solid #a6a6a6 !important;
+    border-radius: 0 !important;
+}
+:root[data-theme="8"] .settings-section {
+    border: 1px solid #d6d6d6 !important;
+    border-radius: 0 !important;
+    background: #ffffff !important;
+    box-shadow: none !important;
+}
+:root[data-theme="8"] #panel,
+:root[data-theme="8"] #modal {
+    border: 1px solid #b7c8d5 !important;
+    border-radius: 0 !important;
+    box-shadow: 0 4px 18px rgba(0,0,0,.2) !important;
+}
+:root[data-theme="8"] #panel > .window-body,
+:root[data-theme="8"] #modal > .window-body {
+    background: #ffffff !important;
+}
+:root[data-theme="8"] .panel-item {
+    border-bottom-color: #e1e1e1 !important;
+}
+:root[data-theme="8"] .panel-item:hover {
+    background: #e5f3fb !important;
+}
+:root[data-theme="8"] .menu-button-list button {
+    min-height: 42px !important;
+    border: 1px solid #c8c8c8 !important;
+    border-radius: 0 !important;
+    background: #f2f2f2 !important;
+    color: #1b1b1b !important;
+    box-shadow: none !important;
+}
+:root[data-theme="8"] .menu-button-list button:hover {
+    border-color: #0078d7 !important;
+    background: #dff1fb !important;
+}
+:root[data-theme="8"] .context-menu {
+    border: 1px solid #a6a6a6 !important;
+    border-radius: 0 !important;
+    background: #f2f2f2 !important;
+    box-shadow: 0 3px 10px rgba(0,0,0,.18) !important;
+}
+:root[data-theme="8"] .context-menu li button {
+    border-radius: 0 !important;
+}
+:root[data-theme="8"] .context-menu li button:hover,
+:root[data-theme="8"] .context-menu li button:focus-visible {
+    border-color: #b7d9ed !important;
+    background: #dff1fb !important;
+}
+:root[data-theme="8"] #browser > .status-bar {
+    border-top: 1px solid #d6d6d6 !important;
+    background: #f2f2f2 !important;
+    color: #666 !important;
+}
+:root[data-theme="8"] button,
+:root[data-theme="8"] input,
+:root[data-theme="8"] select {
+    border-radius: 0 !important;
+}
+:root[data-theme="8"] button:focus-visible,
+:root[data-theme="8"] input:focus-visible,
+:root[data-theme="8"] select:focus-visible {
+    outline-color: #0078d7 !important;
+}
+
 </style>
 
 <link rel="stylesheet" href="public/themes/clayium-themes.css">
