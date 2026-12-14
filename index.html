@@ -3201,7 +3201,7 @@ button, input, select { font-family:"Segoe UI",Arial,sans-serif; }
 }
 </style>
 
-<style id="clayium-panel-layout-fix">\n
+<style id="clayium-panel-layout-fix">
 /* Final responsive panel fixes: keep short panels compact, make long
    panels scroll internally, and keep the panel close button visible. */
 #overlay {
@@ -3361,7 +3361,60 @@ button, input, select { font-family:"Segoe UI",Arial,sans-serif; }
   #panel:has(.menu-section) { max-height:82vh !important; }
   #panel:has(.menu-section) > .window-body { max-height:calc(82vh - 42px) !important; }
 }
-\n</style>\n\n</head>
+
+</style>
+
+<style id="clayium-panel-close-controls">
+#panel > .title-bar .title-bar-controls,
+#modal > .title-bar .title-bar-controls {
+  display:flex !important;
+  flex:0 0 32px !important;
+  width:32px !important;
+  height:32px !important;
+  align-items:center !important;
+  justify-content:center !important;
+}
+#panel-close,
+#modal-close {
+  display:flex !important;
+  flex:0 0 28px !important;
+  width:28px !important;
+  min-width:28px !important;
+  height:28px !important;
+  min-height:28px !important;
+  align-items:center !important;
+  justify-content:center !important;
+  margin:0 !important;
+  padding:0 0 2px !important;
+  border:0 !important;
+  border-radius:7px !important;
+  background:transparent !important;
+  color:#5f6368 !important;
+  font:400 22px/1 Roboto,Arial,sans-serif !important;
+  box-shadow:none !important;
+  cursor:pointer !important;
+}
+#panel-close:hover,
+#modal-close:hover {
+  background:#e8eaed !important;
+  color:#202124 !important;
+}
+#modal > .title-bar {
+  display:flex !important;
+  align-items:center !important;
+  justify-content:space-between !important;
+  min-height:42px !important;
+  padding:0 8px 0 16px !important;
+  background:#fff !important;
+}
+#modal > .title-bar .title-bar-text {
+  flex:1 1 auto !important;
+  min-width:0 !important;
+  color:#202124 !important;
+}
+</style>
+
+</head>
 
 <body>
 
@@ -3617,7 +3670,7 @@ button, input, select { font-family:"Segoe UI",Arial,sans-serif; }
                         </div>
 
                         <div class="title-bar-controls">
-                            <button aria-label="Close" id="modal-close"></button>
+                            <button aria-label="Close dialog" id="modal-close" type="button">×</button>
                         </div>
                     </div>
 
