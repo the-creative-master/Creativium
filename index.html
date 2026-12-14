@@ -2613,6 +2613,52 @@ button:not(.title-bar-controls button):focus-visible {
   color:#c5221f !important;
 }
 
+
+/* Always-visible close control for side panels (History, Downloads, etc.). */
+#panel > .title-bar {
+  display:flex !important;
+  align-items:center !important;
+  justify-content:space-between !important;
+  min-height:36px !important;
+  padding:0 8px 0 12px !important;
+  box-sizing:border-box !important;
+}
+#panel > .title-bar #panel-title {
+  flex:1 1 auto !important;
+  min-width:0 !important;
+}
+#panel > .title-bar .title-bar-controls {
+  display:flex !important;
+  flex:0 0 30px !important;
+  width:30px !important;
+  height:30px !important;
+  margin:0 !important;
+  padding:0 !important;
+}
+#panel-close {
+  display:flex !important;
+  align-items:center !important;
+  justify-content:center !important;
+  width:28px !important;
+  min-width:28px !important;
+  height:28px !important;
+  min-height:28px !important;
+  margin:0 !important;
+  padding:0 0 2px !important;
+  border:0 !important;
+  border-radius:7px !important;
+  background:transparent !important;
+  color:#5f6368 !important;
+  font:400 22px/1 Roboto,Arial,sans-serif !important;
+  cursor:pointer !important;
+  box-shadow:none !important;
+}
+#panel-close:hover {
+  background:#e8eaed !important;
+  color:#202124 !important;
+}
+#panel-close:active { background:#dadce0 !important; }
+
 </style>
 
 <link rel="stylesheet" href="public/themes/clayium-themes.css">
@@ -3389,7 +3435,7 @@ button, input, select { font-family:"Segoe UI",Arial,sans-serif; }
                         </div>
 
                         <div class="title-bar-controls">
-                            <button aria-label="Close" id="panel-close"></button>
+                            <button aria-label="Close panel" id="panel-close" type="button">×</button>
                         </div>
                     </div>
 
