@@ -7114,7 +7114,10 @@ function showAIMode() {
     };
 
     loadButton.onclick = () => {
-        ensureEngine().catch(error => console.error("Clayium AI Mode model load failed:", error));
+        ensureEngine().catch(error => {
+            status.textContent = "Could not load Llama 3.2: " + String(error?.message || error);
+            console.error("Clayium AI Mode model load failed:", error);
+        });
     };
 
     $("ai-mode-form").addEventListener("submit", async event => {
