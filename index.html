@@ -13059,7 +13059,7 @@ window.addEventListener("message", event => {
             }
             break;
 
-        case "ai-load":
+        case "ai-page-ready":
             if (trusted && tab.url === "clayium://ai-mode") {
                 loadAIModel(tab);
             }
