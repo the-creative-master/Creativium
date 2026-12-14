@@ -20,9 +20,13 @@ if (
    tried again, from copies made before the first try reads the body. */
 
 /* Idle proxy connections can expire after a page has been open for a
-   while. Give Scramjet several chances to establish a fresh request
-   before exposing Chromium's generic "temporarily down" error page. */
-const RETRY_WAITS = [500, 1200, 2500, 5000, 9000];
+   while. Make 50 retries, with each retry waiting longer than the last,
+   before exposing Chromium's generic "temporarily down" error page.
+   Delays increase linearly from 500 ms to 25 seconds. */
+const RETRY_WAITS = Array.from(
+    { length: 50 },
+    (_, index) => (index + 1) * 500
+);
 
 function sleep(ms) {
     return new Promise(resolve => setTimeout(resolve, ms));
