@@ -77,3 +77,34 @@ backend-to-destination requests.
 The browser's Wisp transport is separate from this fetcher. Clayium uses the
 bundled `wisp/epoxy-bundled.js` client for Wisp/TLS requests and retries one
 transient HTTP/2 stream/protocol failure with a fresh Wisp connection.
+
+---
+
+# Lighthouse Score + PageSpeed Insights
+
+Those are the scores PageSpeed generated below. If you don't think that's correct, please update the README.md.
+
+## Mobile
+
+Phone tested: Moto G Power
+
+- **Performance**: 98
+- **Accessibility**: 100
+- **Best Practices**: 96
+- **SEO**: 100
+
+## Desktop
+
+Laptop tested: Unknown
+
+- **Performance**: 95
+- **Accessibility**: 100
+- **Best Practices**: 96
+- **SEO**: 100
+
+
+# Total Lighthouse score:
+
+According to PageSpeed, **97-99**.
+
+
