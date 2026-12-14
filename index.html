@@ -3201,7 +3201,167 @@ button, input, select { font-family:"Segoe UI",Arial,sans-serif; }
 }
 </style>
 
-</head>
+<style id="clayium-panel-layout-fix">\n
+/* Final responsive panel fixes: keep short panels compact, make long
+   panels scroll internally, and keep the panel close button visible. */
+#overlay {
+  align-items:flex-start !important;
+  justify-content:flex-end !important;
+  padding:8px !important;
+  box-sizing:border-box !important;
+  overflow:hidden !important;
+}
+#panel {
+  display:flex !important;
+  flex:0 1 auto !important;
+  flex-direction:column !important;
+  box-sizing:border-box !important;
+  width:min(370px,calc(100vw - 24px)) !important;
+  height:auto !important;
+  max-height:calc(100% - 16px) !important;
+  min-height:0 !important;
+  overflow:hidden !important;
+}
+#panel > .title-bar {
+  display:flex !important;
+  flex:0 0 42px !important;
+  align-items:center !important;
+  justify-content:space-between !important;
+  box-sizing:border-box !important;
+  width:100% !important;
+  min-height:42px !important;
+  height:42px !important;
+  padding:0 8px 0 16px !important;
+  background:#fff !important;
+}
+#panel > .title-bar .title-bar-text {
+  display:block !important;
+  flex:1 1 auto !important;
+  min-width:0 !important;
+  color:#202124 !important;
+  font:500 14px Roboto,Arial,sans-serif !important;
+}
+#panel > .title-bar .title-bar-controls {
+  display:flex !important;
+  flex:0 0 30px !important;
+  align-items:center !important;
+  justify-content:center !important;
+  width:30px !important;
+  height:30px !important;
+  margin:0 !important;
+  padding:0 !important;
+}
+#panel-close {
+  display:flex !important;
+  flex:0 0 28px !important;
+  align-items:center !important;
+  justify-content:center !important;
+  width:28px !important;
+  min-width:28px !important;
+  height:28px !important;
+  min-height:28px !important;
+  padding:0 0 2px !important;
+  border:0 !important;
+  border-radius:7px !important;
+  background:transparent !important;
+  color:#5f6368 !important;
+  font:400 22px/1 Roboto,Arial,sans-serif !important;
+  box-shadow:none !important;
+}
+#panel-close:hover { background:#e8eaed !important; color:#202124 !important; }
+#panel > .window-body {
+  box-sizing:border-box !important;
+  flex:0 1 auto !important;
+  min-height:0 !important;
+  max-height:calc(100% - 42px) !important;
+  overflow-x:hidden !important;
+  overflow-y:auto !important;
+  padding:14px 16px 16px !important;
+  background:#fff !important;
+}
+/* Downloads is intentionally content-sized, not a tall empty window. */
+#panel:has(#download-bookmarks) {
+  height:auto !important;
+  max-height:calc(100% - 16px) !important;
+}
+#panel:has(#download-bookmarks) > .window-body {
+  flex:0 1 auto !important;
+  padding:14px 16px 16px !important;
+}
+#panel:has(#download-bookmarks) .panel-heading { margin:0 0 8px !important; }
+#panel:has(#download-bookmarks) .panel-description { margin:4px 0 12px !important; }
+#panel:has(#download-bookmarks) .panel-actions {
+  display:flex !important;
+  flex-wrap:wrap !important;
+  gap:7px !important;
+  margin:12px -16px 10px !important;
+  padding:10px 16px !important;
+  border-top:1px solid #e8eaed !important;
+  border-bottom:1px solid #e8eaed !important;
+  background:#fff !important;
+}
+/* Long menu lists scroll inside their own panel instead of being clipped. */
+#panel:has(.menu-section) {
+  height:auto !important;
+  max-height:min(78vh,620px) !important;
+}
+#panel:has(.menu-section) > .window-body {
+  flex:1 1 auto !important;
+  min-height:0 !important;
+  max-height:calc(min(78vh,620px) - 42px) !important;
+  overflow-y:auto !important;
+  padding:8px 0 12px !important;
+}
+#panel:has(.menu-section) .menu-button-list button {
+  min-height:38px !important;
+}
+/* Settings categories wrap cleanly on narrow panels; no clipped tab labels. */
+#panel:has(#settings-form) {
+  max-height:calc(100% - 16px) !important;
+}
+#panel:has(#settings-form) > .window-body {
+  flex:1 1 auto !important;
+  min-height:0 !important;
+  max-height:calc(100% - 42px) !important;
+  overflow-y:auto !important;
+  padding:14px 16px 16px !important;
+}
+#settings-form { width:100% !important; min-width:0 !important; }
+#settings-nav {
+  display:flex !important;
+  flex-wrap:wrap !important;
+  align-items:center !important;
+  gap:4px !important;
+  width:100% !important;
+  box-sizing:border-box !important;
+  overflow:visible !important;
+  padding:5px !important;
+}
+#settings-nav button[role="tab"] {
+  flex:1 1 auto !important;
+  min-width:68px !important;
+  min-height:32px !important;
+  padding:5px 9px !important;
+  white-space:nowrap !important;
+}
+#settings-nav .settings-search-toggle {
+  flex:0 0 32px !important;
+  width:32px !important;
+  min-width:32px !important;
+  margin-left:auto !important;
+}
+#settings-nav .settings-search-input {
+  flex:1 1 100% !important;
+  width:100% !important;
+  min-width:0 !important;
+}
+@media(max-width:480px) {
+  #overlay { padding:6px !important; }
+  #panel { width:min(370px,calc(100vw - 12px)) !important; }
+  #panel:has(.menu-section) { max-height:82vh !important; }
+  #panel:has(.menu-section) > .window-body { max-height:calc(82vh - 42px) !important; }
+}
+\n</style>\n\n</head>
 
 <body>
 
