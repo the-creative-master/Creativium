@@ -2466,6 +2466,153 @@ button:not(.title-bar-controls button):focus-visible {
     outline-color: #0078d7 !important;
 }
 
+
+/* Chrome-style tab-search dropdown: subtly rectangular, not circular. */
+#tab-search-trigger {
+  width:34px !important;
+  min-width:34px !important;
+  flex-basis:34px !important;
+  height:30px !important;
+  min-height:30px !important;
+  margin:0 4px 3px 0 !important;
+  border-radius:9px !important;
+  background:transparent !important;
+}
+#tab-search-trigger:hover,
+#tab-search-trigger:focus-visible {
+  border-radius:9px !important;
+  background:#e8edf5 !important;
+}
+#tab-search-trigger:active {
+  background:#dce5f1 !important;
+}
+
+/* History panel: compact Chrome-like popup with a scrollable results list. */
+#panel:has(#history-list) {
+  width:min(400px,calc(100vw - 24px)) !important;
+  max-height:min(78vh,650px) !important;
+}
+#panel:has(#history-list) > .window-body {
+  box-sizing:border-box !important;
+  padding:12px 16px 14px !important;
+  max-height:min(72vh,590px) !important;
+  overflow-y:auto !important;
+  background:#fff !important;
+}
+#panel:has(#history-list) .panel-heading {
+  margin:2px 0 6px !important;
+  color:#202124 !important;
+  font-size:20px !important;
+  line-height:1.3 !important;
+}
+#panel:has(#history-list) .panel-description {
+  margin:4px 0 12px !important;
+  color:#5f6368 !important;
+  font-size:13px !important;
+  line-height:1.45 !important;
+}
+#panel:has(#history-list) #history-search {
+  display:block !important;
+  box-sizing:border-box !important;
+  width:100% !important;
+  height:36px !important;
+  margin:0 0 10px !important;
+  padding:0 11px !important;
+  border:1px solid #dadce0 !important;
+  border-radius:8px !important;
+  background:#fff !important;
+  color:#202124 !important;
+  font:13px Roboto,Arial,sans-serif !important;
+}
+#panel:has(#history-list) #history-search:focus {
+  border-color:#8ab4f8 !important;
+  outline:2px solid #d2e3fc !important;
+}
+#panel:has(#history-list) .panel-actions {
+  position:sticky !important;
+  top:-12px !important;
+  bottom:auto !important;
+  z-index:2 !important;
+  display:flex !important;
+  flex-wrap:wrap !important;
+  gap:7px !important;
+  margin:0 -16px 2px !important;
+  padding:9px 16px !important;
+  border-top:1px solid #e8eaed !important;
+  border-bottom:1px solid #e8eaed !important;
+  background:#fff !important;
+}
+#panel:has(#history-list) .panel-actions button {
+  min-height:32px !important;
+  padding:5px 11px !important;
+  border:1px solid #dadce0 !important;
+  border-radius:7px !important;
+  background:#fff !important;
+  color:#3c4043 !important;
+  font-size:12px !important;
+}
+#panel:has(#history-list) .panel-actions button:hover {
+  background:#f8f9fa !important;
+  border-color:#c6c9ce !important;
+}
+#panel:has(#history-list) #history-list .panel-item {
+  display:flex !important;
+  align-items:center !important;
+  gap:10px !important;
+  min-height:64px !important;
+  padding:9px 0 !important;
+  border-bottom:1px solid #e8eaed !important;
+}
+#panel:has(#history-list) #history-list .panel-item > img {
+  width:24px !important;
+  height:24px !important;
+}
+#panel:has(#history-list) #history-list .panel-info {
+  flex:1 1 auto !important;
+  min-width:0 !important;
+}
+#panel:has(#history-list) #history-list .panel-info strong {
+  margin-bottom:3px !important;
+  color:#202124 !important;
+  font-size:13px !important;
+  font-weight:600 !important;
+}
+#panel:has(#history-list) #history-list .panel-info small {
+  color:#5f6368 !important;
+  font-size:11px !important;
+  line-height:1.35 !important;
+  overflow-wrap:anywhere !important;
+}
+#panel:has(#history-list) #history-list .panel-item > button:not(.round-x) {
+  flex:0 0 auto !important;
+  min-width:62px !important;
+  min-height:32px !important;
+  padding:4px 10px !important;
+  border:1px solid #dadce0 !important;
+  border-radius:7px !important;
+  background:#fff !important;
+  color:#3c4043 !important;
+  font-size:12px !important;
+}
+#panel:has(#history-list) #history-list .panel-item > button:not(.round-x):hover {
+  background:#f8f9fa !important;
+}
+#panel:has(#history-list) #history-list .panel-item > .round-x {
+  width:28px !important;
+  height:28px !important;
+  min-width:28px !important;
+  border:1px solid #dadce0 !important;
+  border-radius:50% !important;
+  background:#fff !important;
+  color:#5f6368 !important;
+  font-size:17px !important;
+}
+#panel:has(#history-list) #history-list .panel-item > .round-x:hover {
+  border-color:#f1b7b7 !important;
+  background:#fce8e6 !important;
+  color:#c5221f !important;
+}
+
 </style>
 
 <link rel="stylesheet" href="public/themes/clayium-themes.css">
