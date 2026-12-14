@@ -982,8 +982,22 @@ html:not([data-theme="vista"]) #modal .title-bar-controls button {
     margin: 0;
 }
 
+#browser > .status-bar {
+    flex-wrap: nowrap;
+    align-items: center;
+}
+
+#browser > .status-bar .status-bar-field {
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
 #status-left {
-    flex: 1;
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
 }
 
 /* MINIMIZE */
