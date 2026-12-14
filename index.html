@@ -8566,9 +8566,9 @@ html, body { margin: 0; min-height: 100%; }
 body { display: flex; align-items: center; justify-content: center; min-height: 100vh; padding: 36px 24px 76px; background: var(--ntp-bg); color: var(--ntp-text); font-family: "Segoe UI","SegoeUI","Noto Sans",sans-serif; }
 body.private { color-scheme: dark; --ntp-bg: #202124; --ntp-text: #e8eaed; --ntp-muted: #9aa0a6; --ntp-search: #303134; --ntp-hover: #3c4043; --ntp-outline: #5f6368; --ntp-accent: #8ab4f8; }
 main { width: 680px; max-width: 100%; text-align: center; transform: translateY(-14px); }
-.logo { display: block; width: 92px; height: 92px; object-fit: contain; margin: 0 auto 28px; }
-.logo { display:none; }
+.logo { display:block; width:min(257px, 70vw); height:auto; max-height:70px; object-fit:contain; margin:0 auto 28px; }
 h1 {
+ display:none;
  position:static; width:auto; height:auto; padding:0; margin:0 auto 28px;
  overflow:visible; clip:auto; white-space:normal; border:0;
  font:500 82px/1 "Segoe UI","SegoeUI","Noto Sans",sans-serif; letter-spacing:-4px;
@@ -8596,7 +8596,7 @@ h1 {
 .sites img { width: 48px; height: 48px; padding: 12px; border-radius: 50%; background: var(--ntp-search); object-fit: contain; }
 .sites button:hover img { background: var(--ntp-hover); }
 .hint { margin: 22px 0 0; color: var(--ntp-muted); font-size: 12px; line-height: 18px; }
-@media (max-width: 520px) { body { padding: 28px 16px 48px; } main { transform: none; } .logo { width: 76px; height: 76px; margin-bottom: 22px; } #search { gap: 4px; padding: 0 8px 0 10px; } .engine-box { gap: 4px; padding: 0 4px; } .engine-box span { max-width: 68px; overflow: hidden; text-overflow: ellipsis; } .sites { gap: 8px 2px; margin-top: 22px; } .sites button { flex-basis: 88px; } }
+@media (max-width: 520px) { body { padding: 28px 16px 48px; } main { transform: none; } .logo { width:min(220px, 70vw); height:auto; max-height:60px; margin-bottom:22px; } #search { gap: 4px; padding: 0 8px 0 10px; } .engine-box { gap: 4px; padding: 0 4px; } .engine-box span { max-width: 68px; overflow: hidden; text-overflow: ellipsis; } .sites { gap: 8px 2px; margin-top: 22px; } .sites button { flex-basis: 88px; } }
 `;
 
 /* Written without template literals so it can live inside one. */
@@ -8697,7 +8697,7 @@ ${NEW_TAB_PAGE_CSS}
 <body${privateMode ? ' class="private"' : ""}>
 
 <main>
-    <img class="logo" src="${CLAYIUM_ICON}" alt="Clayium">
+    <img class="logo" src="logo/Clayium logo (2026-present).svg" alt="Clayium">
     <h1>Clayium</h1>
 
     <form id="search">
