@@ -1374,7 +1374,7 @@ html:not([data-theme="vista"]) #modal .title-bar-controls button {
 }
 :root[data-theme="10"] #tab-menu button[role="tab"]:hover ,
 :root[data-theme="11"] #tab-menu button[role="tab"]:hover { background: #e9e9e9; }
-:root[data-theme="10"] #tab-menu button[role="tab"].active,,
+:root[data-theme="10"] #tab-menu button[role="tab"].active,
 :root[data-theme="11"] #tab-menu button[role="tab"].active,
 :root[data-theme="10"] #tab-menu button[role="tab"][aria-selected="true"] ,
 :root[data-theme="11"] #tab-menu button[role="tab"][aria-selected="true"] {
@@ -1415,7 +1415,7 @@ html:not([data-theme="vista"]) #modal .title-bar-controls button {
     background: transparent !important; color: #1a1a1a !important;
     box-shadow: none !important; cursor: default;
 }
-:root[data-theme="10"] #browser > .title-bar > .title-bar-controls button::before,,
+:root[data-theme="10"] #browser > .title-bar > .title-bar-controls button::before,
 :root[data-theme="11"] #browser > .title-bar > .title-bar-controls button::before,
 :root[data-theme="10"] #browser > .title-bar > .title-bar-controls button::after ,
 :root[data-theme="11"] #browser > .title-bar > .title-bar-controls button::after {
@@ -1429,7 +1429,7 @@ html:not([data-theme="vista"]) #modal .title-bar-controls button {
 :root[data-theme="11"] #browser > .title-bar > .title-bar-controls button[aria-label="Maximize"]::before {
     width: 10px; height: 9px; margin: -4px 0 0 -5px; border: 1px solid currentColor;
 }
-:root[data-theme="10"] #browser > .title-bar > .title-bar-controls button[aria-label="Close"]::before,,
+:root[data-theme="10"] #browser > .title-bar > .title-bar-controls button[aria-label="Close"]::before,
 :root[data-theme="11"] #browser > .title-bar > .title-bar-controls button[aria-label="Close"]::before,
 :root[data-theme="10"] #browser > .title-bar > .title-bar-controls button[aria-label="Close"]::after ,
 :root[data-theme="11"] #browser > .title-bar > .title-bar-controls button[aria-label="Close"]::after {
@@ -1449,7 +1449,7 @@ html:not([data-theme="vista"]) #modal .title-bar-controls button {
 :root[data-theme="11"] #bookmark-bar {
     background: #f3f3f3 !important; border-bottom: 1px solid #e5e5e5 !important;
 }
-:root[data-theme="10"] #bookmark-star,,
+:root[data-theme="10"] #bookmark-star,
 :root[data-theme="11"] #bookmark-star,
 :root[data-theme="10"] #bookmark-list-button ,
 :root[data-theme="11"] #bookmark-list-button { border-radius: 6px; }
@@ -2810,27 +2810,31 @@ html, body { background:#fff !important; color:var(--clayium-ui-text); }
 .menu-button-arrow { color:#5f6368 !important; }
 .menu-version { margin:8px 16px 0 !important; padding-top:10px !important; color:#5f6368 !important; border-top:1px solid #e8eaed !important; }
 #panel .panel-section, #panel .settings-section { border-radius:8px !important; }
-/* Chrome 2023 window controls: keep the caption buttons in the
-   top-right corner, on the same interface-colored strip as the tabs. */
+/* Unified Chrome 2023 browser frame. Keep every top-row surface
+   on one shared interface color and reserve space for the caption buttons. */
+#browser {
+  position:relative !important;
+  overflow:hidden !important;
+  background:#f3f3f3 !important;
+}
 #browser > .title-bar {
   position:absolute !important;
-  top:0 !important;
-  right:0 !important;
-  left:auto !important;
-  width:138px !important;
-  height:38px !important;
-  min-height:38px !important;
-  padding:0 !important;
-  margin:0 !important;
+  inset:0 0 auto auto !important;
+  z-index:60 !important;
   display:flex !important;
   justify-content:flex-end !important;
   align-items:stretch !important;
-  background:#f3f3f3 !important;
-  background-color:#f3f3f3 !important;
+  width:138px !important;
+  height:38px !important;
+  min-height:38px !important;
+  margin:0 !important;
+  padding:0 !important;
   border:0 !important;
+  border-radius:0 !important;
+  background:#f3f3f3 !important;
   box-shadow:none !important;
-  z-index:50 !important;
 }
+#browser > .title-bar .title-bar-text { display:none !important; }
 #browser > .title-bar > .title-bar-controls {
   display:flex !important;
   flex:0 0 138px !important;
@@ -2851,34 +2855,124 @@ html, body { background:#fff !important; color:var(--clayium-ui-text); }
   min-height:38px !important;
   margin:0 !important;
   padding:0 !important;
-  background:#f3f3f3 !important;
-  color:#3c4043 !important;
   border:0 !important;
   border-radius:0 !important;
+  background:#f3f3f3 !important;
+  color:#3c4043 !important;
   box-shadow:none !important;
 }
-#browser > .title-bar > .title-bar-controls button:hover {
-  background:#e5e5e5 !important;
+#browser > .title-bar > .title-bar-controls button:hover { background:#e5e5e5 !important; }
+#browser > .title-bar > .title-bar-controls button#close-app:hover { background:#e81123 !important; color:#fff !important; }
+
+/* Tabs: one stable row; controls never overlap the tab list. */
+#tab-menu {
+  display:flex !important;
+  box-sizing:border-box !important;
+  align-items:flex-end !important;
+  flex-wrap:nowrap !important;
+  width:100% !important;
+  height:42px !important;
+  min-height:42px !important;
+  padding:6px 144px 0 8px !important;
+  gap:5px !important;
+  overflow:hidden !important;
+  background:#f3f3f3 !important;
+  border:0 !important;
+  box-shadow:none !important;
 }
-#browser > .title-bar > .title-bar-controls button#close-app:hover,
-#browser > .title-bar > .title-bar-controls button[aria-label="Close"]:hover {
-  background:#e81123 !important;
-  color:#f3f3f3 !important;
+#tab-search-trigger { flex:0 0 32px !important; }
+#tab-search-inline { flex:0 0 0 !important; min-width:0 !important; }
+#tab-search-inline.open { flex:0 0 190px !important; }
+#tab-list {
+  display:flex !important;
+  flex:1 1 auto !important;
+  min-width:0 !important;
+  max-width:none !important;
+  align-items:flex-end !important;
+  gap:5px !important;
+  overflow-x:auto !important;
+  overflow-y:hidden !important;
+  scrollbar-width:none !important;
 }
-#tab-menu { padding-right:142px !important; }
+#tab-list::-webkit-scrollbar { display:none !important; }
+#tab-menu button[role="tab"] {
+  flex:0 1 220px !important;
+  min-width:118px !important;
+  max-width:240px !important;
+  height:34px !important;
+  min-height:34px !important;
+  border-radius:9px 9px 0 0 !important;
+}
+#new-tab {
+  flex:0 0 30px !important;
+  width:30px !important;
+  min-width:30px !important;
+  height:30px !important;
+  margin:0 0 2px 0 !important;
+  align-self:flex-end !important;
+}
+
+/* Toolbar and bookmarks share a consistent Chrome-like alignment. */
+#toolbar {
+  display:flex !important;
+  box-sizing:border-box !important;
+  flex-wrap:nowrap !important;
+  align-items:center !important;
+  min-width:0 !important;
+  min-height:48px !important;
+  padding:5px 12px !important;
+  gap:7px !important;
+  background:#f3f3f3 !important;
+  border:0 !important;
+  box-shadow:none !important;
+}
+#toolbar .icon-button {
+  flex:0 0 32px !important;
+  width:32px !important;
+  min-width:32px !important;
+  height:32px !important;
+  min-height:32px !important;
+  border:0 !important;
+  border-radius:50% !important;
+  background:transparent !important;
+  color:#5f6368 !important;
+  box-shadow:none !important;
+}
+#toolbar .icon-button:hover { background:#e5e5e5 !important; }
+#address-form {
+  display:flex !important;
+  flex:1 1 auto !important;
+  min-width:80px !important;
+  height:38px !important;
+  padding:0 12px !important;
+  gap:9px !important;
+  border:1px solid transparent !important;
+  border-radius:22px !important;
+  background:#fff !important;
+  box-shadow:none !important;
+  overflow:hidden !important;
+}
+#address { min-width:0 !important; flex:1 1 auto !important; color:#202124 !important; }
+#bookmark-bar {
+  display:flex !important;
+  flex-wrap:nowrap !important;
+  align-items:center !important;
+  min-height:34px !important;
+  padding:3px 14px !important;
+  gap:8px !important;
+  overflow:hidden !important;
+  background:#f3f3f3 !important;
+  border:0 !important;
+  box-shadow:none !important;
+}
 @media(max-width:760px) {
-  #browser > .title-bar { width:120px !important; }
-  #browser > .title-bar > .title-bar-controls {
-    width:120px !important;
-    flex-basis:120px !important;
-  }
+  #browser > .title-bar, #browser > .title-bar > .title-bar-controls { width:120px !important; }
+  #browser > .title-bar > .title-bar-controls { flex-basis:120px !important; }
   #browser > .title-bar > .title-bar-controls button {
-    width:40px !important;
-    min-width:40px !important;
-    max-width:40px !important;
-    flex-basis:40px !important;
+    flex-basis:40px !important; width:40px !important; min-width:40px !important; max-width:40px !important;
   }
   #tab-menu { padding-right:124px !important; }
+  #toolbar { padding:4px 6px !important; gap:4px !important; }
 }
 button, input, select { font-family:"Segoe UI",Arial,sans-serif; }
 @media(max-width:760px) {
