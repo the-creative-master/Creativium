@@ -3,12 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Clayium is a browser-inspired web app with customizable Windows themes, tabs, bookmarks, and web browsing powered by Scramjet.">
 <meta name="theme-color" content="#b7d6ef">
 <title>Clayium 162.4.1373.4957</title>
-
-<script src="public/scramjet/scramjet.js"></script>
-<script src="public/scramjet/controller.api.js"></script>
-<script src="public/scramjet/epoxy-transport.js"></script>
 
 <link rel="icon" type="image/png"
       href="public/64x64.png">
@@ -2969,6 +2966,12 @@ html[data-theme="11"] #modal .menu-button-list button {
        accept=".json,application/json" hidden>
 <input type="file" id="history-file"
        accept=".json,application/json" hidden>
+
+<!-- Load the proxy runtime after the browser UI has been parsed.
+     Keep classic script order: the application uses these globals below. -->
+<script src="public/scramjet/scramjet.js"></script>
+<script src="public/scramjet/controller.api.js"></script>
+<script src="public/scramjet/epoxy-transport.js"></script>
 
 <script>
 "use strict";
