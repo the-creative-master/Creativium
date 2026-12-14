@@ -2810,6 +2810,31 @@ html, body { background:#fff !important; color:var(--clayium-ui-text); }
 .menu-button-arrow { color:#5f6368 !important; }
 .menu-version { margin:8px 16px 0 !important; padding-top:10px !important; color:#5f6368 !important; border-top:1px solid #e8eaed !important; }
 #panel .panel-section, #panel .settings-section { border-radius:8px !important; }
+/* Final Chrome 2023 frame-color override: theme-specific legacy title-bar
+   backgrounds were overriding the shared pale-blue frame above. */
+:root[data-theme="10"] #browser > .title-bar,
+:root[data-theme="11"] #browser > .title-bar {
+  background:#dce8fb !important;
+  background-color:#dce8fb !important;
+}
+:root[data-theme="10"] #browser > .title-bar > .title-bar-controls,
+:root[data-theme="11"] #browser > .title-bar > .title-bar-controls {
+  background:transparent !important;
+}
+:root[data-theme="10"] #browser > .title-bar > .title-bar-controls button,
+:root[data-theme="11"] #browser > .title-bar > .title-bar-controls button {
+  background:transparent !important;
+  color:#3c4043 !important;
+}
+:root[data-theme="10"] #browser > .title-bar > .title-bar-controls button:hover,
+:root[data-theme="11"] #browser > .title-bar > .title-bar-controls button:hover {
+  background:#c7d7ee !important;
+}
+:root[data-theme="10"] #browser > .title-bar > .title-bar-controls button#close-app:hover,
+:root[data-theme="11"] #browser > .title-bar > .title-bar-controls button#close-app:hover {
+  background:#e81123 !important;
+  color:#fff !important;
+}
 button, input, select { font-family:"Segoe UI",Arial,sans-serif; }
 @media(max-width:760px) {
   #browser > .title-bar { width:132px !important; }
