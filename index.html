@@ -2989,11 +2989,7 @@ html[data-theme="11"] #modal .menu-button-list button {
 <input type="file" id="history-file"
        accept=".json,application/json" hidden>
 
-<!-- Load the proxy runtime after the browser UI has been parsed.
-     Keep classic script order: the application uses these globals below. -->
-<script src="public/scramjet/scramjet.js"></script>
-<script src="public/scramjet/controller.api.js"></script>
-<script src="public/scramjet/epoxy-transport.js"></script>
+<!-- Scramjet runtime is loaded on demand when an external page is opened. -->
 
 <script>
 "use strict";
@@ -11928,6 +11924,62 @@ function wispServerURL() {
     return validWispURL(settings.wispURL) || DEFAULT_WISP_URL;
 }
 
+/* Load the proxy runtime only when a tab actually needs web browsing.
+   Internal Clayium pages do not need these large scripts at startup. */
+let scramjetRuntimePromise = null;
+
+function loadScramjetRuntime() {
+    if (
+        window.$scramjet &&
+        window.$scramjetController?.Controller &&
+        typeof window.EpoxyTransport?.default === "function"
+    ) {
+        return Promise.resolve();
+    }
+
+    if (scramjetRuntimePromise) return scramjetRuntimePromise;
+
+    const scripts = [
+        "public/scramjet/scramjet.js",
+        "public/scramjet/controller.api.js",
+        "public/scramjet/epoxy-transport.js"
+    ];
+
+    const promise = (async () => {
+        for (const path of scripts) {
+            await new Promise((resolve, reject) => {
+                const script = document.createElement("script");
+                script.src = new URL(path, document.baseURI).href;
+                script.async = false;
+                script.onload = resolve;
+                script.onerror = () => {
+                    script.remove();
+                    reject(new Error("Could not load Scramjet runtime file: " + path));
+                };
+                document.head.appendChild(script);
+            });
+        }
+
+        if (
+            !window.$scramjet ||
+            !window.$scramjetController?.Controller ||
+            typeof window.EpoxyTransport?.default !== "function"
+        ) {
+            throw new Error("Scramjet runtime files loaded but did not initialize correctly.");
+        }
+    })();
+
+    scramjetRuntimePromise = promise;
+
+    promise.catch(() => {
+        if (scramjetRuntimePromise === promise) {
+            scramjetRuntimePromise = null;
+        }
+    });
+
+    return promise;
+}
+
 /* Start Scramjet's service-worker proxy once and share it between tabs. */
 function getScramjetController() {
     if (scramjetControllerPromise) return scramjetControllerPromise;
@@ -11936,9 +11988,9 @@ function getScramjetController() {
         if (!("serviceWorker" in navigator)) {
             throw new Error("This browser does not support service workers.");
         }
-        if (!window.$scramjet || !window.$scramjetController?.Controller) {
-            throw new Error("Scramjet runtime files have not been built or loaded.");
-        }
+
+        await loadScramjetRuntime();
+
         // Epoxy transport 3.0.2's UMD bundle exposes its ProxyTransport
         // constructor as the module's default export, not as EpoxyClient.
         const EpoxyTransportClass = window.EpoxyTransport?.default;
