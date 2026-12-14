@@ -7019,7 +7019,9 @@ function showModal(title, content) {
 function closeModal() {
     $("modal-overlay").hidden = true;
     $("modal").style.width = "";
+    $("modal").classList.remove("ai-mode-window");
     $("modal-content").style.maxHeight = "";
+    $("modal-content").classList.remove("ai-mode-content");
 }
 
 /* AI Mode runs on the Clayium page's real HTTPS origin. It is deliberately
