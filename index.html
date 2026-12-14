@@ -11963,6 +11963,17 @@ function getScramjetController() {
         });
 
         await controller.wait();
+
+        // Scramjet keeps active frame prefixes in service-worker memory.
+        // Browsers can terminate an idle worker, which loses those routes.
+        // Keep it alive with the lightweight message used by Scramjet's
+        // worker; it wakes the worker without starting a proxied request.
+        const keepScramjetWorkerAlive = () => {
+            navigator.serviceWorker.controller?.postMessage("keepalive");
+        };
+        keepScramjetWorkerAlive();
+        setInterval(keepScramjetWorkerAlive, 15000);
+
         return controller;
     })();
 
