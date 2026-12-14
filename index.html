@@ -2810,30 +2810,75 @@ html, body { background:#fff !important; color:var(--clayium-ui-text); }
 .menu-button-arrow { color:#5f6368 !important; }
 .menu-version { margin:8px 16px 0 !important; padding-top:10px !important; color:#5f6368 !important; border-top:1px solid #e8eaed !important; }
 #panel .panel-section, #panel .settings-section { border-radius:8px !important; }
-/* Final Chrome 2023 frame-color override: theme-specific legacy title-bar
-   backgrounds were overriding the shared pale-blue frame above. */
-:root[data-theme="10"] #browser > .title-bar,
-:root[data-theme="11"] #browser > .title-bar {
-  background:#dce8fb !important;
-  background-color:#dce8fb !important;
+/* Chrome 2023 window controls: keep the caption buttons in the
+   top-right corner, on the same white strip as the tabs. */
+#browser > .title-bar {
+  position:absolute !important;
+  top:0 !important;
+  right:0 !important;
+  left:auto !important;
+  width:138px !important;
+  height:38px !important;
+  min-height:38px !important;
+  padding:0 !important;
+  margin:0 !important;
+  display:flex !important;
+  justify-content:flex-end !important;
+  align-items:stretch !important;
+  background:#fff !important;
+  background-color:#fff !important;
+  border:0 !important;
+  box-shadow:none !important;
+  z-index:50 !important;
 }
-:root[data-theme="10"] #browser > .title-bar > .title-bar-controls,
-:root[data-theme="11"] #browser > .title-bar > .title-bar-controls {
-  background:transparent !important;
+#browser > .title-bar > .title-bar-controls {
+  display:flex !important;
+  flex:0 0 138px !important;
+  width:138px !important;
+  height:38px !important;
+  margin:0 !important;
+  padding:0 !important;
+  gap:0 !important;
+  background:#fff !important;
 }
-:root[data-theme="10"] #browser > .title-bar > .title-bar-controls button,
-:root[data-theme="11"] #browser > .title-bar > .title-bar-controls button {
-  background:transparent !important;
+#browser > .title-bar > .title-bar-controls button {
+  display:block !important;
+  flex:0 0 46px !important;
+  width:46px !important;
+  min-width:46px !important;
+  max-width:46px !important;
+  height:38px !important;
+  min-height:38px !important;
+  margin:0 !important;
+  padding:0 !important;
+  background:#fff !important;
   color:#3c4043 !important;
+  border:0 !important;
+  border-radius:0 !important;
+  box-shadow:none !important;
 }
-:root[data-theme="10"] #browser > .title-bar > .title-bar-controls button:hover,
-:root[data-theme="11"] #browser > .title-bar > .title-bar-controls button:hover {
-  background:#c7d7ee !important;
+#browser > .title-bar > .title-bar-controls button:hover {
+  background:#f1f3f4 !important;
 }
-:root[data-theme="10"] #browser > .title-bar > .title-bar-controls button#close-app:hover,
-:root[data-theme="11"] #browser > .title-bar > .title-bar-controls button#close-app:hover {
+#browser > .title-bar > .title-bar-controls button#close-app:hover,
+#browser > .title-bar > .title-bar-controls button[aria-label="Close"]:hover {
   background:#e81123 !important;
   color:#fff !important;
+}
+#tab-menu { padding-right:142px !important; }
+@media(max-width:760px) {
+  #browser > .title-bar { width:120px !important; }
+  #browser > .title-bar > .title-bar-controls {
+    width:120px !important;
+    flex-basis:120px !important;
+  }
+  #browser > .title-bar > .title-bar-controls button {
+    width:40px !important;
+    min-width:40px !important;
+    max-width:40px !important;
+    flex-basis:40px !important;
+  }
+  #tab-menu { padding-right:124px !important; }
 }
 button, input, select { font-family:"Segoe UI",Arial,sans-serif; }
 @media(max-width:760px) {
