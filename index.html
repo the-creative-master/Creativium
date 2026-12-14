@@ -7019,179 +7019,101 @@ function showModal(title, content) {
 function closeModal() {
     $("modal-overlay").hidden = true;
     $("modal").style.width = "";
-    $("modal").classList.remove("ai-mode-window");
     $("modal-content").style.maxHeight = "";
-    $("modal-content").classList.remove("ai-mode-content");
 }
 
-/* AI Mode runs on the Clayium page's real HTTPS origin. It is deliberately
-   not hosted inside the sandboxed srcdoc frame used for internal pages:
-   WebLLM needs same-origin browser storage for its model cache. */
+/* AI Mode keeps model execution in the browser window's real origin.
+   Its interface is a separate Clayium tab; the sandboxed page sends
+   authenticated requests and receives streamed updates by postMessage. */
 const AI_MODEL_ID = "Llama-3.2-1B-Instruct-q4f32_1-MLC";
 let aiEngine = null;
 let aiEnginePromise = null;
 let aiConversation = [];
 
-function showAIMode() {
-    showModal("AI Mode · Llama 3.2", `
-        <style>
-            #modal.ai-mode-window { display:flex; flex-direction:column; width:min(960px,calc(100vw - 36px)) !important; height:min(760px,calc(100% - 30px)); max-height:none; overflow:hidden; border:1px solid #d8e0ec !important; border-radius:24px !important; background:#fff !important; box-shadow:0 18px 60px rgba(32,45,66,.24) !important; }
-            #modal.ai-mode-window > .title-bar { flex:0 0 auto; min-height:48px; padding:0 18px; border:0; border-bottom:1px solid #edf0f5; border-radius:0; background:#fff; color:#202124; font:500 14px Roboto,Arial,sans-serif; }
-            #modal.ai-mode-window > .title-bar .title-bar-text { color:#202124; }
-            #modal.ai-mode-window > .window-body { display:flex; flex:1 1 auto; min-height:0; padding:0 !important; overflow:hidden; background:#fff !important; }
-            #modal-content.ai-mode-content { display:flex; flex:1 1 auto; min-height:0; max-height:none !important; padding:0; overflow:hidden; background:#fff; color:#202124; font-family:Roboto,Arial,sans-serif; }
-            #ai-mode-panel { display:flex; flex:1 1 auto; flex-direction:column; gap:12px; width:100%; min-height:0; padding:20px 24px 18px; background:#fff; color:#202124; font-family:Roboto,Arial,sans-serif; }
-            #ai-mode-heading { display:flex; align-items:center; justify-content:space-between; gap:12px; }
-            #ai-mode-brand { margin:0; color:#202124; font-size:18px; font-weight:500; letter-spacing:-.2px; }
-            #ai-mode-note { max-width:660px; margin:4px 0 0; color:#5f6368; font-size:12px; line-height:1.55; }
-            #ai-mode-status { flex:0 0 auto; min-height:30px; padding:7px 11px; border:1px solid #e3e8f0; border-radius:16px; background:#f8fafd; color:#5f6368; font-size:11px; line-height:14px; }
-            #ai-mode-load { align-self:flex-start; min-height:36px; padding:0 16px; border:1px solid #d3e1f8; border-radius:18px; background:#f4f8ff; color:#1967d2; font:500 13px Roboto,Arial,sans-serif; cursor:pointer; }
-            #ai-mode-load:hover { background:#eaf2ff; }
-            #ai-mode-load:disabled { opacity:.55; cursor:wait; }
-            #ai-mode-log { display:flex; flex:1 1 auto; flex-direction:column; gap:14px; min-height:180px; padding:18px; overflow:auto; border:1px solid #e5e9f0; border-radius:18px; background:#f8fafd; scrollbar-gutter:stable; }
-            .ai-mode-message { max-width:min(82%,720px); padding:12px 15px; border-radius:18px; color:#202124; font:14px/1.6 Roboto,Arial,sans-serif; white-space:pre-wrap; overflow-wrap:anywhere; }
-            .ai-mode-message.user { align-self:flex-end; border:1px solid #d4e3fb; border-bottom-right-radius:6px; background:#e8f0fe; }
-            .ai-mode-message.assistant { align-self:flex-start; border:1px solid #e7eaf0; border-bottom-left-radius:6px; background:#fff; }
-            #ai-mode-form { display:flex; align-items:flex-end; gap:10px; padding:8px; border:1px solid #dfe4ec; border-radius:22px; background:#fff; box-shadow:0 1px 3px rgba(60,64,67,.08); }
-            #ai-mode-input { flex:1 1 auto; min-width:0; min-height:42px; max-height:120px; padding:11px 12px; resize:vertical; border:0; border-radius:14px; outline:0; background:transparent; color:#202124; font:14px/1.45 Roboto,Arial,sans-serif; }
-            #ai-mode-input::placeholder { color:#80868b; }
-            #ai-mode-form:focus-within { border-color:#8ab4f8; box-shadow:0 0 0 2px rgba(26,115,232,.12); }
-            #ai-mode-send { flex:0 0 auto; min-width:68px; min-height:40px; padding:0 17px; border:0; border-radius:20px; background:#1a73e8; color:#fff; font:500 13px Roboto,Arial,sans-serif; cursor:pointer; }
-            #ai-mode-send:hover { background:#1765cc; }
-            #ai-mode-send:disabled { opacity:.45; cursor:default; }
-            @media(max-width:600px) { #modal.ai-mode-window { width:calc(100vw - 16px) !important; height:calc(100% - 16px); border-radius:16px !important; } #ai-mode-panel { padding:14px; gap:10px; } #ai-mode-heading { align-items:flex-start; flex-direction:column; } #ai-mode-log { min-height:120px; padding:12px; } .ai-mode-message { max-width:94%; } }
-        </style>
-        <section id="ai-mode-panel">
-            <header id="ai-mode-heading">
-                <div>
-                    <h2 id="ai-mode-brand">AI Mode</h2>
-                    <p id="ai-mode-note">Llama 3.2 runs locally in your browser with WebLLM. Your prompts stay on this device. The first launch downloads and caches the model; WebGPU is required.</p>
-                </div>
-                <div id="ai-mode-status" role="status">Model not loaded</div>
-            </header>
-            <button type="button" id="ai-mode-load">Load Llama 3.2</button>
-            <div id="ai-mode-log" role="log" aria-live="polite"></div>
-            <form id="ai-mode-form">
-                <textarea id="ai-mode-input" rows="1" placeholder="Message Llama 3.2..." disabled></textarea>
-                <button id="ai-mode-send" type="submit" disabled>Send</button>
-            </form>
-        </section>`);
-    $("modal").classList.add("ai-mode-window");
-    $("modal-content").classList.add("ai-mode-content");
-    const status = $("ai-mode-status");
-    const loadButton = $("ai-mode-load");
-    const input = $("ai-mode-input");
-    const sendButton = $("ai-mode-send");
-    const log = $("ai-mode-log");
+function sendAIUpdate(tab, kind, text) {
+    if (!tab || !tab.frame || tab.url !== "clayium://ai-mode") return;
+    tab.frame.contentWindow.postMessage({
+        clayium: true,
+        type: "ai-update",
+        kind,
+        text: String(text || "")
+    }, "*");
+}
 
-    const addBubble = (role, content) => {
-        const bubble = document.createElement("div");
-        bubble.className = "ai-mode-message " + role;
-        bubble.textContent = content;
-        log.appendChild(bubble);
-        log.scrollTop = log.scrollHeight;
-        return bubble;
-    };
+async function loadAIModel(tab) {
+    if (aiEngine) {
+        sendAIUpdate(tab, "ready");
+        return aiEngine;
+    }
+    if (!navigator.gpu) {
+        const message = "WebGPU is unavailable. AI Mode needs a WebGPU-compatible browser and graphics driver.";
+        sendAIUpdate(tab, "load-error", message);
+        return null;
+    }
 
-    aiConversation.slice(1).forEach(message => addBubble(message.role, message.content));
-
-    const ensureEngine = async () => {
-        if (aiEngine) return aiEngine;
-        if (aiEnginePromise) return aiEnginePromise;
-        if (!navigator.gpu) {
-            throw new Error("WebGPU is unavailable in this browser. AI Mode needs a WebGPU-compatible browser and graphics driver.");
-        }
-
-        loadButton.disabled = true;
-        status.textContent = "Loading WebLLM...";
+    if (!aiEnginePromise) {
         aiEnginePromise = (async () => {
             const webllm = await import("https://esm.run/@mlc-ai/web-llm@0.2.89");
             return await webllm.CreateMLCEngine(AI_MODEL_ID, {
                 initProgressCallback: report => {
-                    status.textContent = report.text || "Preparing Llama 3.2...";
+                    sendAIUpdate(tab, "status", report.text || "Preparing Llama 3.2…");
                 }
             }, {
                 context_window_size: 2048
             });
         })();
+    }
 
-        try {
-            aiEngine = await aiEnginePromise;
-            status.textContent = "Llama 3.2 is ready. Running locally on this device.";
-            input.disabled = false;
-            sendButton.disabled = false;
-            loadButton.hidden = true;
-            input.focus();
-            return aiEngine;
-        } catch (error) {
-            aiEnginePromise = null;
-            loadButton.disabled = false;
-            status.textContent = "Could not load Llama 3.2: " + String(error?.message || error);
-            throw error;
-        }
-    };
+    try {
+        aiEngine = await aiEnginePromise;
+        sendAIUpdate(tab, "ready");
+        return aiEngine;
+    } catch (error) {
+        aiEnginePromise = null;
+        sendAIUpdate(tab, "load-error", error?.message || error);
+        console.error("Clayium AI Mode model load failed:", error);
+        return null;
+    }
+}
 
-    loadButton.onclick = () => {
-        ensureEngine().catch(error => {
-            status.textContent = "Could not load Llama 3.2: " + String(error?.message || error);
-            console.error("Clayium AI Mode model load failed:", error);
+async function generateAIAnswer(tab, prompt) {
+    if (!aiEngine) {
+        sendAIUpdate(tab, "response-error", "Load the local model before asking a question.");
+        return;
+    }
+
+    if (!aiConversation.length) {
+        aiConversation.push({
+            role: "system",
+            content: "You are Clayium AI, a helpful, accurate, age-appropriate assistant. Be clear about uncertainty and do not claim to have performed actions you cannot perform."
         });
-    };
+    }
 
-    $("ai-mode-form").addEventListener("submit", async event => {
-        event.preventDefault();
-        const prompt = input.value.trim();
-        if (!prompt || !aiEngine || sendButton.disabled) return;
+    aiConversation.push({role: "user", content: prompt});
+    sendAIUpdate(tab, "response-start");
 
-        if (!aiConversation.length) {
-            aiConversation.push({
-                role: "system",
-                content: "You are Clayium AI, a helpful, accurate, age-appropriate assistant. Be clear about uncertainty and do not claim to have performed actions you cannot perform."
-            });
+    let responseText = "";
+    try {
+        const stream = await aiEngine.chat.completions.create({
+            messages: aiConversation,
+            stream: true,
+            temperature: 0.7,
+            max_tokens: 512
+        });
+
+        for await (const chunk of stream) {
+            const part = chunk.choices[0]?.delta?.content || "";
+            responseText += part;
+            sendAIUpdate(tab, "response-chunk", part);
         }
 
-        aiConversation.push({role: "user", content: prompt});
-        addBubble("user", prompt);
-        input.value = "";
-        input.disabled = true;
-        sendButton.disabled = true;
-        status.textContent = "Generating on this device...";
-        const responseBubble = addBubble("assistant", "");
-        let responseText = "";
-
-        try {
-            const stream = await aiEngine.chat.completions.create({
-                messages: aiConversation,
-                stream: true,
-                temperature: 0.7,
-                max_tokens: 512
-            });
-            for await (const chunk of stream) {
-                responseText += chunk.choices[0]?.delta?.content || "";
-                responseBubble.textContent = responseText;
-                log.scrollTop = log.scrollHeight;
-            }
-            if (!responseText) responseText = "The model returned an empty response.";
-            responseBubble.textContent = responseText;
-            aiConversation.push({role: "assistant", content: responseText});
-            if (aiConversation.length > 21) aiConversation.splice(1, 2);
-            status.textContent = "Ready · Llama 3.2 · local inference";
-        } catch (error) {
-            responseBubble.textContent = "Generation failed: " + String(error?.message || error);
-            status.textContent = "Generation failed.";
-            console.error("Clayium AI Mode generation failed:", error);
-        } finally {
-            input.disabled = false;
-            sendButton.disabled = false;
-            input.focus();
-        }
-    });
-
-    if (aiEngine) {
-        loadButton.hidden = true;
-        input.disabled = false;
-        sendButton.disabled = false;
-        status.textContent = "Llama 3.2 is ready. Running locally on this device.";
+        if (!responseText) responseText = "The model returned an empty response.";
+        aiConversation.push({role: "assistant", content: responseText});
+        if (aiConversation.length > 21) aiConversation.splice(1, 2);
+        sendAIUpdate(tab, "response-done");
+    } catch (error) {
+        sendAIUpdate(tab, "response-error", error?.message || error);
+        console.error("Clayium AI Mode generation failed:", error);
     }
 }
 
@@ -7591,6 +7513,17 @@ function openInternalPage(tab, url) {
         tab.title = "New Tab";
 
         renderDocument(tab, newTabPageHTML(tab));
+    } else if (page === "ai-mode") {
+        tab.title = "AI Mode";
+        tab.usesSrcdoc = true;
+        tab.frame.setAttribute(
+            "sandbox",
+            "allow-scripts allow-forms allow-popups allow-popups-to-escape-sandbox allow-downloads"
+        );
+        tab.frame.removeAttribute("srcdoc");
+        const aiPageURL = new URL("ai-mode.html", location.href);
+        aiPageURL.searchParams.set("token", PAGE_TOKEN);
+        tab.frame.src = aiPageURL.href;
     } else if (page === "pig") {
         tab.title = GAME_TITLE;
 
@@ -13121,7 +13054,22 @@ window.addEventListener("message", event => {
             break;
 
         case "ai-mode":
-            if (trusted && tab.url === "clayium://newtab") showAIMode();
+            if (trusted && tab.url === "clayium://newtab") {
+                createTab("clayium://ai-mode", {incognito: tab.isIncognito});
+            }
+            break;
+
+        case "ai-load":
+            if (trusted && tab.url === "clayium://ai-mode") {
+                loadAIModel(tab);
+            }
+            break;
+
+        case "ai-prompt":
+            if (trusted && tab.url === "clayium://ai-mode") {
+                const prompt = String(data.prompt || "").trim().slice(0, 4000);
+                if (prompt) generateAIAnswer(tab, prompt);
+            }
             break;
 
         case "engine":
