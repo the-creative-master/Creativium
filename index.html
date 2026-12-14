@@ -4499,6 +4499,16 @@ function createFrame(tab) {
    when that experiment is on. */
 
 function newTabStart() {
+    /* When a Clayium-owned page is active, keep the new tab inside
+       Clayium instead of sending the fresh tab straight through
+       Scramjet to the external homepage. This avoids a blank page
+       while an internal page is the current tab. */
+    const current = activeTab();
+
+    if (current && isInternalURL(current.url)) {
+        return "clayium://newtab";
+    }
+
     return flagEnabled("clayium-blank-new-tab")
         ? "clayium://newtab"
         : homepageURL();
