@@ -3483,6 +3483,69 @@ button, input, select { font-family:"Segoe UI",Arial,sans-serif; }
 }
 </style>
 
+<style id="clayium-exact-windows-x-segoe-ui">
+/* Use Segoe UI consistently in Clayium's browser chrome and panels. */
+:root {
+  --w7-font-family:"Segoe UI","Segoe UI Variable",Arial,sans-serif !important;
+  --w7-font:9pt "Segoe UI","Segoe UI Variable",Arial,sans-serif !important;
+}
+html, body, body * {
+  font-family:"Segoe UI","Segoe UI Variable",Arial,sans-serif;
+}
+#panel, #panel *,
+#modal, #modal *,
+#panel > .title-bar,
+#modal > .title-bar {
+  font-family:"Segoe UI","Segoe UI Variable",Arial,sans-serif !important;
+}
+/* Draw the Windows caption X as two crisp diagonal strokes, not a text glyph. */
+#panel-close,
+#modal-close {
+  position:relative !important;
+  color:transparent !important;
+  font-size:0 !important;
+  line-height:0 !important;
+  overflow:hidden !important;
+}
+#panel-close::before,
+#panel-close::after,
+#modal-close::before,
+#modal-close::after {
+  content:"" !important;
+  position:absolute !important;
+  left:50% !important;
+  top:50% !important;
+  display:block !important;
+  width:12px !important;
+  height:1px !important;
+  margin:0 !important;
+  padding:0 !important;
+  border:0 !important;
+  border-radius:0 !important;
+  background:currentColor !important;
+  transform-origin:center !important;
+  pointer-events:none !important;
+}
+#panel-close::before,
+#modal-close::before {
+  transform:translate(-50%,-50%) rotate(45deg) !important;
+}
+#panel-close::after,
+#modal-close::after {
+  transform:translate(-50%,-50%) rotate(-45deg) !important;
+}
+#panel-close:hover,
+#modal-close:hover {
+  background:#c42b1c !important;
+  color:#fff !important;
+}
+#panel-close:active,
+#modal-close:active {
+  background:#a82016 !important;
+  color:#fff !important;
+}
+</style>
+
 </head>
 
 <body>
