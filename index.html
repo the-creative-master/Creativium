@@ -104,6 +104,14 @@ html:not([data-theme="vista"]) #modal .title-bar-controls button {
     overflow-x: auto;
 }
 
+#tab-list {
+    display: flex;
+    align-items: end;
+    flex: 0 0 auto;
+    gap: 3px;
+    min-width: 0;
+}
+
 #tab-menu button[role="tab"] {
     display: flex;
     align-items: center;
@@ -2665,8 +2673,8 @@ html[data-theme="11"] #modal .menu-button-list button {
 
         <!-- TABS -->
 
-        <menu role="tablist" id="tab-menu"
-              aria-label="Clayium tabs"></menu>
+        <menu role="group" id="tab-menu"
+              aria-label="Clayium tab controls"></menu>
 
         <!-- TOOLBAR -->
 
@@ -4445,11 +4453,12 @@ function updatePageTitle(tab) {
 /* FRAME CREATION */
 
 function createFrame(tab) {
-    const article = document.createElement("article");
+    const article = document.createElement("div");
 
     article.className = "page";
     article.id = "page-" + tab.id;
     article.setAttribute("role", "tabpanel");
+    article.setAttribute("aria-labelledby", "tab-" + tab.id);
     article.hidden = true;
 
     const frame = document.createElement("iframe");
@@ -4609,10 +4618,17 @@ function renderTabs() {
     });
     menu.appendChild(inlineSearch);
 
+    const tabList = document.createElement("div");
+    tabList.id = "tab-list";
+    tabList.setAttribute("role", "tablist");
+    tabList.setAttribute("aria-label", "Open tabs");
+    menu.appendChild(tabList);
+
     displayedTabs().forEach(tab => {
         const button = document.createElement("button");
 
         button.type = "button";
+        button.id = "tab-" + tab.id;
         button.setAttribute("role", "tab");
         button.setAttribute("aria-controls", "page-" + tab.id);
         button.setAttribute(
@@ -4720,7 +4736,7 @@ function renderTabs() {
             showTabMenu(tab, event.clientX, event.clientY);
         });
 
-        menu.appendChild(button);
+        tabList.appendChild(button);
     });
 
     menu.scrollLeft = scrollLeft;
