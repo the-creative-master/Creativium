@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Clayium is a browser-inspired web app with customizable Windows themes, tabs, bookmarks, and web browsing powered by Scramjet.">
 <meta name="theme-color" content="#b7d6ef">
-<title>Clayium 162.4.1373.4957</title>
+<title>Clayium 162.6.9923.1147</title>
 
 <link rel="icon" type="image/png"
       href="public/64x64.png">
@@ -2662,6 +2662,124 @@ html[data-theme="11"] #modal .menu-button-list button {
     font-family: var(--w7-font-family) !important;
 }
 </style>
+
+<!-- Clayium 2023 Chrome-inspired interface refresh -->
+<style id="clayium-2023-interface">
+:root {
+  --clayium-ui-bg: #dce8fb;
+  --clayium-ui-surface: #fff;
+  --clayium-ui-field: #f1f3f4;
+  --clayium-ui-text: #202124;
+  --clayium-ui-muted: #5f6368;
+  --clayium-ui-blue: #1a73e8;
+  --clayium-ui-border: #dadce0;
+}
+html, body { background:#fff !important; color:var(--clayium-ui-text); }
+#browser { background:#fff !important; border:0 !important; box-shadow:none !important; border-radius:0 !important; }
+#browser > .title-bar {
+  position:absolute !important; z-index:20 !important; top:0 !important; right:0 !important;
+  width:156px !important; height:38px !important; min-height:38px !important;
+  padding:0 7px 0 0 !important; display:flex !important; justify-content:flex-end !important;
+  align-items:center !important; border:0 !important; border-radius:0 !important;
+  background:transparent !important; box-shadow:none !important;
+}
+#browser > .title-bar .title-bar-text { display:none !important; }
+#browser > .title-bar .title-bar-controls { display:flex !important; align-items:center !important; gap:0 !important; }
+#browser > .title-bar .title-bar-controls button {
+  width:46px !important; min-width:46px !important; height:32px !important; min-height:32px !important;
+  border:0 !important; border-radius:0 !important; background:transparent !important; box-shadow:none !important;
+}
+#browser > .title-bar .title-bar-controls button:hover { background:#c7d7ee !important; }
+#browser > .title-bar .title-bar-controls button:last-child:hover { background:#e81123 !important; color:#fff !important; }
+#tab-menu {
+  min-height:42px !important; height:42px !important; padding:7px 160px 0 8px !important;
+  gap:5px !important; align-items:flex-end !important; overflow-x:auto !important;
+  background:var(--clayium-ui-bg) !important; border:0 !important; box-shadow:none !important;
+}
+#tab-list { align-items:flex-end !important; gap:5px !important; }
+#tab-menu button[role="tab"] {
+  position:relative !important; min-width:118px !important; max-width:240px !important; height:34px !important;
+  padding:0 10px !important; border:0 !important; border-radius:9px 9px 0 0 !important;
+  background:transparent !important; color:#3c4043 !important; box-shadow:none !important;
+}
+#tab-menu button[role="tab"][aria-selected="true"],
+#tab-menu button[role="tab"].active,
+#tab-menu button[role="tab"]:focus {
+  background:#fff !important; color:#202124 !important; box-shadow:none !important;
+}
+#tab-menu button[role="tab"]:hover:not([aria-selected="true"]) { background:#cbdaf0 !important; }
+.tab-x { width:20px !important; height:20px !important; border:0 !important; border-radius:50% !important; color:#5f6368 !important; }
+.tab-x:hover { background:#e8eaed !important; color:#202124 !important; }
+#new-tab {
+  width:30px !important; min-width:30px !important; height:30px !important; margin:0 0 2px 2px !important;
+  border:0 !important; border-radius:50% !important; background:transparent !important;
+  color:#3c4043 !important; box-shadow:none !important;
+}
+#new-tab:hover { background:#c6d6ed !important; }
+#toolbar {
+  min-height:48px !important; padding:5px 12px !important; gap:7px !important;
+  background:#fff !important; border:0 !important; box-shadow:none !important;
+}
+#toolbar .icon-button {
+  flex:0 0 32px !important; width:32px !important; min-width:32px !important;
+  height:32px !important; min-height:32px !important; padding:5px !important;
+  border:0 !important; border-radius:50% !important; background:transparent !important;
+  color:#5f6368 !important; box-shadow:none !important;
+}
+#toolbar .icon-button:hover { background:#f1f3f4 !important; }
+#toolbar .icon-button svg { width:19px !important; height:19px !important; }
+#address-form {
+  height:38px !important; padding:0 12px !important; gap:9px !important;
+  border:1px solid transparent !important; border-radius:22px !important;
+  background:var(--clayium-ui-field) !important; box-shadow:none !important;
+}
+#address-form:hover { background:#e9ecef !important; }
+#address-form:focus-within { border-color:transparent !important; background:#fff !important; box-shadow:0 1px 6px #20212430 !important; }
+#address { color:#202124 !important; font-size:14px !important; }
+#bookmark-star, #bookmark-list-button {
+  border:0 !important; border-radius:50% !important; background:transparent !important;
+}
+#bookmark-star:hover, #bookmark-list-button:hover { background:#f1f3f4 !important; border:0 !important; }
+#bookmark-star svg, #bookmark-list-button svg { stroke:#5f6368 !important; }
+#bookmark-bar {
+  min-height:34px !important; padding:3px 14px !important; gap:8px !important;
+  background:#fff !important; border:0 !important; box-shadow:none !important;
+}
+#content, #pages, .page, .page-content { background:#fff !important; }
+#browser > .status-bar { background:#fff !important; border-top:1px solid #e8eaed !important; color:#5f6368 !important; }
+#browser > .status-bar .status-bar-field { border:0 !important; color:#5f6368 !important; }
+#overlay { background:transparent !important; pointer-events:none !important; }
+#panel {
+  width:min(370px, calc(100vw - 16px)) !important; max-height:calc(100% - 52px) !important; height:auto !important;
+  margin:48px 8px 0 0 !important; border:1px solid #dadce0 !important; border-radius:12px !important;
+  background:#fff !important; box-shadow:0 4px 16px #20212438 !important; pointer-events:auto !important;
+}
+#panel > .title-bar { min-height:42px !important; padding:8px 16px !important; background:#fff !important; border:0 !important; }
+#panel > .title-bar .title-bar-text { color:#202124 !important; font-size:15px !important; }
+#panel > .title-bar .title-bar-controls { display:none !important; }
+#panel > .window-body { padding:8px 0 12px !important; background:#fff !important; }
+.menu-section { margin:0 !important; padding:4px 0 !important; }
+.menu-section h4 { display:none !important; }
+.menu-button-list { gap:0 !important; }
+.menu-button-list button {
+  min-height:38px !important; padding:6px 16px !important; gap:14px !important;
+  border:0 !important; border-radius:0 !important; background:#fff !important;
+  color:#202124 !important; box-shadow:none !important; font-size:13px !important;
+}
+.menu-button-list button:hover { background:#f1f3f4 !important; border:0 !important; }
+.menu-button-icon { color:#5f6368 !important; }
+.menu-button-arrow { color:#5f6368 !important; }
+.menu-version { margin:8px 16px 0 !important; padding-top:10px !important; color:#5f6368 !important; border-top:1px solid #e8eaed !important; }
+#panel .panel-section, #panel .settings-section { border-radius:8px !important; }
+button, input, select { font-family:"Segoe UI",Arial,sans-serif; }
+@media(max-width:760px) {
+  #browser > .title-bar { width:132px !important; }
+  #browser > .title-bar .title-bar-controls button { width:40px !important; min-width:40px !important; }
+  #tab-menu { padding-right:136px !important; }
+  #toolbar { padding:4px 6px !important; }
+}
+</style>
+
 </head>
 
 <body>
@@ -2673,7 +2791,7 @@ html[data-theme="11"] #modal .menu-button-list button {
             <img class="clayium-window-icon"
                  src="https://i.postimg.cc/CRgv1Nmd/image.png"
                  alt="Clayium">
-            <span id="window-version">Clayium 162.4.1373.4957</span>
+            <span id="window-version">Clayium 162.6.9923.1147</span>
         </div>
 
         <div class="title-bar-controls">
@@ -2942,7 +3060,7 @@ html[data-theme="11"] #modal .menu-button-list button {
             <button type="button" id="zoom-in" title="Zoom in (Ctrl++)" aria-label="Zoom in">+</button>
         </div>
 
-        <p class="status-bar-field" id="status-version">Clayium 162.4.1373.4957</p>
+        <p class="status-bar-field" id="status-version">Clayium 162.6.9923.1147</p>
 
         <p class="status-bar-field" id="status-clock" hidden></p>
     </div>
@@ -2965,7 +3083,7 @@ html[data-theme="11"] #modal .menu-button-list button {
              src="https://i.postimg.cc/CRgv1Nmd/image.png"
              alt="Clayium">
 
-        <p class="closed-kicker" id="closed-version">Clayium 162.4.1373.4957</p>
+        <p class="closed-kicker" id="closed-version">Clayium 162.6.9923.1147</p>
         <h2 class="closed-title">Clayium is closed.</h2>
         <p class="closed-text" id="closed-text">It's now safe to turn off your computer.</p>
 
@@ -2996,7 +3114,7 @@ html[data-theme="11"] #modal .menu-button-list button {
 
 const $ = id => document.getElementById(id);
 
-const BROWSER_VERSION = "162.4.1373.4957";
+const BROWSER_VERSION = "162.6.9923.1147";
 
 /* The name of this release inside the code. It is not shown anywhere:
    the window, the pages and the status bar only ever say the version. */
@@ -11462,7 +11580,7 @@ ${rows}
 
 const RELEASE_NOTES = [
     {
-        version: "162.4.1373.4957",
+        version: "162.6.9923.1147",
         date: "December 2026",
         changes: [
             "The keyboard is captured in full screen (Chrome and Edge): every shortcut works there, even the keys the browser otherwise keeps for itself, such as Ctrl+T, Ctrl+W, Ctrl+Shift+T and Ctrl+L. Press F11 or choose Fullscreen in the menu; press F11 or hold Esc to leave. It is the experiment \"Capture the keyboard in full screen\".",
