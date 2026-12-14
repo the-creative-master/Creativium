@@ -2788,10 +2788,34 @@ html, body { background:#fff !important; color:var(--clayium-ui-text); }
 #browser > .status-bar { background:#fff !important; border-top:1px solid #e8eaed !important; color:#5f6368 !important; }
 #browser > .status-bar .status-bar-field { border:0 !important; color:#5f6368 !important; }
 #overlay { background:transparent !important; pointer-events:none !important; }
+#overlay {
+  align-items:flex-start !important;
+  justify-content:flex-end !important;
+  padding:8px !important;
+  box-sizing:border-box !important;
+  background:transparent !important;
+  pointer-events:none !important;
+}
 #panel {
-  width:min(370px, calc(100vw - 16px)) !important; max-height:calc(100% - 52px) !important; height:auto !important;
-  margin:48px 8px 0 0 !important; border:1px solid #dadce0 !important; border-radius:12px !important;
-  background:#fff !important; box-shadow:0 4px 16px #20212438 !important; pointer-events:auto !important;
+  align-self:flex-start !important;
+  display:flex !important;
+  flex:0 1 auto !important;
+  flex-direction:column !important;
+  width:min(370px, calc(100vw - 32px)) !important;
+  height:auto !important;
+  max-height:calc(100% - 16px) !important;
+  margin:0 !important;
+  border:1px solid #dadce0 !important;
+  border-radius:12px !important;
+  background:#fff !important;
+  box-shadow:0 4px 16px #20212438 !important;
+  pointer-events:auto !important;
+}
+#panel > .window-body {
+  flex:0 1 auto !important;
+  min-height:0 !important;
+  max-height:calc(100% - 48px) !important;
+  overflow-y:auto !important;
 }
 #panel > .title-bar { min-height:42px !important; padding:8px 16px !important; background:#fff !important; border:0 !important; }
 #panel > .title-bar .title-bar-text { color:#202124 !important; font-size:15px !important; }
@@ -2885,9 +2909,10 @@ html, body { background:#fff !important; color:var(--clayium-ui-text); }
 #tab-search-inline.open { flex:0 0 190px !important; }
 #tab-list {
   display:flex !important;
-  flex:1 1 auto !important;
+  flex:0 1 auto !important;
+  width:auto !important;
   min-width:0 !important;
-  max-width:none !important;
+  max-width:calc(100% - 76px) !important;
   align-items:flex-end !important;
   gap:5px !important;
   overflow-x:auto !important;
