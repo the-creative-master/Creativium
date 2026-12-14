@@ -2681,7 +2681,7 @@ html, body { background:#fff !important; color:var(--clayium-ui-text); }
   width:156px !important; height:38px !important; min-height:38px !important;
   padding:0 7px 0 0 !important; display:flex !important; justify-content:flex-end !important;
   align-items:center !important; border:0 !important; border-radius:0 !important;
-  background:transparent !important; box-shadow:none !important;
+  background:var(--clayium-ui-bg) !important; box-shadow:none !important;
 }
 #browser > .title-bar .title-bar-text { display:none !important; }
 #browser > .title-bar .title-bar-controls { display:flex !important; align-items:center !important; gap:0 !important; }
@@ -2698,6 +2698,9 @@ html, body { background:#fff !important; color:var(--clayium-ui-text); }
   color:#3c4043 !important;
   fill:currentColor !important;
   stroke:currentColor !important;
+}
+#browser > .title-bar .title-bar-controls button {
+  background:transparent !important;
 }
 #browser > .title-bar .title-bar-controls button:hover {
   background:#c7d7ee !important;
