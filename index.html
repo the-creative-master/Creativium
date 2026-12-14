@@ -18,8 +18,8 @@
     --line: #a7bed1;
     --text: #294a66;
     /* Keep the same Segoe UI family across Vista, Windows 10 and Windows 11. */
-    --w7-font: 9pt "Segoe UI", "SegoeUI", "Noto Sans", sans-serif;
-    --w7-font-family: "Segoe UI", "SegoeUI", "Noto Sans", sans-serif;
+    --w7-font: 9pt "Segoe UI", "Segoe UI Variable", Selawik, "Noto Sans", sans-serif;
+    --w7-font-family: "Segoe UI", "Segoe UI Variable", Selawik, "Noto Sans", sans-serif;
 }
 
 * { box-sizing: border-box; }
@@ -2522,7 +2522,7 @@ button:not(.title-bar-controls button):focus-visible {
   border-radius:8px !important;
   background:#fff !important;
   color:#202124 !important;
-  font:13px Roboto,Arial,sans-serif !important;
+  font:13px "Segoe UI","Segoe UI Variable",Selawik,Arial,sans-serif !important;
 }
 #panel:has(#history-list) #history-search:focus {
   border-color:#8ab4f8 !important;
@@ -2649,7 +2649,7 @@ button:not(.title-bar-controls button):focus-visible {
   border-radius:7px !important;
   background:transparent !important;
   color:#5f6368 !important;
-  font:400 22px/1 Roboto,Arial,sans-serif !important;
+  font:400 22px/1 "Segoe UI","Segoe UI Variable",Selawik,Arial,sans-serif !important;
   cursor:pointer !important;
   box-shadow:none !important;
 }
@@ -3239,7 +3239,7 @@ button, input, select { font-family:"Segoe UI",Arial,sans-serif; }
   flex:1 1 auto !important;
   min-width:0 !important;
   color:#202124 !important;
-  font:500 14px Roboto,Arial,sans-serif !important;
+  font:500 14px "Segoe UI","Segoe UI Variable",Selawik,Arial,sans-serif !important;
 }
 #panel > .title-bar .title-bar-controls {
   display:flex !important;
@@ -3265,7 +3265,7 @@ button, input, select { font-family:"Segoe UI",Arial,sans-serif; }
   border-radius:7px !important;
   background:transparent !important;
   color:#5f6368 !important;
-  font:400 22px/1 Roboto,Arial,sans-serif !important;
+  font:400 22px/1 "Segoe UI","Segoe UI Variable",Selawik,Arial,sans-serif !important;
   box-shadow:none !important;
 }
 #panel-close:hover { background:#e8eaed !important; color:#202124 !important; }
@@ -3390,7 +3390,7 @@ button, input, select { font-family:"Segoe UI",Arial,sans-serif; }
   border-radius:7px !important;
   background:transparent !important;
   color:#5f6368 !important;
-  font:400 22px/1 Roboto,Arial,sans-serif !important;
+  font:400 22px/1 "Segoe UI","Segoe UI Variable",Selawik,Arial,sans-serif !important;
   box-shadow:none !important;
   cursor:pointer !important;
 }
@@ -3552,6 +3552,12 @@ html, body, body * {
 }
 </style>
 
+<style id="clayium-cross-platform-segoe-stack">
+@font-face{font-family:Selawik;src:url("https://cdn.jsdelivr.net/gh/kiwix/kiwix-desktop@main/resources/fonts/Selawik/selawk.ttf") format("truetype");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:Selawik;src:url("https://cdn.jsdelivr.net/gh/kiwix/kiwix-desktop@main/resources/fonts/Selawik/selawkb.ttf") format("truetype");font-style:normal;font-weight:700;font-display:swap}
+@font-face{font-family:Selawik;src:url("https://cdn.jsdelivr.net/gh/kiwix/kiwix-desktop@main/resources/fonts/Selawik/selawkl.ttf") format("truetype");font-style:normal;font-weight:300;font-display:swap}
+@font-face{font-family:Selawik;src:url("https://cdn.jsdelivr.net/gh/kiwix/kiwix-desktop@main/resources/fonts/Selawik/selawksb.ttf") format("truetype");font-style:normal;font-weight:600;font-display:swap}
+</style>
 </head>
 
 <body>
@@ -8479,7 +8485,7 @@ const NEW_TAB_PAGE_CSS = `
 :root { color-scheme: light; --ntp-bg: #fff; --ntp-text: #202124; --ntp-muted: #5f6368; --ntp-search: #f1f3f4; --ntp-hover: #e8eaed; --ntp-outline: #dadce0; --ntp-accent: #1a73e8; }
 * { box-sizing: border-box; }
 html, body { margin: 0; min-height: 100%; }
-body { display: flex; align-items: center; justify-content: center; min-height: 100vh; padding: 36px 24px 76px; background: var(--ntp-bg); color: var(--ntp-text); font-family: Roboto, Arial, sans-serif; }
+body { display: flex; align-items: center; justify-content: center; min-height: 100vh; padding: 36px 24px 76px; background: var(--ntp-bg); color: var(--ntp-text); font-family: "Segoe UI","Segoe UI Variable",Selawik,Arial,sans-serif; }
 body.private { color-scheme: dark; --ntp-bg: #202124; --ntp-text: #e8eaed; --ntp-muted: #9aa0a6; --ntp-search: #303134; --ntp-hover: #3c4043; --ntp-outline: #5f6368; --ntp-accent: #8ab4f8; }
 main { width: 680px; max-width: 100%; text-align: center; transform: translateY(-14px); }
 .logo { display: block; width: 92px; height: 92px; object-fit: contain; margin: 0 auto 28px; }
@@ -8487,27 +8493,27 @@ main { width: 680px; max-width: 100%; text-align: center; transform: translateY(
 h1 {
  position:static; width:auto; height:auto; padding:0; margin:0 auto 28px;
  overflow:visible; clip:auto; white-space:normal; border:0;
- font:500 82px/1 Roboto, Arial, sans-serif; letter-spacing:-4px;
+ font:500 82px/1 "Segoe UI","Segoe UI Variable",Selawik,Arial,sans-serif; letter-spacing:-4px;
  background:linear-gradient(90deg,#4285f4 0 24%,#ea4335 24% 49%,#fbbc05 49% 69%,#34a853 69% 83%,#4285f4 83%);
  -webkit-background-clip:text; background-clip:text; color:transparent;
 }
 #search { display: flex; align-items: center; width: 100%; min-height: 48px; gap: 10px; padding: 0 14px 0 18px; border: 1px solid transparent; border-radius: 24px; background: var(--ntp-search); transition: background .15s ease, box-shadow .15s ease; }
 #search:hover { background: var(--ntp-hover); box-shadow: 0 1px 3px rgba(60, 64, 67, .18); }
 #search:focus-within { background: var(--ntp-bg); border-color: var(--ntp-outline); box-shadow: 0 1px 6px rgba(32, 33, 36, .22); }
-.engine-box { display: flex; flex: 0 0 auto; align-items: center; gap: 7px; min-height: 32px; padding: 0 8px; border: 0; border-radius: 16px; background: transparent; color: var(--ntp-muted); font: 13px Roboto, Arial, sans-serif; white-space: nowrap; }
+.engine-box { display: flex; flex: 0 0 auto; align-items: center; gap: 7px; min-height: 32px; padding: 0 8px; border: 0; border-radius: 16px; background: transparent; color: var(--ntp-muted); font: 13px "Segoe UI","Segoe UI Variable",Selawik,Arial,sans-serif; white-space: nowrap; }
 .engine-box img { width: 18px; height: 18px; object-fit: contain; }
-#q { flex: 1; min-width: 0; height: 46px; padding: 0; border: 0; outline: 0; background: transparent; color: var(--ntp-text); font: 16px Roboto, Arial, sans-serif; }
+#q { flex: 1; min-width: 0; height: 46px; padding: 0; border: 0; outline: 0; background: transparent; color: var(--ntp-text); font: 16px "Segoe UI","Segoe UI Variable",Selawik,Arial,sans-serif; }
 #q::placeholder { color: var(--ntp-muted); opacity: 1; }
 .go { display: inline-flex; flex: 0 0 auto; align-items: center; justify-content: center; width: 38px; height: 38px; padding: 0; border: 0; border-radius: 50%; background: transparent; color: var(--ntp-muted); cursor: pointer; transition: background .15s ease, color .15s ease; }
 .go:hover { background: var(--ntp-hover); color: var(--ntp-text); }
 .go svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
 .go:focus-visible, .sites button:focus-visible, .ai-mode-button:focus-visible { outline: 2px solid var(--ntp-accent); outline-offset: 2px; }
 .ai-mode-row { display: flex; justify-content: center; margin: 16px 0 0; }
-.ai-mode-button { display: inline-flex; align-items: center; gap: 8px; min-height: 38px; padding: 0 18px; border: 1px solid var(--ntp-outline); border-radius: 20px; background: var(--ntp-bg); color: var(--ntp-text); font: 500 13px Roboto, Arial, sans-serif; cursor: pointer; transition: background .15s ease, box-shadow .15s ease; }
+.ai-mode-button { display: inline-flex; align-items: center; gap: 8px; min-height: 38px; padding: 0 18px; border: 1px solid var(--ntp-outline); border-radius: 20px; background: var(--ntp-bg); color: var(--ntp-text); font: 500 13px "Segoe UI","Segoe UI Variable",Selawik,Arial,sans-serif; cursor: pointer; transition: background .15s ease, box-shadow .15s ease; }
 .ai-mode-button:hover { background: var(--ntp-search); box-shadow: 0 1px 2px rgba(60,64,67,.18); }
 .ai-mode-button svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .sites { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 8px; margin: 28px auto 0; }
-.sites button { display: flex; flex: 0 0 112px; flex-direction: column; align-items: center; gap: 8px; min-height: 104px; padding: 8px 6px; border: 0; border-radius: 8px; background: transparent; color: var(--ntp-text); font: 13px Roboto, Arial, sans-serif; cursor: pointer; transition: background .15s ease; }
+.sites button { display: flex; flex: 0 0 112px; flex-direction: column; align-items: center; gap: 8px; min-height: 104px; padding: 8px 6px; border: 0; border-radius: 8px; background: transparent; color: var(--ntp-text); font: 13px "Segoe UI","Segoe UI Variable",Selawik,Arial,sans-serif; cursor: pointer; transition: background .15s ease; }
 .sites button:hover { background: var(--ntp-search); }
 .sites img { width: 48px; height: 48px; padding: 12px; border-radius: 50%; background: var(--ntp-search); object-fit: contain; }
 .sites button:hover img { background: var(--ntp-hover); }
@@ -9531,7 +9537,7 @@ function themesPageHTML() {
 <title>Themes</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+
 <style>
 ${THEMES_PAGE_CSS}
 </style>
@@ -9584,7 +9590,7 @@ body {
     padding: 22px 16px 28px;
     background: #f6f7f9;
     color: #202124;
-    font: 14px "Segoe UI", Roboto, Arial, sans-serif;
+    font: 14px "Segoe UI", "Segoe UI","Segoe UI Variable",Selawik,Arial,sans-serif;
 }
 
 header {
@@ -9663,7 +9669,7 @@ body {
     padding: 32px 16px 48px;
     background: #f8f9fa;
     color: #202124;
-    font: 14px "Segoe UI", Roboto, Arial, sans-serif;
+    font: 14px "Segoe UI", "Segoe UI","Segoe UI Variable",Selawik,Arial,sans-serif;
 }
 
 main {
@@ -10697,7 +10703,7 @@ body {
     padding: 22px 16px 30px;
     background: #f6f7f9;
     color: #202124;
-    font: 14px "Segoe UI", Roboto, Arial, sans-serif;
+    font: 14px "Segoe UI", "Segoe UI","Segoe UI Variable",Selawik,Arial,sans-serif;
 }
 
 main {
@@ -10743,7 +10749,7 @@ p {
     border-radius: 8px;
     background: #ffffff;
     color: #202124;
-    font: 14px "Segoe UI", Roboto, Arial, sans-serif;
+    font: 14px "Segoe UI", "Segoe UI","Segoe UI Variable",Selawik,Arial,sans-serif;
 }
 
 .toolbar input:focus {
@@ -10764,7 +10770,7 @@ button {
     border-radius: 6px;
     background: #ffffff;
     color: #1a73e8;
-    font: 13px "Segoe UI", Roboto, Arial, sans-serif;
+    font: 13px "Segoe UI", "Segoe UI","Segoe UI Variable",Selawik,Arial,sans-serif;
     cursor: pointer;
     white-space: nowrap;
 }
@@ -10897,7 +10903,7 @@ textarea {
     border-radius: 8px;
     background: #ffffff;
     color: #202124;
-    font: 14px/1.6 "Segoe UI", Roboto, Arial, sans-serif;
+    font: 14px/1.6 "Segoe UI", "Segoe UI","Segoe UI Variable",Selawik,Arial,sans-serif;
     resize: vertical;
 }
 
@@ -10931,7 +10937,7 @@ textarea:focus {
     border-radius: 8px;
     background: #ffffff;
     color: #202124;
-    font: 14px "Segoe UI", Roboto, Arial, sans-serif;
+    font: 14px "Segoe UI", "Segoe UI","Segoe UI Variable",Selawik,Arial,sans-serif;
 }
 
 .todo-form input:focus {
@@ -11017,7 +11023,7 @@ textarea:focus {
     border-radius: 8px;
     background: #f8f9fa;
     color: #202124;
-    font: 28px "Segoe UI", Roboto, Arial, sans-serif;
+    font: 28px "Segoe UI", "Segoe UI","Segoe UI Variable",Selawik,Arial,sans-serif;
     text-align: right;
 }
 
@@ -11025,7 +11031,7 @@ textarea:focus {
     display: block;
     min-height: 16px;
     color: #5f6368;
-    font: 12px "Segoe UI", Roboto, Arial, sans-serif;
+    font: 12px "Segoe UI", "Segoe UI","Segoe UI Variable",Selawik,Arial,sans-serif;
 }
 
 .calc-keys {
@@ -11149,7 +11155,7 @@ kbd {
     border-radius: 5px;
     background: #f8f9fa;
     color: #202124;
-    font: 12px "Segoe UI", Roboto, Arial, sans-serif;
+    font: 12px "Segoe UI", "Segoe UI","Segoe UI Variable",Selawik,Arial,sans-serif;
     text-align: center;
 }
 
