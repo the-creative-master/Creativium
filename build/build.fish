@@ -3,12 +3,12 @@
 
 # ==========================================
 # Clayium Build System
-# Version: 162.4.1373.4954
+# Version: 162.6.9923.1147
 # Shell: Fish
 # ==========================================
 
 set -l PROJECT_NAME "Clayium"
-set -l VERSION "162.4.1373.4954"
+set -l VERSION "162.6.9923.1147"
 set -l BUILD_DIR "dist"
 
 echo ""
