@@ -7033,33 +7033,49 @@ let aiConversation = [];
 function showAIMode() {
     showModal("AI Mode · Llama 3.2", `
         <style>
-            #ai-mode-panel { display:flex; flex-direction:column; gap:12px; min-height:360px; }
-            #ai-mode-note { margin:0; color:#5f6368; font-size:12px; line-height:1.5; }
-            #ai-mode-status { min-height:18px; color:#5f6368; font-size:12px; }
-            #ai-mode-log { display:flex; flex-direction:column; gap:10px; height:min(52vh,520px); min-height:220px; overflow:auto; padding:14px; border:1px solid #dadce0; border-radius:16px; background:#f8fafd; }
-            .ai-mode-message { max-width:88%; padding:11px 14px; border-radius:16px; color:#202124; font:14px/1.55 Roboto,Arial,sans-serif; white-space:pre-wrap; overflow-wrap:anywhere; }
-            .ai-mode-message.user { align-self:flex-end; background:#e8f0fe; border-bottom-right-radius:5px; }
-            .ai-mode-message.assistant { align-self:flex-start; background:#fff; border:1px solid #e8eaed; border-bottom-left-radius:5px; }
-            #ai-mode-form { display:flex; align-items:flex-end; gap:8px; }
-            #ai-mode-input { flex:1; min-width:0; min-height:44px; max-height:120px; resize:vertical; padding:11px 14px; border:1px solid #dadce0; border-radius:16px; font:14px Roboto,Arial,sans-serif; }
-            #ai-mode-input:focus { outline:2px solid rgba(26,115,232,.25); border-color:#1a73e8; }
-            #ai-mode-send { min-height:42px; padding:0 18px; border:0; border-radius:22px; background:#1a73e8; color:#fff; font:500 13px Roboto,Arial,sans-serif; cursor:pointer; }
-            #ai-mode-send:disabled,#ai-mode-load:disabled { opacity:.55; cursor:default; }
-            #ai-mode-load { align-self:flex-start; min-height:36px; padding:0 16px; border:1px solid #dadce0; border-radius:18px; background:#fff; color:#1a73e8; font:500 13px Roboto,Arial,sans-serif; cursor:pointer; }
+            #modal.ai-mode-window { display:flex; flex-direction:column; width:min(960px,calc(100vw - 36px)) !important; height:min(760px,calc(100% - 30px)); max-height:none; overflow:hidden; border:1px solid #d8e0ec !important; border-radius:24px !important; background:#fff !important; box-shadow:0 18px 60px rgba(32,45,66,.24) !important; }
+            #modal.ai-mode-window > .title-bar { flex:0 0 auto; min-height:48px; padding:0 18px; border:0; border-bottom:1px solid #edf0f5; border-radius:0; background:#fff; color:#202124; font:500 14px Roboto,Arial,sans-serif; }
+            #modal.ai-mode-window > .title-bar .title-bar-text { color:#202124; }
+            #modal.ai-mode-window > .window-body { display:flex; flex:1 1 auto; min-height:0; padding:0 !important; overflow:hidden; background:#fff !important; }
+            #modal-content.ai-mode-content { display:flex; flex:1 1 auto; min-height:0; max-height:none !important; padding:0; overflow:hidden; background:#fff; color:#202124; font-family:Roboto,Arial,sans-serif; }
+            #ai-mode-panel { display:flex; flex:1 1 auto; flex-direction:column; gap:12px; width:100%; min-height:0; padding:20px 24px 18px; background:#fff; color:#202124; font-family:Roboto,Arial,sans-serif; }
+            #ai-mode-heading { display:flex; align-items:center; justify-content:space-between; gap:12px; }
+            #ai-mode-brand { margin:0; color:#202124; font-size:18px; font-weight:500; letter-spacing:-.2px; }
+            #ai-mode-note { max-width:660px; margin:4px 0 0; color:#5f6368; font-size:12px; line-height:1.55; }
+            #ai-mode-status { flex:0 0 auto; min-height:30px; padding:7px 11px; border:1px solid #e3e8f0; border-radius:16px; background:#f8fafd; color:#5f6368; font-size:11px; line-height:14px; }
+            #ai-mode-load { align-self:flex-start; min-height:36px; padding:0 16px; border:1px solid #d3e1f8; border-radius:18px; background:#f4f8ff; color:#1967d2; font:500 13px Roboto,Arial,sans-serif; cursor:pointer; }
+            #ai-mode-load:hover { background:#eaf2ff; }
+            #ai-mode-load:disabled { opacity:.55; cursor:wait; }
+            #ai-mode-log { display:flex; flex:1 1 auto; flex-direction:column; gap:14px; min-height:180px; padding:18px; overflow:auto; border:1px solid #e5e9f0; border-radius:18px; background:#f8fafd; scrollbar-gutter:stable; }
+            .ai-mode-message { max-width:min(82%,720px); padding:12px 15px; border-radius:18px; color:#202124; font:14px/1.6 Roboto,Arial,sans-serif; white-space:pre-wrap; overflow-wrap:anywhere; }
+            .ai-mode-message.user { align-self:flex-end; border:1px solid #d4e3fb; border-bottom-right-radius:6px; background:#e8f0fe; }
+            .ai-mode-message.assistant { align-self:flex-start; border:1px solid #e7eaf0; border-bottom-left-radius:6px; background:#fff; }
+            #ai-mode-form { display:flex; align-items:flex-end; gap:10px; padding:8px; border:1px solid #dfe4ec; border-radius:22px; background:#fff; box-shadow:0 1px 3px rgba(60,64,67,.08); }
+            #ai-mode-input { flex:1 1 auto; min-width:0; min-height:42px; max-height:120px; padding:11px 12px; resize:vertical; border:0; border-radius:14px; outline:0; background:transparent; color:#202124; font:14px/1.45 Roboto,Arial,sans-serif; }
+            #ai-mode-input::placeholder { color:#80868b; }
+            #ai-mode-form:focus-within { border-color:#8ab4f8; box-shadow:0 0 0 2px rgba(26,115,232,.12); }
+            #ai-mode-send { flex:0 0 auto; min-width:68px; min-height:40px; padding:0 17px; border:0; border-radius:20px; background:#1a73e8; color:#fff; font:500 13px Roboto,Arial,sans-serif; cursor:pointer; }
+            #ai-mode-send:hover { background:#1765cc; }
+            #ai-mode-send:disabled { opacity:.45; cursor:default; }
+            @media(max-width:600px) { #modal.ai-mode-window { width:calc(100vw - 16px) !important; height:calc(100% - 16px); border-radius:16px !important; } #ai-mode-panel { padding:14px; gap:10px; } #ai-mode-heading { align-items:flex-start; flex-direction:column; } #ai-mode-log { min-height:120px; padding:12px; } .ai-mode-message { max-width:94%; } }
         </style>
         <section id="ai-mode-panel">
-            <p id="ai-mode-note">Llama 3.2 runs locally in your browser with WebLLM. Your prompts stay on this device. The first launch downloads and caches the model; WebGPU is required.</p>
-            <div id="ai-mode-status" role="status">Model not loaded.</div>
+            <header id="ai-mode-heading">
+                <div>
+                    <h2 id="ai-mode-brand">AI Mode</h2>
+                    <p id="ai-mode-note">Llama 3.2 runs locally in your browser with WebLLM. Your prompts stay on this device. The first launch downloads and caches the model; WebGPU is required.</p>
+                </div>
+                <div id="ai-mode-status" role="status">Model not loaded</div>
+            </header>
             <button type="button" id="ai-mode-load">Load Llama 3.2</button>
             <div id="ai-mode-log" role="log" aria-live="polite"></div>
             <form id="ai-mode-form">
-                <textarea id="ai-mode-input" rows="1" placeholder="Ask Llama 3.2..." disabled></textarea>
+                <textarea id="ai-mode-input" rows="1" placeholder="Message Llama 3.2..." disabled></textarea>
                 <button id="ai-mode-send" type="submit" disabled>Send</button>
             </form>
         </section>`);
-    $("modal").style.width = "min(900px, calc(100vw - 32px))";
-    $("modal-content").style.maxHeight = "calc(100vh - 110px)";
-
+    $("modal").classList.add("ai-mode-window");
+    $("modal-content").classList.add("ai-mode-content");
     const status = $("ai-mode-status");
     const loadButton = $("ai-mode-load");
     const input = $("ai-mode-input");
