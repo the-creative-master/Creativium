@@ -8576,6 +8576,13 @@ h1 {
  -webkit-background-clip:text; background-clip:text; color:transparent;
 }
 #search { display: flex; align-items: center; width: 100%; min-height: 48px; gap: 10px; padding: 0 14px 0 18px; border: 1px solid transparent; border-radius: 24px; background: var(--ntp-search); transition: background .15s ease, box-shadow .15s ease; }
+.add-files { display:inline-flex; flex:0 0 auto; align-items:center; justify-content:center; width:38px; height:38px; padding:0; border:0; border-radius:50%; background:transparent; color:var(--ntp-muted); cursor:pointer; }
+.add-files:hover { background:var(--ntp-hover); color:var(--ntp-text); }
+.add-files svg { width:21px; height:21px; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; }
+.add-files:focus-visible { outline:2px solid var(--ntp-accent); outline-offset:2px; }
+#file-picker { display:none; }
+#file-status { display:none; margin:9px 12px 0; color:var(--ntp-muted); font:12px "Segoe UI","SegoeUI","Noto Sans",sans-serif; text-align:left; overflow-wrap:anywhere; }
+#file-status.visible { display:block; }
 #search:hover { background: var(--ntp-hover); box-shadow: 0 1px 3px rgba(60, 64, 67, .18); }
 #search:focus-within { background: var(--ntp-bg); border-color: var(--ntp-outline); box-shadow: 0 1px 6px rgba(32, 33, 36, .22); }
 .engine-box { display: flex; flex: 0 0 auto; align-items: center; gap: 7px; min-height: 32px; padding: 0 8px; border: 0; border-radius: 16px; background: transparent; color: var(--ntp-muted); font: 13px "Segoe UI","SegoeUI","Noto Sans",sans-serif; white-space: nowrap; }
@@ -8624,30 +8631,25 @@ const NEW_TAB_PAGE_SCRIPT = `
         if (value.trim()) send({type: "navigate", url: value});
     });
 
-    /* The engine shown at the left of the box is the one Clayium uses;
-       it is chosen on clayium://search-engine. */
+    var filePicker = document.getElementById("file-picker");
+    var fileStatus = document.getElementById("file-status");
 
-    var engine = ENGINES.filter(function (item) { return item.id === ENGINE; })[0] || ENGINES[0];
-
-    function drawEngine() {
-        document.getElementById("engine-icon").src = engine.icon;
-
-        document.getElementById("engine-name").textContent = engine.name;
-
-        query.placeholder = "Search with " + engine.name + " or enter address";
-    }
-
-    window.addEventListener("message", function (event) {
-        var data = event.data;
-
-        if (!data || data.clayium !== true || data.type !== "engine-changed") return;
-
-        engine = ENGINES.filter(function (item) { return item.id === data.engine; })[0] || engine;
-
-        drawEngine();
+    document.getElementById("add-files").addEventListener("click", function () {
+        filePicker.click();
     });
 
-    drawEngine();
+    filePicker.addEventListener("change", function () {
+        var files = Array.prototype.slice.call(filePicker.files || []);
+        if (!files.length) {
+            fileStatus.textContent = "";
+            fileStatus.classList.remove("visible");
+            return;
+        }
+        var names = files.map(function (file) { return file.name; });
+        fileStatus.textContent = files.length + (files.length === 1 ? " file selected: " : " files selected: ") + names.join(", ");
+        fileStatus.classList.add("visible");
+        document.getElementById("add-files").setAttribute("aria-label", files.length + " files selected");
+    });
 
     document.querySelectorAll(".sites img").forEach(function (img) {
         img.addEventListener("error", function () {
@@ -8694,10 +8696,10 @@ ${NEW_TAB_PAGE_CSS}
     <h1>Clayium</h1>
 
     <form id="search">
-        <div class="engine-box" title="Search engine: ${esc(currentEngine().name)}. Chosen on clayium://search-engine">
-            <img id="engine-icon" src="${esc(iconForURL(currentEngine().home))}" alt="">
-            <span id="engine-name">${esc(currentEngine().name)}</span>
-        </div>
+        <button type="button" class="add-files" id="add-files" aria-label="Add files and images" title="Add files and images">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>
+        </button>
+        <input id="file-picker" type="file" accept="image/*,.pdf,.txt,.md,.csv,.json,.doc,.docx,.xls,.xlsx,.ppt,.pptx" multiple>
         <input id="q" type="text" placeholder="Search or enter address" autocomplete="off" autofocus>
         <button type="submit" class="go" aria-label="Search">
             <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg>
@@ -8708,6 +8710,7 @@ ${NEW_TAB_PAGE_CSS}
         </button>
     </form>
 
+    <div id="file-status" role="status" aria-live="polite"></div>
     <div class="sites">${sites}
     </div>
 </main>
@@ -8715,13 +8718,6 @@ ${NEW_TAB_PAGE_CSS}
 <script>
 const TOKEN = ${JSON.stringify(PAGE_TOKEN)};
 const GLOBE = ${JSON.stringify(GLOBE)};
-const ENGINE = ${JSON.stringify(currentEngine().id)};
-const ENGINES = ${JSON.stringify(ENGINES.map(engine => ({
-    id: engine.id,
-    name: engine.name,
-    home: engine.home,
-    icon: iconForURL(engine.home)
-})))};
 ${NEW_TAB_PAGE_SCRIPT}
 <\/script>
 
