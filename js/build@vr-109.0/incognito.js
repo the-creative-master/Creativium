@@ -18,7 +18,7 @@ function updateIncognitoUI() {
         : "Open a new Incognito tab";
 
     $("private-indicator-text").textContent =
-        "Incognito mode is active. Clayium will not save this tab's visits to its local browsing history. Websites and your network may still observe your activity.";
+        "Incognito mode is active. Creativium will not save this tab's visits to its local browsing history. Websites and your network may still observe your activity.";
 }
 
 function createIncognitoTab() {

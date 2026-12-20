@@ -3,7 +3,7 @@
 const $ = id => document.getElementById(id);
 
 const BROWSER_VERSION = "158.4.1722.9423";
-const BROWSER_NAME = "Clayium " + BROWSER_VERSION;
+const BROWSER_NAME = "Creativium " + BROWSER_VERSION;
 
 const GOOGLE_HOME = "https://www.google.com/?igu=1";
 

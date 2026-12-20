@@ -8,7 +8,7 @@ Features:
 - Keeps browser open - NO auto-close
 - Uses app.exec() to stay open indefinitely
 - Developer mode (Ctrl+Shift+D): injects the GUI built from
-  clayium-devmode/DevloperMode.html, Gui.css, CookiesWorker_.JS and
+  creativium-devmode/DevloperMode.html, Gui.css, CookiesWorker_.JS and
   CachesWorker.js
 """
 
@@ -21,7 +21,7 @@ from PySide6.QtWebEngineWidgets import QWebEngineView
 from PySide6.QtCore import QUrl, Qt, QTimer
 from PySide6.QtGui import QKeySequence, QShortcut
 
-DEV_DIR = "clayium-devmode"
+DEV_DIR = "creativium-devmode"
 
 
 def resource_dir():
@@ -57,12 +57,12 @@ def extract_gui(html):
         return None
     content = body.group(1)
 
-    intro = re.search(r'<main id="clayium-devmode-intro".*?</main>', content, re.S | re.I)
+    intro = re.search(r'<main id="creativium-devmode-intro".*?</main>', content, re.S | re.I)
     if intro:
         content = content.replace(intro.group(0), "")
 
     script = re.search(
-        r'<script[^>]*id="clayium-devmode-script"[^>]*>(.*?)</script>',
+        r'<script[^>]*id="creativium-devmode-script"[^>]*>(.*?)</script>',
         content, re.S | re.I
     )
     if not script:
@@ -79,13 +79,13 @@ def build_dev_payload(res):
         return None
     markup, script = parts
     return (
-        "window.__CLAYIUM_COOKIES_WORKER__ = " + json.dumps(res["cookies_worker"]) + ";\n"
-        "window.__CLAYIUM_CACHES_WORKER__ = " + json.dumps(res["caches_worker"]) + ";\n"
-        "window.__CLAYIUM_QT_SHORTCUT__ = true;\n"
+        "window.__CREATIVIUM_COOKIES_WORKER__ = " + json.dumps(res["cookies_worker"]) + ";\n"
+        "window.__CREATIVIUM_CACHES_WORKER__ = " + json.dumps(res["caches_worker"]) + ";\n"
+        "window.__CREATIVIUM_QT_SHORTCUT__ = true;\n"
         "(function () {\n"
-        "  if (document.getElementById('clayium-devmode-gui')) return;\n"
+        "  if (document.getElementById('creativium-devmode-gui')) return;\n"
         "  var st = document.createElement('style');\n"
-        "  st.id = 'clayium-gui-style';\n"
+        "  st.id = 'creativium-gui-style';\n"
         "  st.textContent = " + json.dumps(res["css"]) + ";\n"
         "  (document.head || document.documentElement).appendChild(st);\n"
         "  var holder = document.createElement('div');\n"
@@ -104,7 +104,7 @@ class BrowserWindow(QMainWindow):
     def __init__(self, url: str):
         super().__init__()
 
-        self.setWindowTitle("Clayium Browser")
+        self.setWindowTitle("Creativium Browser")
         # Set a reasonable default size
         self.resize(1280, 800)
 
@@ -166,14 +166,14 @@ class BrowserWindow(QMainWindow):
     def toggle_dev_mode(self):
         """Ctrl+Shift+D: enable on first press, toggle visibility afterwards."""
         if not self.dev_payload:
-            self.setWindowTitle("Clayium Browser (developer mode files missing)")
+            self.setWindowTitle("Creativium Browser (developer mode files missing)")
             return
         if not self.dev_active:
             self.dev_active = True
             self._inject_dev_mode()
         else:
             self.web_view.page().runJavaScript(
-                "window.ClayiumDevModeGUI && window.ClayiumDevModeGUI.toggle();"
+                "window.CreativiumDevModeGUI && window.CreativiumDevModeGUI.toggle();"
             )
 
     def _force_raise(self):
@@ -217,7 +217,7 @@ class BrowserWindow(QMainWindow):
 def main():
     # NO sys.exit() wrapper - app.exec() keeps browser open indefinitely
     app = QApplication(sys.argv)
-    url = "https://userarham.github.io/clayium/"
+    url = "https://userarham.github.io/creativium/"
     window = BrowserWindow(url)
     # Start the application event loop
     # The window stays open via app.exec() - NO auto-close

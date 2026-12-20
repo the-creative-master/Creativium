@@ -1,17 +1,17 @@
-/* Clayium themes: what each version of Windows looks like around
+/* Creativium themes: what each version of Windows looks like around
    the webpage.
 
    The window itself comes from 98.css (Windows 95 and 98), xp.css
    (Windows XP), 7.css (Windows Vista and 7) or modern.css (Windows 8,
-   10 and 11). This file adds what Clayium draws itself in the style
+   10 and 11). This file adds what Creativium draws itself in the style
    of each: the toolbar, the tab strip, the address box, the
    bookmarks bar, the tab menu and the desktop behind the window, as
    well as the small variants (Windows 95 on top of 98.css, Vista on
    top of 7.css).
 
-   It is loaded after Clayium's own styles, so the same selectors
+   It is loaded after Creativium's own styles, so the same selectors
    win here. The default values below are the Windows 7 Aero look,
-   which is also what Clayium's own styles draw. */
+   which is also what Creativium's own styles draw. */
 
 :root {
     --c-desktop:
@@ -407,7 +407,7 @@
 }
 
 /* ------------------------------------------------------------------ */
-/* CLAYIUM'S OWN BARS, IN THE COLOURS OF EACH VERSION                 */
+/* CREATIVIUM'S OWN BARS, IN THE COLOURS OF EACH VERSION                 */
 /* ------------------------------------------------------------------ */
 
 body {
@@ -788,7 +788,7 @@ body {
 
 
 /* ------------------------------------------------------------------
-   CLAYIUM 158.4 — AERO / MODERN CHROME REFRESH
+   CREATIVIUM 158.4 — AERO / MODERN CHROME REFRESH
    The native title-bar caption controls are intentionally untouched:
    their existing minimize, maximize and close glyphs remain identical.
    Windows 95, 98 and XP are intentionally excluded.
@@ -939,7 +939,7 @@ body {
 
 
 /* ------------------------------------------------------------------
-   CLAYIUM 158.4 — CHROME 152–158 INSPIRED BROWSER CHROME
+   CREATIVIUM 158.4 — CHROME 152–158 INSPIRED BROWSER CHROME
    Modern tab shapes, compact controls and a pill-shaped omnibox.
    Windows 95, 98 and XP remain completely untouched. The native
    title-bar caption controls (_ O X) are deliberately not selected.
