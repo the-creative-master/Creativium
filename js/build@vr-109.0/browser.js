@@ -3,7 +3,7 @@
 const $ = id => document.getElementById(id);
 
 const BROWSER_VERSION = "158.4.1722.9423";
-const BROWSER_NAME = "Clayium " + BROWSER_VERSION;
+const BROWSER_NAME = "Creativium " + BROWSER_VERSION;
 
 const GOOGLE_HOME = "https://www.google.com/?igu=1";
 
@@ -36,15 +36,15 @@ let tabs = [];
 let activeId = null;
 let nextId = 1;
 
-let historyData = load("clayium_history", []);
-let bookmarks = load("clayium_bookmarks", []);
-let downloads = load("clayium_downloads", []);
+let historyData = load("creativium_history", []);
+let bookmarks = load("creativium_bookmarks", []);
+let downloads = load("creativium_downloads", []);
 
 let settings = {
     engine: "Google",
     homepage: GOOGLE_HOME,
     autoVPN: false,
-    ...load("clayium_settings", {})
+    ...load("creativium_settings", {})
 };
 
 const iconCache = new Map();
@@ -158,7 +158,7 @@ function dedupeBookmarks(items) {
 }
 
 bookmarks = dedupeBookmarks(bookmarks);
-save("clayium_bookmarks", bookmarks);
+save("creativium_bookmarks", bookmarks);
 
 /* FAVICON DETECTOR */
 
@@ -339,7 +339,7 @@ function updateIncognitoUI() {
         : "Open a new Incognito tab";
 
     $("private-indicator-text").textContent =
-        "Incognito mode is active. Clayium will not save this tab's visits to its local browsing history. Websites and your network may still observe your activity.";
+        "Incognito mode is active. Creativium will not save this tab's visits to its local browsing history. Websites and your network may still observe your activity.";
 }
 
 function createIncognitoTab() {
@@ -434,7 +434,7 @@ function toggleBookmark() {
     if (existing !== -1) {
         bookmarks.splice(existing, 1);
 
-        save("clayium_bookmarks", bookmarks);
+        save("creativium_bookmarks", bookmarks);
         renderBookmarks();
         refreshBookmarkStar();
 
@@ -449,7 +449,7 @@ function toggleBookmark() {
 
     bookmarks = dedupeBookmarks(bookmarks);
 
-    save("clayium_bookmarks", bookmarks);
+    save("creativium_bookmarks", bookmarks);
     renderBookmarks();
     refreshBookmarkStar();
 
@@ -542,8 +542,8 @@ function createFrame(tab) {
 
     frame.className = "webpage";
     frame.title = tab.isIncognito
-        ? "Clayium Incognito webpage"
-        : "Clayium webpage";
+        ? "Creativium Incognito webpage"
+        : "Creativium webpage";
 
     frame.referrerPolicy = "strict-origin-when-cross-origin";
 
@@ -784,7 +784,7 @@ function navigate(input, replace = false, selectedTab = null) {
 
         historyData = historyData.slice(0, 1000);
 
-        save("clayium_history", historyData);
+        save("creativium_history", historyData);
     }
 }
 
@@ -901,7 +901,7 @@ function addBookmark(url, title, folder = "") {
 
     bookmarks = dedupeBookmarks(bookmarks);
 
-    save("clayium_bookmarks", bookmarks);
+    save("creativium_bookmarks", bookmarks);
 
     renderBookmarks();
     refreshBookmarkStar();
@@ -916,7 +916,7 @@ function removeBookmark(url) {
         item => bookmarkKey(item.url) !== key
     );
 
-    save("clayium_bookmarks", bookmarks);
+    save("creativium_bookmarks", bookmarks);
 
     renderBookmarks();
     refreshBookmarkStar();
@@ -1047,7 +1047,7 @@ async function importBookmarksFile(file) {
 
     bookmarks = dedupeBookmarks([...fresh, ...bookmarks]);
 
-    save("clayium_bookmarks", bookmarks);
+    save("creativium_bookmarks", bookmarks);
 
     renderBookmarks();
     refreshBookmarkStar();
@@ -1159,7 +1159,7 @@ $("history-file").addEventListener("change", async event => {
 
         historyData = [...imported, ...historyData].slice(0, 1000);
 
-        save("clayium_history", historyData);
+        save("creativium_history", historyData);
 
         setStatus("Imported " + imported.length + " history entries.");
 
@@ -1201,7 +1201,7 @@ function downloadFile(filename, contents, type) {
 
         downloads = downloads.slice(0, 100);
 
-        save("clayium_downloads", downloads);
+        save("creativium_downloads", downloads);
     }
 
     setStatus("Exported: " + filename);
@@ -1222,14 +1222,14 @@ function exportBookmarksHTML() {
 
     const html = `<!DOCTYPE NETSCAPE-Bookmark-file-1>
 <META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=UTF-8">
-<TITLE>Clayium Bookmarks</TITLE>
-<H1>Clayium Bookmarks</H1>
+<TITLE>Creativium Bookmarks</TITLE>
+<H1>Creativium Bookmarks</H1>
 <DL><p>
 ${links}
 </DL><p>`;
 
     downloadFile(
-        "clayium-bookmarks.html",
+        "creativium-bookmarks.html",
         html,
         "text/html;charset=utf-8"
     );
@@ -1250,7 +1250,7 @@ function showBookmarksPanel() {
     ).join("");
 
     openPanel(
-        "Clayium - Bookmarks",
+        "Creativium - Bookmarks",
         `<h3 class="panel-heading">Bookmarks</h3>
 
          <p class="panel-description">
@@ -1278,7 +1278,7 @@ function showBookmarksPanel() {
         () => $("bookmark-file").click();
 
     $("export-bookmarks").onclick =
-        () => exportJSON("clayium-bookmarks.json", bookmarks);
+        () => exportJSON("creativium-bookmarks.json", bookmarks);
 
     $("export-bookmarks-html").onclick =
         exportBookmarksHTML;
@@ -1336,7 +1336,7 @@ function showHistoryPanel() {
     ).join("");
 
     openPanel(
-        "Clayium - History",
+        "Creativium - History",
         `<h3 class="panel-heading">Browsing History</h3>
 
          <p class="panel-description">
@@ -1364,11 +1364,11 @@ function showHistoryPanel() {
         () => $("history-file").click();
 
     $("export-history").onclick =
-        () => exportJSON("clayium-history.json", historyData);
+        () => exportJSON("creativium-history.json", historyData);
 
     $("clear-history").onclick = () => {
         historyData = [];
-        save("clayium_history", []);
+        save("creativium_history", []);
         showHistoryPanel();
         setStatus("History cleared.");
     };
@@ -1403,7 +1403,7 @@ function showHistoryPanel() {
         button.onclick = () => {
             historyData.splice(Number(button.dataset.removeHistory), 1);
 
-            save("clayium_history", historyData);
+            save("creativium_history", historyData);
 
             showHistoryPanel();
         };
@@ -1425,11 +1425,11 @@ $("downloads-button").onclick = () => {
     `).join("");
 
     openPanel(
-        "Clayium - Downloads",
+        "Creativium - Downloads",
         `<h3 class="panel-heading">Downloads</h3>
 
          <p class="panel-description">
-            Clayium exports and files created by its interface.
+            Creativium exports and files created by its interface.
             Webpage downloads are handled by the host browser.
          </p>
 
@@ -1445,17 +1445,17 @@ $("downloads-button").onclick = () => {
     );
 
     $("download-bookmarks").onclick =
-        () => exportJSON("clayium-bookmarks.json", bookmarks);
+        () => exportJSON("creativium-bookmarks.json", bookmarks);
 
     $("download-history").onclick =
-        () => exportJSON("clayium-history.json", historyData);
+        () => exportJSON("creativium-history.json", historyData);
 };
 
 /* EXTENSIONS */
 
 function showExtensions() {
     openPanel(
-        "Clayium Extensions",
+        "Creativium Extensions",
         `<h3 class="panel-heading">Extensions</h3>
 
          <p class="panel-description">
@@ -1503,7 +1503,7 @@ function showExtensions() {
                 <img src="${EXTENSION_ICON}" alt="Extension">
                 <div>
                     <strong>Extension Manager</strong>
-                    <small>Clayium extension framework</small>
+                    <small>Creativium extension framework</small>
                 </div>
             </div>
 
@@ -1517,7 +1517,7 @@ function showExtensions() {
     $("vpn-toggle").onchange = event => {
         settings.autoVPN = event.target.checked;
 
-        save("clayium_settings", settings);
+        save("creativium_settings", settings);
 
         $("vpn-status").textContent =
             "Preview status: " +
@@ -1547,11 +1547,11 @@ $("extensions-button").onclick = showExtensions;
 
 function showSettings() {
     openPanel(
-        "Clayium - Settings",
+        "Creativium - Settings",
         `<h3 class="panel-heading">Settings</h3>
 
          <p class="panel-description">
-            Configure your Clayium browser.
+            Configure your Creativium browser.
          </p>
 
          <section class="settings-section">
@@ -1605,10 +1605,10 @@ function showSettings() {
         () => $("history-file").click();
 
     $("settings-export-bookmarks").onclick =
-        () => exportJSON("clayium-bookmarks.json", bookmarks);
+        () => exportJSON("creativium-bookmarks.json", bookmarks);
 
     $("settings-export-history").onclick =
-        () => exportJSON("clayium-history.json", historyData);
+        () => exportJSON("creativium-history.json", historyData);
 
     $("save-settings").onclick = () => {
         const homepage = validWebURL(
@@ -1623,7 +1623,7 @@ function showSettings() {
         settings.engine = $("engine").value;
         settings.homepage = homepage;
 
-        save("clayium_settings", settings);
+        save("creativium_settings", settings);
 
         closePanel();
 
@@ -1634,7 +1634,7 @@ function showSettings() {
         settings.engine = "Google";
         settings.homepage = GOOGLE_HOME;
 
-        save("clayium_settings", settings);
+        save("creativium_settings", settings);
 
         showSettings();
 
@@ -1727,9 +1727,9 @@ const MENU_ICONS = {
 
 function showMainMenu() {
     openPanel(
-        "Clayium Menu",
+        "Creativium Menu",
         `
-        <h3 class="panel-heading">Clayium Menu</h3>
+        <h3 class="panel-heading">Creativium Menu</h3>
 
         <p class="panel-description">
             Browse and manage your browser.
@@ -1767,12 +1767,12 @@ function showMainMenu() {
 
             <div class="menu-button-list">
                 ${menuButton("menu-user-agent", MENU_ICONS.userAgent, "User-Agent Check")}
-                ${menuButton("menu-about", MENU_ICONS.about, "About Clayium")}
+                ${menuButton("menu-about", MENU_ICONS.about, "About Creativium")}
             </div>
         </section>
 
         <div class="menu-version">
-            Clayium ${BROWSER_VERSION}
+            Creativium ${BROWSER_VERSION}
         </div>
         `
     );
@@ -1835,12 +1835,12 @@ function showMainMenu() {
 
     $("menu-about").onclick = () => {
         showModal(
-            "About Clayium",
+            "About Creativium",
             `
             <div style="text-align:center;padding:12px 5px;">
                 <img
                     src="https://i.postimg.cc/CRgv1Nmd/image.png"
-                    alt="Clayium icon"
+                    alt="Creativium icon"
                     style="
                         width:88px;
                         height:88px;
@@ -1850,13 +1850,13 @@ function showMainMenu() {
                 >
 
                 <h2 style="margin:0 0 12px;">
-                    Clayium ${BROWSER_VERSION}
+                    Creativium ${BROWSER_VERSION}
                 </h2>
 
                 <p>An Chromium-like interface built using HTML.</p>
                 <p>Includes Incognito tab mode for secure browsing.</p>
                 <p>Colorful web. On your way.</p>
-                <p>Copyright © 2023-2026 Clayium</p>
+                <p>Copyright © 2023-2026 Creativium</p>
                 <p>
                     <small>
                         This is running on your web browser. 
@@ -1897,7 +1897,7 @@ function showUserAgentCheck() {
         <div class="ua-check">
             <p class="panel-description">
                 Browser and device information reported to this page by the
-                browser running Clayium. This information is displayed locally
+                browser running Creativium. This information is displayed locally
                 and is not sent to a server by this feature.
             </p>
 

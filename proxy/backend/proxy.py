@@ -12,7 +12,7 @@ CORS(app, resources={r"/api/*": {"origins": "*"}})
 MAX_BYTES = 2 * 1024 * 1024
 TIMEOUT = httpx.Timeout(20.0, connect=8.0)
 MAX_REDIRECTS = 8
-USER_AGENT = "Clayium-Proxy/3.0"
+USER_AGENT = "Creativium-Proxy/3.0"
 
 
 def validate_url(url):
@@ -55,7 +55,7 @@ def validate_url(url):
 def health():
     return jsonify({
         "status": "online",
-        "name": "Clayium HTTP/2 Proxy",
+        "name": "Creativium HTTP/2 Proxy",
         "version": "3.0",
         "outbound_protocol": "HTTP/2 (required)"
     })

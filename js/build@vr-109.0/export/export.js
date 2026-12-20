@@ -22,7 +22,7 @@ function downloadFile(filename, contents, type) {
 
         downloads = downloads.slice(0, 100);
 
-        save("clayium_downloads", downloads);
+        save("creativium_downloads", downloads);
     }
 
     setStatus("Exported: " + filename);
@@ -43,14 +43,14 @@ function exportBookmarksHTML() {
 
     const html = `<!DOCTYPE NETSCAPE-Bookmark-file-1>
 <META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=UTF-8">
-<TITLE>Clayium Bookmarks</TITLE>
-<H1>Clayium Bookmarks</H1>
+<TITLE>Creativium Bookmarks</TITLE>
+<H1>Creativium Bookmarks</H1>
 <DL><p>
 ${links}
 </DL><p>`;
 
     downloadFile(
-        "clayium-bookmarks.html",
+        "creativium-bookmarks.html",
         html,
         "text/html;charset=utf-8"
     );
@@ -71,7 +71,7 @@ function showBookmarksPanel() {
     ).join("");
 
     openPanel(
-        "Clayium - Bookmarks",
+        "Creativium - Bookmarks",
         `<h3 class="panel-heading">Bookmarks</h3>
 
          <p class="panel-description">
@@ -99,7 +99,7 @@ function showBookmarksPanel() {
         () => $("bookmark-file").click();
 
     $("export-bookmarks").onclick =
-        () => exportJSON("clayium-bookmarks.json", bookmarks);
+        () => exportJSON("creativium-bookmarks.json", bookmarks);
 
     $("export-bookmarks-html").onclick =
         exportBookmarksHTML;
@@ -157,7 +157,7 @@ function showHistoryPanel() {
     ).join("");
 
     openPanel(
-        "Clayium - History",
+        "Creativium - History",
         `<h3 class="panel-heading">Browsing History</h3>
 
          <p class="panel-description">
@@ -185,11 +185,11 @@ function showHistoryPanel() {
         () => $("history-file").click();
 
     $("export-history").onclick =
-        () => exportJSON("clayium-history.json", historyData);
+        () => exportJSON("creativium-history.json", historyData);
 
     $("clear-history").onclick = () => {
         historyData = [];
-        save("clayium_history", []);
+        save("creativium_history", []);
         showHistoryPanel();
         setStatus("History cleared.");
     };
@@ -224,7 +224,7 @@ function showHistoryPanel() {
         button.onclick = () => {
             historyData.splice(Number(button.dataset.removeHistory), 1);
 
-            save("clayium_history", historyData);
+            save("creativium_history", historyData);
 
             showHistoryPanel();
         };

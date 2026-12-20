@@ -11,11 +11,11 @@ $("downloads-button").onclick = () => {
     `).join("");
 
     openPanel(
-        "Clayium - Downloads",
+        "Creativium - Downloads",
         `<h3 class="panel-heading">Downloads</h3>
 
          <p class="panel-description">
-            Clayium exports and files created by its interface.
+            Creativium exports and files created by its interface.
             Webpage downloads are handled by the host browser.
          </p>
 
@@ -31,8 +31,8 @@ $("downloads-button").onclick = () => {
     );
 
     $("download-bookmarks").onclick =
-        () => exportJSON("clayium-bookmarks.json", bookmarks);
+        () => exportJSON("creativium-bookmarks.json", bookmarks);
 
     $("download-history").onclick =
-        () => exportJSON("clayium-history.json", historyData);
+        () => exportJSON("creativium-history.json", historyData);
 };

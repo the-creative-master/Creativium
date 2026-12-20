@@ -1,7 +1,7 @@
-// ClayiumBrowser - C++ Qt WebEngine Browser
+// CreativiumBrowser - C++ Qt WebEngine Browser
 // ========================================
 // A minimal C++ browser application using Qt WebEngine
-// Opens: https://userarham.github.io/clayium/
+// Opens: https://userarham.github.io/creativium/
 // Features: No toolbar buttons, clean webpage display
 //
 // NOTE: This requires the Qt C++ framework with WebEngine module:
@@ -34,7 +34,7 @@ public:
         : QMainWindow(parent)
     {
         // Set window title
-        setWindowTitle("Clayium Browser");
+        setWindowTitle("Creativium Browser");
 
         // Set fixed size
         resize(1280, 800);
@@ -48,7 +48,7 @@ public:
         statusBar()->hide();
 
         // Load the specified URL
-        web_view->setUrl(QUrl("https://userarham.github.io/clayium/"));
+        web_view->setUrl(QUrl("https://userarham.github.io/creativium/"));
 
         // Show the window
         show();
@@ -76,7 +76,7 @@ int main(int argc, char *argv[])
     QApplication app(argc, argv);
 
     // Set application metadata
-    app.setApplicationName("ClayiumBrowser");
+    app.setApplicationName("CreativiumBrowser");
     app.setApplicationVersion("1.0.0");
     app.setOrganizationName("UserArham");
 
@@ -88,7 +88,7 @@ int main(int argc, char *argv[])
 }
 
 // ========================================
-// End of ClayiumBrowser.cpp
+// End of CreativiumBrowser.cpp
 // ========================================
 
 #include "moc_browser.cpp"  // Meta-object compiler output

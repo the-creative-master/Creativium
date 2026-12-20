@@ -12,8 +12,8 @@ function createFrame(tab) {
 
     frame.className = "webpage";
     frame.title = tab.isIncognito
-        ? "Clayium Incognito webpage"
-        : "Clayium webpage";
+        ? "Creativium Incognito webpage"
+        : "Creativium webpage";
 
     frame.referrerPolicy = "strict-origin-when-cross-origin";
 

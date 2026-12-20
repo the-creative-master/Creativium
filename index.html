@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#b7d6ef">
-<title>Creativium 160.0.1212.0003</title>
+<title>Creativium 161.0.1213.0001</title>
 
 <script src="public/scramjet/scramjet.js"></script>
 <script src="public/scramjet/controller.api.js"></script>
@@ -859,6 +859,36 @@ body {
 #modal > .window-body {
     padding: 15px;
 }
+
+/* OFFLINE NOTICE: a strip over the top of the page while the connection is down. */
+#offline-bar {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 7;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    padding: 6px 12px;
+    background: #fff8dc;
+    color: #4a3b00;
+    border-bottom: 1px solid #e6d090;
+    font-size: 13px;
+}
+#offline-bar[hidden] { display: none; }
+#offline-bar button {
+    font: inherit;
+    padding: 2px 10px;
+    border: 1px solid #c9b458;
+    border-radius: 3px;
+    background: #fff;
+    color: inherit;
+    cursor: pointer;
+}
+.clear-range { display: flex; align-items: center; gap: 10px; margin-top: 6px; }
+.clear-range select { font: inherit; padding: 2px 4px; }
 
 /* FIND IN PAGE (Ctrl+F): a bar over the page, top right. */
 #content { position: relative; }
@@ -1982,7 +2012,7 @@ html, body {
             <img class="creativium-window-icon"
                  src="https://i.postimg.cc/CRgv1Nmd/image.png"
                  alt="Creativium">
-            <span id="window-version">Creativium 160.0.1212.0003</span>
+            <span id="window-version">Creativium 161.0.1213.0001</span>
         </div>
 
         <div class="title-bar-controls">
@@ -2204,6 +2234,13 @@ html, body {
 
         <main id="content">
 
+            <!-- OFFLINE NOTICE -->
+
+            <div id="offline-bar" hidden role="status">
+                <span>Creativium is offline. Pages that are not loaded yet may not open.</span>
+                <button type="button" id="offline-retry">Try again</button>
+            </div>
+
             <!-- FIND IN PAGE (Ctrl+F) -->
 
             <div id="find-bar" hidden role="search" aria-label="Find in page">
@@ -2280,7 +2317,7 @@ html, body {
             <button type="button" id="zoom-in" title="Zoom in (Ctrl++)" aria-label="Zoom in">+</button>
         </div>
 
-        <p class="status-bar-field" id="status-version">Creativium 160.0.1212.0003</p>
+        <p class="status-bar-field" id="status-version">Creativium 161.0.1213.0001</p>
 
         <p class="status-bar-field" id="status-clock" hidden></p>
     </div>
@@ -2303,7 +2340,7 @@ html, body {
              src="https://i.postimg.cc/CRgv1Nmd/image.png"
              alt="Creativium">
 
-        <p class="closed-kicker" id="closed-version">Creativium 160.0.1212.0003</p>
+        <p class="closed-kicker" id="closed-version">Creativium 161.0.1213.0001</p>
         <h2 class="closed-title">Creativium is closed.</h2>
         <p class="closed-text" id="closed-text">It's now safe to turn off your computer.</p>
 
@@ -2332,7 +2369,7 @@ html, body {
 
 const $ = id => document.getElementById(id);
 
-const BROWSER_VERSION = "160.0.1212.0003";
+const BROWSER_VERSION = "161.0.1213.0001";
 
 /* The name of this release inside the code. It is not shown anywhere:
    the window, the pages and the status bar only ever say the version. */
@@ -4691,7 +4728,8 @@ function navigate(input, replace = false, selectedTab = null) {
         historyData.unshift({
             title: tab.title,
             url,
-            date: new Date().toLocaleString()
+            date: new Date().toLocaleString(),
+            at: Date.now()
         });
 
         historyData = historyData.slice(0, 1000);
@@ -5876,6 +5914,68 @@ document.addEventListener("fullscreenchange", () => {
     if (!document.fullscreenElement) setStatus("Full screen off.");
 });
 
+/* ---------- PASTE AND GO (Ctrl+Shift+V, or the address bar's menu) ---------- */
+/* The shortcut is left alone while the find bar is being typed in. */
+function pasteAndGo(search) {
+    const tab = activeTab();
+    if (!navigator.clipboard || !navigator.clipboard.readText) {
+        setStatus("Pasting is not available in this browser.");
+        return;
+    }
+    navigator.clipboard.readText().then(text => {
+        const value = String(text || "").trim();
+        if (!value) {
+            setStatus("The clipboard is empty.");
+            return;
+        }
+        const url = search ? currentEngine().url + encodeURIComponent(value) : resolveURL(value, tab);
+        if (!url) {
+            setStatus("Invalid URL or search.");
+            return;
+        }
+        navigate(url);
+    }, () => setStatus("Reading the clipboard was declined."));
+}
+
+function pasteIntoAddress() {
+    if (!navigator.clipboard || !navigator.clipboard.readText) return;
+    navigator.clipboard.readText().then(text => {
+        const field = $("address");
+        const start = field.selectionStart;
+        const end = field.selectionEnd;
+        field.value = field.value.slice(0, start) + text + field.value.slice(end);
+        field.focus();
+        field.setSelectionRange(start + text.length, start + text.length);
+    }, () => setStatus("Reading the clipboard was declined."));
+}
+
+$("address").addEventListener("contextmenu", event => {
+    event.preventDefault();
+    const field = $("address");
+    const selected = field.selectionStart !== field.selectionEnd;
+    showContextMenu(event.clientX, event.clientY, [
+        {label: "Paste and go", action: () => pasteAndGo(false)},
+        {label: "Paste and search", action: () => pasteAndGo(true)},
+        {separator: true},
+        {label: "Cut", disabled: !selected, action: () => document.execCommand("cut")},
+        {label: "Copy", disabled: !selected, action: () => document.execCommand("copy")},
+        {label: "Paste", action: pasteIntoAddress},
+        {separator: true},
+        {label: "Select all", action: () => field.select()}
+    ]);
+});
+
+/* ---------- OFFLINE NOTICE ---------- */
+function updateOnlineState() {
+    $("offline-bar").hidden = navigator.onLine !== false;
+}
+window.addEventListener("offline", updateOnlineState);
+window.addEventListener("online", updateOnlineState);
+$("offline-retry").onclick = () => {
+    updateOnlineState();
+    reloadPage();
+};
+
 /* ---------- TAB GROUPS ---------- */
 /* A group is a colour. Tabs of one group sit together and get the colour
    on their top edge; the chip in front of them shows how many there are
@@ -6089,6 +6189,8 @@ function closeFindBar() {
     find = { open: false, tabId: null, matches: [], index: -1 };
     $("find-bar").hidden = true;
     $("find-count").textContent = "";
+    /* Focus goes back to the page rather than staying in a hidden box. */
+    if (document.activeElement === $("find-input")) $("find-input").blur();
 }
 
 function clearFindHighlights(tabId) {
@@ -6467,6 +6569,15 @@ function showClearData() {
         <div id="clear-data">
             <p>Choose what Creativium should forget. This cannot be undone.</p>
             ${checks}
+            <div class="clear-kind clear-range">
+                <label for="clear-history-range">Clear history from</label>
+                <select id="clear-history-range">
+                    <option value="0">all time</option>
+                    <option value="3600000">the last hour</option>
+                    <option value="86400000">the last 24 hours</option>
+                    <option value="604800000">the last 7 days</option>
+                </select>
+            </div>
             <div class="panel-actions">
                 <button type="button" id="clear-data-now">Clear</button>
             </div>
@@ -6477,7 +6588,7 @@ function showClearData() {
 
         if (!chosen.length) return;
 
-        const done = clearData(chosen);
+        const done = clearData(chosen, {historyRange: $("clear-history-range").value});
 
         closeModal();
 
@@ -6487,7 +6598,7 @@ function showClearData() {
     };
 }
 
-function clearData(kindIds) {
+function clearData(kindIds, options = {}) {
     const done = [];
 
     DATA_KINDS.forEach(([id, label, keys]) => {
@@ -6495,7 +6606,18 @@ function clearData(kindIds) {
 
         keys.forEach(key => localStorage.removeItem(key));
 
-        if (id === "history") historyData = [];
+        if (id === "history") {
+            /* A time range keeps the visits older than it; visits from
+               before this version carry only a date string. */
+            const range = Number(options.historyRange) || 0;
+            const cutoff = Date.now() - range;
+            historyData = range
+                ? historyData.filter(item => {
+                    const at = item.at || new Date(item.date).getTime();
+                    return !(at >= cutoff);
+                })
+                : [];
+        }
         else if (id === "downloads") downloads = [];
         else if (id === "bookmarks") bookmarks = [];
 
@@ -6519,6 +6641,7 @@ const BACKUP_KEYS = [
     THEME_KEY,
     "creativium_bookmarks",
     "creativium_history",
+    "creativium_dark_sites",
     "creativium_downloads",
     "creativium_notes",
     "creativium_todo",
@@ -7096,6 +7219,11 @@ document.addEventListener("keydown", event => {
     if (event.ctrlKey && event.shiftKey && lower === "a") {
         event.preventDefault();
         showTabSearch();
+        return;
+    }
+    if (event.ctrlKey && event.shiftKey && lower === "v" && !(find.open && document.activeElement === $("find-input"))) {
+        event.preventDefault();
+        pasteAndGo(false);
         return;
     }
     if (event.ctrlKey && !event.shiftKey && lower === "f") {
@@ -10431,6 +10559,7 @@ function docsPageHTML() {
     const contents = [
         ["start", "Getting started"],
         ["tabs", "Tabs"],
+        ["page", "Finding, printing and reading"],
         ["shortcuts", "Keyboard shortcuts"],
         ["pages", "Creativium pages"],
         ["looks", "Looks"],
@@ -10478,6 +10607,7 @@ function docsPageHTML() {
         <h2>Getting started</h2>
         <p>Creativium is a browser that runs inside a web page. Type an address or a search in the address bar and press Enter. The button at the left of the toolbar opens the menu, with new tabs, the homepage, the history, the bookmarks, the downloads, the look, Settings and these docs.</p>
         <p>Websites are loaded through a Wisp server and drawn inside Creativium, so sites that refuse to be embedded in another page still work. The server can be changed in Settings &rarr; Network, where it can also be tested.</p>
+        <p>Creativium used to be called Clayium. Nothing from before is lost: <code>clayium://</code> addresses still open their pages, and bookmarks, history, settings and everything else saved were carried over the first time this version started.</p>
         <p>${esc(keyboardCaptureNote())}</p>
     </section>
 
@@ -10492,8 +10622,24 @@ function docsPageHTML() {
             <li><strong>Tabs in a column.</strong> The experiment "Show the tabs in a column on the left" puts the strip down the left of the window, so every tab shows its whole title. See ${page("creativium://flags")}.</li>
             <li><strong>Incognito tabs</strong> (the menu, or Ctrl+Shift+N) do not save visits to the browsing history.</li>
             <li><strong>Alt+Enter</strong> in the address bar opens what was typed in a new tab, leaving the page shown.</li>
+            <li><strong>Tab groups.</strong> Right-click a tab and choose "Add tab to group", then a colour: tabs of one colour sit together with the colour on their top edge. The chip in front of the group shows its name; a click folds the group up or opens it again. "Remove from group" and "Ungroup the whole group" are in the same menu.</li>
+            <li><strong>Sleeping tabs.</strong> "Put tab to sleep" (the same menu) lets go of the page a background tab is holding, which frees memory; the tab keeps its place and loads again when you switch to it. With the experiment "Put background tabs to sleep" this happens by itself after half an hour.</li>
+            <li><strong>Copy link</strong> in the menu of a tab copies the address of the page.</li>
             <li><strong>Zoom.</strong> Ctrl and + or &minus;, and Ctrl+0 for 100%. The zoom is kept for each website with the experiment "Remember the zoom level of each website".</li>
         </ul>
+    </section>
+
+    <section id="page">
+        <h2>Finding, printing and reading</h2>
+        <ul>
+            <li><strong>Find in page</strong> (Ctrl+F, or F3) searches the text of the page that is open: the number of matches is shown, Enter and Shift+Enter (or F3 and Shift+F3) go to the next or previous one, and "Aa" makes the search care about capital letters. Esc closes the bar.</li>
+            <li><strong>Print</strong> (Ctrl+P, or the menu) prints the page that is open.</li>
+            <li><strong>Reader view.</strong> When a page has an article, a button appears at the right of the address bar; it draws the article without the rest of the site, with the author, the reading time, larger or smaller text and a dark option. The reload button, or "Show the original page", returns to the page.</li>
+            <li><strong>Darken this site</strong> (in the menu) inverts the colours of the website that is open, pictures included and then put back the right way round. It is remembered for that site; the menu item turns it off again.</li>
+            <li><strong>Paste and go.</strong> Ctrl+Shift+V, or the address bar's right-click menu, opens an address that is on the clipboard; "Paste and search" searches for it instead.</li>
+            <li><strong>Offline.</strong> When the connection drops, a strip over the page says so and offers to try again once it is back.</li>
+        </ul>
+        <p>These work on pages Creativium can read: websites loaded through the proxy and Creativium's own pages. A page that keeps its document to itself simply has none of them.</p>
     </section>
 
     <section id="shortcuts">
@@ -10572,6 +10718,7 @@ function docsPageHTML() {
                 <tr><td>The look</td><td><code>creativium_theme</code></td></tr>
                 <tr><td>Bookmarks</td><td><code>creativium_bookmarks</code></td></tr>
                 <tr><td>Browsing history</td><td><code>creativium_history</code></td></tr>
+                <tr><td>Websites asked to be dark</td><td><code>creativium_dark_sites</code></td></tr>
                 <tr><td>List of exports</td><td><code>creativium_downloads</code></td></tr>
                 <tr><td>Notes</td><td><code>creativium_notes</code></td></tr>
                 <tr><td>To-do list</td><td><code>creativium_todo</code></td></tr>
@@ -10580,7 +10727,7 @@ function docsPageHTML() {
         </table>
         <ul>
             <li><strong>Incognito tabs</strong> do not add visits to the history. With "Do not save browsing history" on, no tab does.</li>
-            <li><strong>Clear browsing data</strong> (the menu, or Ctrl+Shift+Delete) removes chosen kinds: history, the list of exports, bookmarks, notes, the to-do list, or the settings with the look and the experiments.</li>
+            <li><strong>Clear browsing data</strong> (the menu, or Ctrl+Shift+Delete) removes chosen kinds: history, the list of exports, bookmarks, notes, the to-do list, or the settings with the look and the experiments. For the history, a time range can be chosen: all time, the last hour, the last 24 hours or the last 7 days.</li>
             <li><strong>A backup</strong> (Settings &rarr; Data Management &rarr; Save a backup) is one file with all of it. Restore a backup reads that file back and starts Creativium again with it.</li>
             <li><strong>Import and export</strong> of bookmarks (JSON or a browser's HTML) and of history are in the same place.</li>
         </ul>
@@ -11323,6 +11470,7 @@ const SHORTCUTS = [
     [[["Ctrl", "Shift", "A"]], "Search the open tabs"],
     [[["Ctrl", "F"], ["F3"]], "Find in the page; F3 and Shift+F3 go to the next or previous match"],
     [[["Ctrl", "P"]], "Print the page"],
+    [[["Ctrl", "Shift", "V"]], "Paste an address from the clipboard and go to it"],
     [[["Ctrl", "Shift", "Delete"]], "Clear browsing data"],
     [[["F11"]], "Full screen on or off"],
     [[["Esc"]], "Close the menu, the panel or the dialog"]
@@ -11368,6 +11516,23 @@ ${rows}
    newest first. */
 
 const RELEASE_NOTES = [
+    {
+        version: "161.0.1213.0001",
+        date: "December 2026",
+        changes: [
+            "Creativium is the new name of Clayium. Addresses from before (clayium://...) still open their pages, and bookmarks, history, settings, notes, to-dos, the look and the experiments are carried over on the first start.",
+            "Find in page (Ctrl+F or F3) counts the matches, steps through them and colours them; Enter and Shift+Enter go to the next or previous match.",
+            "Print (Ctrl+P) prints the page that is open.",
+            "Reader view draws the article of a page without the rest of the site: a button appears in the address bar when a page can be read this way, with text size and a dark option.",
+            "Darken this site (in the menu) inverts the colours of a website for that site only, and is remembered.",
+            "Tab groups: right-click a tab and add it to a colour group; the chip in front of the group folds it up.",
+            "Sleeping tabs free memory: right-click a tab to put it to sleep, or the other tabs; it loads again when you switch to it. The experiment \"Put background tabs to sleep\" does this after 30 minutes.",
+            "Paste and go, paste and search: Ctrl+Shift+V, or the address bar's right-click menu.",
+            "Clear browsing data can clear the history of the last hour, day or week only.",
+            "When the connection drops, Creativium says so at the top of the page and offers to try again.",
+            "Copy link in the right-click menu of a tab."
+        ]
+    },
     {
         version: "160.0.1212.0003",
         date: "December 2026",
