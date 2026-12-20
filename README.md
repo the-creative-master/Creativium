@@ -3,7 +3,7 @@
 
 <img width="1364" height="766" alt="image" src="https://github.com/user-attachments/assets/b41c7bd1-d38c-4f9f-b87a-204aa4499688" />
 
-<img width="1364" height="767" alt="image" src="https://github.com/UserArham/clayium/blob/main/photos/Screenshot%202026-12-04%20at%2012.52.21.png" />
+<img width="1364" height="767" alt="image" src="photos/Screenshot%202026-12-04%20at%2012.52.21.png" />
 
 
 ---
