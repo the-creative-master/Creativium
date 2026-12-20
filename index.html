@@ -916,6 +916,46 @@ body {
 #reader-button:hover { color: #1a73e8; }
 #reader-button svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.8; }
 
+/* TAB GROUPS: a coloured chip before a group, a coloured edge on its tabs. */
+#tab-menu .tab-group {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    align-self: center;
+    flex: none;
+    margin: 0 2px;
+    padding: 2px 9px;
+    border-radius: 999px;
+    background: var(--group-color, #5f6368);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 1.4;
+    cursor: pointer;
+    user-select: none;
+}
+#tab-menu .tab-group .tab-group-dot { width: 8px; height: 8px; border-radius: 50%; background: #fff; }
+#tab-menu .tab-group.collapsed { opacity: 0.85; }
+#tab-menu .tab-group.collapsed .tab-group-dot { display: none; }
+#tab-menu button[role="tab"].grouped { box-shadow: inset 0 3px 0 0 var(--group-color, transparent); }
+#tab-menu button[role="tab"].sleeping .tab-icon,
+#tab-menu button[role="tab"].sleeping .tab-title { opacity: 0.55; }
+.group-choices { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
+.group-choice {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    border: 1px solid #c4c7c5;
+    border-radius: 999px;
+    background: #fff;
+    color: #202124;
+    font: inherit;
+    cursor: pointer;
+}
+.group-choice:hover { background: #f1f3f4; }
+.group-choice .tab-group-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--group-color); }
+
 /* STATUS BAR */
 
 #browser > .status-bar {
@@ -2959,6 +2999,16 @@ const FLAGS = [
         enabled: false
     },
     {
+        id: "creativium-sleep-background",
+        category: "tabs",
+        name: "Put background tabs to sleep",
+        description:
+            "A tab that has not been looked at for 30 minutes is put to " +
+            "sleep to free memory, and loads again when you switch to it. " +
+            "Pinned tabs and Creativium pages stay awake.",
+        enabled: true
+    },
+    {
         id: "creativium-clock-seconds",
         category: "appearance",
         name: "Show seconds in the clock",
@@ -3855,8 +3905,10 @@ function createTab(
         url: "",
         title: incognito ? "New Incognito Tab" : "New Tab",
         isIncognito: incognito,
-        lastActivated: 0,
+        lastActivated: Date.now(),
         pinned: false,
+        group: null,
+        sleeping: false,
         zoom: 1,
         navigation: [],
         index: -1,
@@ -3872,6 +3924,18 @@ function createTab(
 
     tabs.push(tab);
     createFrame(tab);
+    if (options.sleeping) {
+        tab.url = url;
+        tab.title = fallbackTitle(url);
+        tab.navigation = [url];
+        tab.index = 0;
+        tab.sleeping = true;
+        renderTabs();
+        updateTabCount();
+        return tab;
+    }
+    activeId = tab.id;
+    navigate(url, true, tab);
 
     activeId = tab.id;
 
@@ -3912,7 +3976,18 @@ function renderTabs() {
 
     menu.innerHTML = "";
 
+    /* Colour groups: a chip in front of the first tab of each group; a
+       collapsed group keeps only its chip. */
+    let previousGroup = null;
     displayedTabs().forEach(tab => {
+        if (tab.group && tab.group !== previousGroup) {
+            previousGroup = tab.group;
+            const members = displayedTabs().filter(item => item.group === tab.group);
+            menu.appendChild(groupChip(tab.group, members.length, collapsedGroups.includes(tab.group)));
+        } else if (!tab.group) {
+            previousGroup = null;
+        }
+        if (tab.group && collapsedGroups.includes(tab.group)) return;
         const button = document.createElement("button");
 
         button.type = "button";
@@ -3936,6 +4011,15 @@ function renderTabs() {
             button.title += "\nShown side by side with the active tab";
         }
         if (tab.pinned) button.classList.add("pinned");
+        if (tab.group) {
+            button.classList.add("grouped");
+            button.style.setProperty("--group-color", GROUP_COLORS[tab.group]);
+            button.title += "\n" + GROUP_NAMES[tab.group] + " group";
+        }
+        if (tab.sleeping) {
+            button.classList.add("sleeping");
+            button.title += "\nSleeping: it loads when you switch to it";
+        }
 
         const icon = document.createElement("img");
 
@@ -4125,6 +4209,7 @@ function activateTab() {
     /* Remembered for the most-recently-used tab order. */
 
     tab.lastActivated = Date.now();
+    if (tab.sleeping) wakeTab(tab);
     updateReaderButton();
     if (find.open && find.tabId !== tab.id) {
         find.tabId = tab.id;
@@ -4388,6 +4473,21 @@ function showTabMenu(tab, x, y) {
         {
             label: tab.pinned ? "Unpin tab" : "Pin tab",
             action: () => togglePin(tab.id)
+        },
+        {
+            label: tab.group ? "Remove from group" : "Add tab to group\u2026",
+            action: () => tab.group ? removeTabFromGroup(tab.id) : showGroupPicker(tab)
+        },
+        tab.group ? {label: "Ungroup the whole group", action: () => ungroupTabs(tab.group)} : null,
+        {
+            label: tab.sleeping ? "Wake up tab" : "Put tab to sleep",
+            disabled: !tab.sleeping && tab.id === activeId,
+            action: () => tab.sleeping ? wakeTab(tab) : sleepTab(tab.id)
+        },
+        {
+            label: "Put the other tabs to sleep",
+            disabled: tabs.filter(item => item.id !== tab.id && !item.sleeping && !isInternalURL(item.url)).length === 0,
+            action: () => sleepOtherTabs(tab.id)
         },
         {
             label: "Reopen closed tab",
@@ -5775,6 +5875,145 @@ async function toggleFullscreen() {
 document.addEventListener("fullscreenchange", () => {
     if (!document.fullscreenElement) setStatus("Full screen off.");
 });
+
+/* ---------- TAB GROUPS ---------- */
+/* A group is a colour. Tabs of one group sit together and get the colour
+   on their top edge; the chip in front of them shows how many there are
+   and folds the group up. */
+const GROUP_COLORS = {
+    blue: "#1a73e8", red: "#d93025", yellow: "#e3a600", green: "#188038",
+    orange: "#e8710a", purple: "#9334e6", cyan: "#12b5cb", grey: "#5f6368"
+};
+const GROUP_NAMES = {
+    blue: "Blue", red: "Red", yellow: "Yellow", green: "Green",
+    orange: "Orange", purple: "Purple", cyan: "Cyan", grey: "Grey"
+};
+let collapsedGroups = [];
+
+function groupChip(color, count, collapsed) {
+    const chip = document.createElement("span");
+    chip.className = "tab-group" + (collapsed ? " collapsed" : "");
+    chip.style.setProperty("--group-color", GROUP_COLORS[color]);
+    chip.setAttribute("role", "button");
+    chip.tabIndex = 0;
+    chip.title = GROUP_NAMES[color] + " group, " + count + (count === 1 ? " tab" : " tabs")
+        + (collapsed ? ". Click to show its tabs." : ". Click to fold the group up.");
+    const dot = document.createElement("span");
+    dot.className = "tab-group-dot";
+    const number = document.createElement("span");
+    number.className = "tab-group-count";
+    number.textContent = collapsed ? String(count) : GROUP_NAMES[color];
+    chip.append(dot, number);
+    chip.onclick = () => toggleGroup(color);
+    chip.onkeydown = event => {
+        if (event.key === "Enter" || event.key === " ") {
+            event.preventDefault();
+            toggleGroup(color);
+        }
+    };
+    return chip;
+}
+
+function addTabToGroup(id, color) {
+    const tab = tabs.find(item => item.id === id);
+    if (!tab || !GROUP_COLORS[color]) return;
+    tab.group = color;
+    collapsedGroups = collapsedGroups.filter(item => item !== color);
+    renderTabs();
+    setStatus("Added to the " + GROUP_NAMES[color].toLowerCase() + " group: " + tab.title);
+}
+
+function removeTabFromGroup(id) {
+    const tab = tabs.find(item => item.id === id);
+    if (!tab) return;
+    tab.group = null;
+    renderTabs();
+}
+
+function ungroupTabs(color) {
+    tabs.forEach(tab => {
+        if (tab.group === color) tab.group = null;
+    });
+    renderTabs();
+}
+
+function toggleGroup(color) {
+    if (collapsedGroups.includes(color)) {
+        collapsedGroups = collapsedGroups.filter(item => item !== color);
+    } else {
+        collapsedGroups.push(color);
+    }
+    renderTabs();
+}
+
+function showGroupPicker(tab) {
+    const buttons = Object.keys(GROUP_COLORS).map(color => `
+        <button type="button" class="group-choice" data-group-color="${color}" style="--group-color:${GROUP_COLORS[color]}">
+            <span class="tab-group-dot"></span>${GROUP_NAMES[color]}
+        </button>`).join("");
+    showModal("Add tab to group", `
+        <div class="group-picker">
+            <p class="muted">Tabs in a group sit together and share a colour. Each colour is one group.</p>
+            <div class="group-choices">${buttons}</div>
+            <div class="panel-actions">
+                <button type="button" id="group-cancel">Cancel</button>
+            </div>
+        </div>`);
+    $("modal-content").querySelectorAll("[data-group-color]").forEach(button => {
+        button.onclick = () => {
+            addTabToGroup(tab.id, button.getAttribute("data-group-color"));
+            closeModal();
+        };
+    });
+    $("group-cancel").onclick = closeModal;
+}
+
+/* ---------- SLEEPING TABS ---------- */
+/* A sleeping tab keeps its address and place but shows nothing and holds
+   no page in memory; switching to it loads the page again. */
+function sleepTab(id, quiet) {
+    const tab = tabs.find(item => item.id === id);
+    if (!tab || tab.sleeping) return;
+    tab.sleeping = true;
+    tab.readable = false;
+    tab.readerOf = null;
+    tab.scramjetFrame = null;
+    if (find.open && find.tabId === tab.id) closeFindBar();
+    tab.frame.removeAttribute("src");
+    tab.frame.srcdoc = "";
+    renderTabs();
+    if (!quiet) setStatus("Put to sleep: " + tab.title);
+}
+
+function wakeTab(tab) {
+    if (!tab || !tab.sleeping) return;
+    tab.sleeping = false;
+    navigate(tab.url, true, tab);
+}
+
+function sleepOtherTabs(exceptId) {
+    let count = 0;
+    tabs.slice().forEach(tab => {
+        if (tab.id !== exceptId && !tab.sleeping && !isInternalURL(tab.url)) {
+            sleepTab(tab.id, true);
+            count++;
+        }
+    });
+    setStatus(count ? "Put to sleep: " + count + (count === 1 ? " tab." : " tabs.") : "No other tab can be put to sleep.");
+}
+
+/* Background tabs go to sleep after half an hour, when the experiment is on. */
+const SLEEP_AFTER = 30 * 60 * 1000;
+setInterval(() => {
+    if (!flagEnabled("creativium-sleep-background")) return;
+    const now = Date.now();
+    tabs.forEach(tab => {
+        if (tab.id !== activeId && tab.id !== splitTabId && !tab.sleeping && !tab.pinned
+            && !isInternalURL(tab.url) && now - (tab.lastActivated || now) > SLEEP_AFTER) {
+            sleepTab(tab.id, true);
+        }
+    });
+}, 60 * 1000);
 
 /* ---------- THE PAGE INSIDE A TAB ---------- */
 /* A site loaded through the proxy, and Creativium's own pages, are documents
@@ -12768,7 +13007,9 @@ function saveSession() {
                     id: tab.id,
                     url: tab.url,
                     incognito: tab.isIncognito,
-                    pinned: tab.pinned === true
+                    pinned: tab.pinned === true,
+                    group: tab.group || null,
+                    sleeping: tab.sleeping === true
                 }))
         }));
     } catch {
@@ -12816,9 +13057,13 @@ function openInitialTabs() {
     session.tabs.forEach(item => {
         if (!item || typeof item.url !== "string") return;
 
-        const tab = createTab(item.url, {incognito: item.incognito === true});
+        const tab = createTab(item.url, {
+            incognito: item.incognito === true,
+            sleeping: item.sleeping === true && item.id !== session.active
+        });
 
         if (item.pinned === true) tab.pinned = true;
+        if (item.group && GROUP_COLORS[item.group]) tab.group = item.group;
 
         if (item.id === session.active) focus = tab;
     });
