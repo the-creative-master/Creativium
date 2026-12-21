@@ -4370,6 +4370,23 @@ function migrateLegacyStorage() {
     return moved;
 }
 migrateLegacyStorage();
+
+/* ---------- ACCOUNTS ---------- */
+/* Accounts are optional. When this copy has an account server (config.json,
+   run by backend.js), the experiments and the looks ask for one, and an
+   account keeps the data below on that server so it follows the user. */
+let account = null;
+let accountToken = null;
+let lastSyncAt = 0;
+try {
+    accountToken = localStorage.getItem("creativium_account_token");
+} catch (error) {
+    // Storage may be unavailable.
+}
+const ACCOUNT_SERVER = { url: "", configured: false };
+const SYNC_KEYS = ["creativium_settings", "creativium_flags", "creativium_theme", "creativium_bookmarks",
+    "creativium_history", "creativium_notes", "creativium_todo", "creativium_dark_sites"];
+
 let historyData = load("creativium_history", []);
 let bookmarks = load("creativium_bookmarks", []);
 let downloads = load("creativium_downloads", []);
@@ -4571,6 +4588,8 @@ function save(key, value) {
         localStorage.setItem(key, JSON.stringify(value));
 
         if (key === "creativium_history") updateAddressSuggestions();
+
+        if (account && SYNC_KEYS.indexOf(key) !== -1) scheduleSync();
 
         return true;
     } catch {
@@ -7286,6 +7305,7 @@ function showSettings() {
             <button type="button" role="tab" data-settings-tab="tabs" aria-selected="false">Tabs</button>
             <button type="button" role="tab" data-settings-tab="experiments" aria-selected="false">Experiments</button>
             <button type="button" role="tab" data-settings-tab="appearance" aria-selected="false">Appearance</button>
+            <button type="button" role="tab" data-settings-tab="account" aria-selected="false">Account</button>
             <button type="button" role="tab" data-settings-tab="data" aria-selected="false">Data</button>
             <button type="button" id="settings-search-toggle" class="settings-search-toggle" aria-label="Search settings" title="Search settings">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.3"></circle><path d="m15.5 15.5 5 5"></path></svg>
@@ -7372,11 +7392,33 @@ function showSettings() {
                 drawn with ${currentTheme().css} as ${currentTheme().name}.
             </p>
 
+            <p class="settings-help" id="theme-gate" hidden>
+                The looks ask for an account on this copy.
+                <button type="button" id="theme-gate-signin">Sign in</button>
+            </p>
+
             <div class="panel-actions">
                 <button type="button" id="settings-themes">Open creativium://themes</button>
             </div>
 
             <p>Version: ${BROWSER_VERSION}</p>
+         </section>
+
+         <section class="settings-section" data-settings-panel="account" role="tabpanel" hidden>
+            <h4>Account</h4>
+
+            <p class="settings-help" id="settings-account-state"></p>
+
+            <div class="panel-actions">
+                <button type="button" id="settings-account">Open creativium://account</button>
+            </div>
+
+            <p class="settings-help">
+                Without an account Creativium works as ever; only the experiments
+                and the looks ask for one. With an account, bookmarks, history,
+                settings, notes and to-dos are kept on your account server and
+                follow you to every device you sign in on.
+            </p>
          </section>
 
          <section class="settings-section" data-settings-panel="data" role="tabpanel" hidden>
@@ -7498,6 +7540,21 @@ function showSettings() {
     };
 
     $("theme-setting").value = currentTheme().id;
+    $("theme-setting").disabled = accountRequired();
+    $("theme-gate").hidden = !accountRequired();
+    $("theme-gate-signin").onclick = () => {
+        closePanel();
+        openCreativiumPage("creativium://account");
+    };
+    $("settings-account-state").textContent = account
+        ? "Signed in as " + account.name + "."
+        : ACCOUNT_SERVER.configured
+            ? "Not signed in. The experiments and the looks ask for an account."
+            : "No account server is set for this copy, so nothing asks for an account.";
+    $("settings-account").onclick = () => {
+        closePanel();
+        openCreativiumPage("creativium://account");
+    };
 
     $("theme-setting").onchange = event => {
         const theme = applyTheme(event.target.value);
@@ -8441,6 +8498,415 @@ $("find-case").onclick = () => {
 $("find-close").onclick = closeFindBar;
 $("reader-button").onclick = openReaderView;
 
+/* ---------- ACCOUNTS: the server, signing in and out, keeping in sync ---------- */
+async function loadAccountConfig() {
+    try {
+        const response = await fetch("config.json", { cache: "no-store" });
+        if (!response.ok) throw new Error("no config");
+        const config = await response.json();
+        ACCOUNT_SERVER.url = String(config.accounts || "").trim().replace(/\/+$/, "");
+    } catch (error) {
+        ACCOUNT_SERVER.url = "";
+    }
+    ACCOUNT_SERVER.configured = /^https?:\/\//i.test(ACCOUNT_SERVER.url);
+    if (accountToken) await refreshAccount();
+    refreshAccountUI();
+}
+
+async function accountFetch(path, options = {}) {
+    const headers = Object.assign({ "Content-Type": "application/json" }, options.headers || {});
+    if (accountToken) headers.Authorization = "Bearer " + accountToken;
+    const response = await fetch(ACCOUNT_SERVER.url + path, Object.assign({}, options, { headers }));
+    const body = await response.json().catch(() => ({}));
+    if (!response.ok) {
+        throw Object.assign(new Error(body.message || "The account server did not accept that."), {
+            code: body.error,
+            status: response.status
+        });
+    }
+    return body;
+}
+
+function accountRequired() {
+    return ACCOUNT_SERVER.configured && !account;
+}
+
+async function refreshAccount() {
+    try {
+        const me = await accountFetch("/api/me");
+        account = me.user;
+        return account;
+    } catch (error) {
+        if (error.status === 401) {
+            account = null;
+            accountToken = null;
+            try {
+                localStorage.removeItem("creativium_account_token");
+            } catch (error) {}
+        }
+        return null;
+    }
+}
+
+function rememberToken(token) {
+    accountToken = token;
+    lastSyncAt = 0;
+    try {
+        localStorage.setItem("creativium_account_token", token);
+    } catch (error) {}
+}
+
+async function signIn(name, password) {
+    const result = await accountFetch("/api/login", { method: "POST", body: JSON.stringify({ name, password }) });
+    rememberToken(result.token);
+    account = result.user;
+    await afterSignIn();
+    return account;
+}
+
+async function signUp(name, password) {
+    const result = await accountFetch("/api/signup", { method: "POST", body: JSON.stringify({ name, password }) });
+    rememberToken(result.token);
+    account = result.user;
+    await afterSignIn();
+    return account;
+}
+
+async function signOut() {
+    try {
+        await accountFetch("/api/logout", { method: "POST" });
+    } catch (error) {}
+    account = null;
+    accountToken = null;
+    try {
+        localStorage.removeItem("creativium_account_token");
+    } catch (error) {}
+    setStatus("Signed out. What is saved on this device stays.");
+    refreshAccountUI();
+    return true;
+}
+
+/* Signing in: what the account has is merged with what this device has,
+   then everything starts again with the result. */
+async function afterSignIn() {
+    setStatus("Signed in as " + account.name + ".");
+    refreshAccountUI();
+    let applied = false;
+    try {
+        const state = await accountFetch("/api/state");
+        if (state.data && typeof state.data === "object") {
+            const lastSync = Number(localStorage.getItem("creativium_last_sync") || 0);
+            const remoteIsNewer = (state.updatedAt || 0) > lastSync;
+            SYNC_KEYS.forEach(key => {
+                if (!(key in state.data)) return;
+                const remote = state.data[key];
+                const raw = localStorage.getItem(key);
+                const local = raw === null ? null : JSON.parse(raw);
+                let merged = remote;
+                if (Array.isArray(remote)) {
+                    /* Lists are joined: bookmarks, history, to-dos, sites. */
+                    const seen = new Set();
+                    merged = [];
+                    [remote, local || []].forEach(list => list.forEach(item => {
+                        const identity = key === "creativium_history" ? item.url + "|" + item.title
+                            : key === "creativium_todo" ? item.text
+                            : typeof item === "string" ? item : item.url + "|" + item.title;
+                        if (!seen.has(identity)) {
+                            seen.add(identity);
+                            merged.push(item);
+                        }
+                    }));
+                    if (key === "creativium_history") {
+                        merged.sort((x, y) => (y.at || 0) - (x.at || 0));
+                        merged = merged.slice(0, 1000);
+                    }
+                } else if (!remoteIsNewer && local !== null) {
+                    merged = local;
+                }
+                localStorage.setItem(key, JSON.stringify(merged));
+            });
+            applied = true;
+        }
+    } catch (error) {
+        setStatus("Signed in as " + account.name + ", but the saved data could not be fetched.");
+    }
+    if (applied) {
+        location.reload();
+        return;
+    }
+    scheduleSync();
+}
+
+let syncTimer = null;
+
+function scheduleSync() {
+    if (!account || !ACCOUNT_SERVER.configured) return;
+    clearTimeout(syncTimer);
+    syncTimer = setTimeout(pushSync, 1500);
+}
+
+async function pushSync() {
+    if (!account) return;
+    const data = {};
+    SYNC_KEYS.forEach(key => {
+        const raw = localStorage.getItem(key);
+        if (raw === null) return;
+        try {
+            data[key] = JSON.parse(raw);
+        } catch (error) {}
+    });
+    try {
+        await accountFetch("/api/state", { method: "PUT", body: JSON.stringify({ updatedAt: Date.now(), data }) });
+        lastSyncAt = Date.now();
+        localStorage.setItem("creativium_last_sync", String(lastSyncAt));
+    } catch (error) {
+        setStatus("Could not save to the account: " + error.message);
+    }
+}
+
+function refreshAccountUI() {
+    tabs.forEach(tab => {
+        if (tab.url === "creativium://account") renderDocument(tab, accountPageHTML({ next: tab.accountNext || null }));
+        else if (tab.url === "creativium://setup") renderDocument(tab, setupPageHTML(tab.setupStep || 0));
+    });
+}
+
+/* ---------- THE ACCOUNT PAGE (creativium://account) ---------- */
+const ACCOUNT_PAGE_CSS = `
+    main { max-width: 640px; }
+    .account-form { margin: 18px 0; padding: 16px 18px; border: 1px solid #d9dce1; border-radius: 6px; background: #fff; }
+    .account-form h2 { margin: 0 0 10px; font-size: 17px; }
+    .account-form label { display: block; margin: 10px 0; font-size: 13px; }
+    .account-form input { display: block; width: 100%; box-sizing: border-box; margin-top: 4px; padding: 7px 9px; font: inherit; border: 1px solid #bfc4ca; border-radius: 4px; }
+    .account-form button, .panel-actions button { font: inherit; padding: 7px 14px; border: 1px solid #bfc4ca; border-radius: 4px; background: #f5f6f7; cursor: pointer; }
+    .account-form button:hover, .panel-actions button:hover { background: #e9ebee; }
+    p.error { color: #b3261e; }
+    p.notice { color: #1e7d34; }
+    p.muted { color: #666; font-size: 13px; }
+`;
+
+function accountPageScript() {
+    return `
+    (function () {
+        function send(message) {
+            parent.postMessage(Object.assign({ creativium: true, token: ${JSON.stringify(PAGE_TOKEN)} }, message), "*");
+        }
+        function wire(id, type, extra) {
+            var form = document.getElementById(id);
+            if (!form) return;
+            form.addEventListener("submit", function (event) {
+                event.preventDefault();
+                var name = form.querySelector('[name="name"]');
+                var password = form.querySelector('[name="password"]');
+                send(Object.assign({ type: type, name: name.value, password: password.value, next: window.NEXT || null }, extra || {}));
+            });
+        }
+        wire("account-sign-in", "account-login");
+        wire("account-sign-up", "account-signup");
+        var out = document.getElementById("account-sign-out");
+        if (out) out.addEventListener("click", function () { send({ type: "account-logout" }); });
+        var cont = document.getElementById("account-continue");
+        if (cont) cont.addEventListener("click", function () { send({ type: "navigate", url: "creativium://" + window.NEXT }); });
+        document.addEventListener("click", function (event) {
+            var link = event.target.closest("a[data-creativium]");
+            if (!link) return;
+            event.preventDefault();
+            send({ type: "navigate", url: link.getAttribute("href") });
+        });
+    })();`;
+}
+
+function accountFormsHTML(fromSetup) {
+    return `
+    <form id="account-sign-in" class="account-form">
+        <h2>Sign in</h2>
+        <label>Name <input name="name" autocomplete="username" maxlength="32" required></label>
+        <label>Password <input name="password" type="password" autocomplete="current-password" required></label>
+        <button type="submit">Sign in</button>
+    </form>
+    <form id="account-sign-up" class="account-form">
+        <h2>Create an account</h2>
+        <p class="muted">A name of 3 to 32 letters, digits, dots, underscores or hyphens, and a password of at least 8 characters. There is no limit on the number of accounts.</p>
+        <label>Name <input name="name" autocomplete="username" maxlength="32" required></label>
+        <label>Password <input name="password" type="password" autocomplete="new-password" minlength="8" required></label>
+        <button type="submit">Create account</button>
+    </form>`;
+}
+
+function accountPageHTML(options = {}) {
+    const next = options.next || null;
+    const error = options.error || "";
+    const notice = options.notice || "";
+    const title = account ? "Account" : next === "flags" ? "The experiments ask for an account"
+        : next === "themes" ? "The looks ask for an account" : "Sign in";
+    let body;
+    if (account) {
+        body = `
+    <h1>Account</h1>
+    <p class="intro">Signed in as <strong>${esc(account.name)}</strong>.</p>
+    <p class="intro">With an account, Creativium keeps your bookmarks, history, settings, notes, to-dos, the look, the experiments and the sites asked to be dark on your account server, so they follow you to every device you sign in on. A change is sent a moment after you make it.</p>
+    ${notice ? `<p class="notice">${esc(notice)}</p>` : ""}
+    <div class="panel-actions">
+        <button type="button" id="account-sign-out">Sign out</button>
+        ${next ? `<button type="button" id="account-continue">Continue to ${next === "flags" ? "the experiments" : "the looks"}</button>` : ""}
+    </div>
+    <p class="muted">Signing out keeps what is saved on this device.</p>`;
+    } else {
+        body = `
+    <h1>${title}</h1>
+    <p class="intro">Creativium works without an account. ${next ? "Changing the experiments and the looks is for accounts. " : ""}An account also keeps your bookmarks, history, settings, notes and to-dos on your own account server, so they follow you to every device.</p>
+    ${error ? `<p class="error" id="account-error">${esc(error)}</p>` : ""}
+    ${notice ? `<p class="notice">${esc(notice)}</p>` : ""}
+    ${ACCOUNT_SERVER.configured ? accountFormsHTML(false)
+        : `<p class="notice">This copy of Creativium has no account server configured (config.json), so nothing asks for an account and everything is open.</p>`}
+    ${next ? `<p class="muted"><a href="creativium://newtab" data-creativium>Not now</a></p>` : ""}`;
+    }
+    return internalPageDocument({
+        title,
+        css: TOOL_PAGE_CSS + ACCOUNT_PAGE_CSS,
+        body: `<main>${body}
+</main>`,
+        consts: `var NEXT = ${JSON.stringify(next)};`,
+        script: accountPageScript()
+    });
+}
+
+/* ---------- THE SETUP PAGE (creativium://setup), shown on the first start ---------- */
+const SETUP_STEPS = ["Welcome", "Look", "Search engine", "Account", "Done"];
+
+const SETUP_PAGE_CSS = `
+    main { max-width: 720px; }
+    .look-grid, .engine-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; list-style: none; padding: 0; margin: 16px 0; }
+    .look-card, .engine-card { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; width: 100%; padding: 10px; font: inherit; text-align: left; border: 2px solid #d9dce1; border-radius: 6px; background: #fff; cursor: pointer; }
+    .look-card.in-use, .engine-card.in-use { border-color: #1a73e8; }
+    .look-swatch { display: block; width: 100%; padding: 14px 10px; border-radius: 3px; font-size: 13px; font-weight: 600; }
+    .setup-nav { display: flex; align-items: center; gap: 14px; margin-top: 28px; padding-top: 14px; border-top: 1px solid #e3e5e8; }
+    .setup-nav .steps { display: flex; gap: 10px; flex: 1; justify-content: center; font-size: 12px; color: #777; flex-wrap: wrap; }
+    .setup-nav .steps .now { color: #1a73e8; font-weight: 600; }
+    .setup-nav .steps .done { color: #1e7d34; }
+    .setup-nav button { font: inherit; padding: 7px 16px; border: 1px solid #bfc4ca; border-radius: 4px; background: #f5f6f7; cursor: pointer; }
+    .setup-nav button:disabled { opacity: 0.5; cursor: default; }
+    ${ACCOUNT_PAGE_CSS}
+`;
+
+function setupPageScript(step) {
+    return `
+    (function () {
+        var STEP = ${JSON.stringify(step)};
+        function send(message) {
+            parent.postMessage(Object.assign({ creativium: true, token: ${JSON.stringify(PAGE_TOKEN)} }, message), "*");
+        }
+        document.addEventListener("click", function (event) {
+            var look = event.target.closest("[data-look]");
+            if (look) {
+                document.querySelectorAll("[data-look]").forEach(function (card) { card.classList.remove("in-use"); });
+                look.classList.add("in-use");
+                send({ type: "setup-look", id: look.getAttribute("data-look") });
+                return;
+            }
+            var engine = event.target.closest("[data-engine]");
+            if (engine) {
+                document.querySelectorAll("[data-engine]").forEach(function (card) { card.classList.remove("in-use"); });
+                engine.classList.add("in-use");
+                send({ type: "setup-engine", id: engine.getAttribute("data-engine") });
+                return;
+            }
+            if (event.target.closest("#setup-next")) send({ type: "setup-step", step: STEP + 1 });
+            if (event.target.closest("#setup-back")) send({ type: "setup-step", step: STEP - 1 });
+            if (event.target.closest("#setup-done")) send({ type: "setup-done" });
+        });
+        ["account-sign-in", "account-sign-up"].forEach(function (id) {
+            var form = document.getElementById(id);
+            if (!form) return;
+            form.addEventListener("submit", function (event) {
+                event.preventDefault();
+                send({
+                    type: id === "account-sign-in" ? "account-login" : "account-signup",
+                    name: form.querySelector('[name="name"]').value,
+                    password: form.querySelector('[name="password"]').value,
+                    fromSetup: true
+                });
+            });
+        });
+        var out = document.getElementById("account-sign-out");
+        if (out) out.addEventListener("click", function () { send({ type: "account-logout" }); });
+        document.addEventListener("click", function (event) {
+            var link = event.target.closest("a[data-creativium]");
+            if (!link) return;
+            event.preventDefault();
+            send({ type: "navigate", url: link.getAttribute("href") });
+        });
+    })();`;
+}
+
+function setupPageHTML(step, error) {
+    step = Math.max(0, Math.min(SETUP_STEPS.length - 1, Number(step) || 0));
+    const current = currentTheme();
+    let body = "";
+    if (step === 0) {
+        body = `
+    <h1>Welcome to Creativium</h1>
+    <p class="intro">A browser that runs inside a web page. Two quick choices and you are browsing; everything can be changed later.</p>
+    <p class="muted">Creativium used to be called Clayium. If you used it before, your bookmarks, history, settings and look are already here.</p>`;
+    } else if (step === 1) {
+        const cards = THEMES.map(theme => `
+        <li><button type="button" class="look-card${theme.id === current.id ? " in-use" : ""}" data-look="${theme.id}">
+            <span class="look-swatch" style="background:${esc(theme.title)};color:${esc(theme.text)}">${esc(theme.name)}</span>
+            <small>${theme.id === current.id ? "In use" : "Use this look"}</small>
+        </button></li>`).join("");
+        body = `
+    <h1>Choose the look</h1>
+    <p class="intro">Windows 11 is the look Creativium starts with. A click on a look shows it at once.</p>
+    <ul class="look-grid">${cards}
+    </ul>`;
+    } else if (step === 2) {
+        const cards = ENGINES.map(engine => `
+        <li><button type="button" class="engine-card${engine.id === currentEngine().id ? " in-use" : ""}" data-engine="${engine.id}">
+            <span class="look-swatch" style="background:#eef2f7;color:#1f2a37">${esc(engine.name)}</span>
+            <small>${esc(engine.home)}</small>
+            <small>${engine.id === currentEngine().id ? "In use" : "Use this engine"}</small>
+        </button></li>`).join("");
+        body = `
+    <h1>Choose the search engine</h1>
+    <p class="intro">Searches from the address bar and the New Tab page go through this engine; its page is the homepage.</p>
+    <ul class="engine-grid">${cards}
+    </ul>`;
+    } else if (step === 3) {
+        body = account
+            ? `
+    <h1>Account</h1>
+    <p class="intro">Signed in as <strong>${esc(account.name)}</strong>. Your bookmarks, history, settings, notes and to-dos are kept on your account server.</p>
+    <div class="panel-actions"><button type="button" id="account-sign-out">Sign out</button></div>`
+            : `
+    <h1>Account, or not</h1>
+    <p class="intro">Creativium works without an account. With one, the experiments and the looks open, and your bookmarks, history, settings, notes and to-dos follow you between devices.</p>
+    ${error ? `<p class="error">${esc(error)}</p>` : ""}
+    ${ACCOUNT_SERVER.configured ? accountFormsHTML(true)
+                : `<p class="notice">This copy of Creativium has no account server configured, so nothing asks for an account and everything is open.</p>`}
+    <p class="muted">You can also just go on: Next.</p>`;
+    } else {
+        body = `
+    <h1>Ready</h1>
+    <p class="intro">That is everything. The look is <strong>${esc(current.name)}</strong> and searches go through <strong>${esc(currentEngine().name)}</strong>${account ? "; you are signed in as <strong>" + esc(account.name) + "</strong>" : ""}. All of it can be changed later in Settings, and <a href="creativium://docs" data-creativium>Creativium Docs</a> explains the rest.</p>`;
+    }
+    const nav = `
+    <div class="setup-nav">
+        <button type="button" id="setup-back"${step === 0 ? " disabled" : ""}>Back</button>
+        <span class="steps">${SETUP_STEPS.map((name, index) => `<span class="${index === step ? "now" : index < step ? "done" : ""}">${index + 1}. ${name}</span>`).join("")}</span>
+        ${step < SETUP_STEPS.length - 1
+            ? `<button type="button" id="setup-next">Next</button>`
+            : `<button type="button" id="setup-done">Start browsing</button>`}
+    </div>`;
+    return internalPageDocument({
+        title: "Set up Creativium",
+        css: TOOL_PAGE_CSS + SETUP_PAGE_CSS,
+        body: `<main>${body}
+${nav}
+</main>`,
+        script: setupPageScript(step)
+    });
+}
+
 /* CLEAR BROWSING DATA (Ctrl+Shift+Delete, or the menu): each kind of
    what Creativium keeps can be cleared on its own. Settings take the look
    and the experiments with them; Creativium starts again after that. */
@@ -8751,6 +9217,7 @@ function showMainMenu() {
                 ${menuButton("menu-bookmarks", MENU_ICONS.bookmarks, "Bookmarks")}
                 ${menuButton("menu-history", MENU_ICONS.history, "History")}
                 ${menuButton("menu-settings", MENU_ICONS.settings, "Settings")}
+                ${menuButton("menu-account", MENU_ICONS.settings, account ? "Account: " + account.name : "Sign in")}
                 ${menuButton("menu-themes", MENU_ICONS.themes, "Themes")}
                 ${menuButton("menu-downloads", MENU_ICONS.downloads, "Downloads")}
                 ${menuButton("menu-clear-data", MENU_ICONS.history, "Clear Browsing Data")}
@@ -8841,6 +9308,10 @@ function showMainMenu() {
         showHistoryPanel();
     };
 
+    $("menu-account").onclick = () => {
+        closePanel();
+        openCreativiumPage("creativium://account");
+    };
     $("menu-settings").onclick = () => {
         closePanel();
         showSettings();
@@ -9482,6 +9953,8 @@ function renderDocument(tab, html) {
    drawn further down in openInternalPage. */
 
 const INTERNAL_PAGES = {
+    account: ["Account", () => accountPageHTML()],
+    setup: ["Set up Creativium", () => setupPageHTML(0)],
     bookmarks: ["Bookmarks", bookmarksPageHTML],
     history: ["History", historyPageHTML],
     notes: ["Notes", notesPageHTML],
@@ -9501,6 +9974,15 @@ function openInternalPage(tab, url) {
 
     tab.favicon = CREATIVIUM_ICON;
     tab.iconStatus = "Creativium";
+
+    /* The experiments and the looks ask for an account when this copy has
+       an account server; everything else works without one. */
+    if ((page === "flags" || page === "themes") && accountRequired()) {
+        tab.title = "Sign in";
+        tab.accountNext = page;
+        renderDocument(tab, accountPageHTML({ next: page }));
+        return;
+    }
 
     if (page === "flags") {
         tab.title = "Experiments";
@@ -9539,6 +10021,15 @@ function openInternalPage(tab, url) {
         tab.title = "Creativium URLs";
 
         renderDocument(tab, creativiumUrlsPageHTML());
+    } else if (page === "account") {
+        tab.title = account ? "Account" : "Sign in";
+
+        renderDocument(tab, accountPageHTML({ next: tab.accountNext || null }));
+    } else if (page === "setup") {
+        tab.title = "Set up Creativium";
+        tab.setupStep = Number(sessionStorage.getItem("creativium_setup_step")) || 0;
+
+        renderDocument(tab, setupPageHTML(tab.setupStep));
     } else if (tool) {
         tab.title = tool[0];
 
@@ -11752,6 +12243,8 @@ const CREATIVIUM_URLS = [
         ["Creativium Docs", "creativium://docs", "How everything works: tabs, shortcuts, pages, settings, experiments and your data"],
         ["What's new", "creativium://whats-new", "The changes of each version"],
         ["About", "creativium://about", "Version, settings and credits"],
+        ["Account", "creativium://account", "Sign in, create an account, sign out"],
+        ["Setup", "creativium://setup", "The first-start choices: look, search engine, account"],
         ["Creativium URLs", "creativium://creativium-urls", "This page"]
     ]],
     ["Fun", [
@@ -12516,6 +13009,7 @@ function docsPageHTML() {
         ["search", "Search and the homepage"],
         ["experiments", "Experiments"],
         ["data", "Your data"],
+        ["accounts", "Accounts"],
         ["trouble", "Troubleshooting"]
     ];
 
@@ -12668,6 +13162,8 @@ function docsPageHTML() {
                 <tr><td>Bookmarks</td><td><code>creativium_bookmarks</code></td></tr>
                 <tr><td>Browsing history</td><td><code>creativium_history</code></td></tr>
                 <tr><td>Websites asked to be dark</td><td><code>creativium_dark_sites</code></td></tr>
+                <tr><td>Account sign-in token (kept out of backups)</td><td><code>creativium_account_token</code></td></tr>
+                <tr><td>That the setup page was done</td><td><code>creativium_setup_done</code></td></tr>
                 <tr><td>List of exports</td><td><code>creativium_downloads</code></td></tr>
                 <tr><td>Notes</td><td><code>creativium_notes</code></td></tr>
                 <tr><td>To-do list</td><td><code>creativium_todo</code></td></tr>
@@ -12679,6 +13175,17 @@ function docsPageHTML() {
             <li><strong>Clear browsing data</strong> (the menu, or Ctrl+Shift+Delete) removes chosen kinds: history, the list of exports, bookmarks, notes, the to-do list, or the settings with the look and the experiments. For the history, a time range can be chosen: all time, the last hour, the last 24 hours or the last 7 days.</li>
             <li><strong>A backup</strong> (Settings &rarr; Data Management &rarr; Save a backup) is one file with all of it. Restore a backup reads that file back and starts Creativium again with it.</li>
             <li><strong>Import and export</strong> of bookmarks (JSON or a browser's HTML) and of history are in the same place.</li>
+        </ul>
+    </section>
+
+    <section id="accounts">
+        <h2>Accounts</h2>
+        <p>Creativium works without an account. When the copy you use has an account server (the person hosting it sets its address in <code>config.json</code>), the experiments and the looks ask you to sign in; everything else is open.</p>
+        <ul>
+            <li><strong>Create an account</strong> on ${page("creativium://account")} (or the menu): a name of 3 to 32 letters, digits, dots, underscores or hyphens, and a password of at least 8 characters. There is no limit on the number of accounts.</li>
+            <li><strong>What is kept.</strong> With an account, bookmarks, history, settings, the look, the experiments, notes, to-dos and the sites asked to be dark are kept on the account server and follow you to every device you sign in on. A change is sent a moment after it is made; on signing in, what the account has is merged with what the device has (bookmarks and history are joined, the rest takes the newer).</li>
+            <li><strong>The server is yours.</strong> <code>backend.js</code> in the repository is the whole account server: run it with Node.js 22 or newer (<code>node backend.js</code>), put its address in <code>config.json</code>, and nothing else is needed. Passwords are hashed with scrypt; a sign-in is a token that lasts 30 days.</li>
+            <li><strong>Set up again.</strong> ${page("creativium://setup")} shows the first-start choices (look, search engine, account) at any time.</li>
         </ul>
     </section>
 
@@ -13479,7 +13986,9 @@ const RELEASE_NOTES = [
             "Paste and go, paste and search: Ctrl+Shift+V, or the address bar's right-click menu.",
             "Clear browsing data can clear the history of the last hour, day or week only.",
             "When the connection drops, Creativium says so at the top of the page and offers to try again.",
-            "Copy link in the right-click menu of a tab."
+            "Copy link in the right-click menu of a tab.",
+            "Accounts, optional: with the self-hosted account server (backend.js, address in config.json), signing in unlocks the experiments and the looks, and keeps bookmarks, history, settings, notes and to-dos on the server so they follow you between devices. creativium://account signs in, creates an account and signs out; there is no limit on accounts.",
+            "Setup on the first start (creativium://setup): the look (Windows 11 to begin with), the search engine, and an account or not."
         ]
     },
     {
@@ -15025,6 +15534,57 @@ window.addEventListener("message", event => {
     const trusted = data.token === PAGE_TOKEN;
 
     switch (data.type) {
+        case "account-login":
+        case "account-signup": {
+            if (!trusted) return;
+            const name = String(data.name || "").trim();
+            const password = String(data.password || "");
+            const next = data.next === "flags" || data.next === "themes" ? data.next : null;
+            const signingIn = data.type === "account-login" ? signIn(name, password) : signUp(name, password);
+            signingIn.then(() => {
+                if (data.fromSetup) {
+                    tab.setupStep = 3;
+                    sessionStorage.setItem("creativium_setup_step", "3");
+                    renderDocument(tab, setupPageHTML(3));
+                } else if (next) {
+                    navigate("creativium://" + next, true, tab);
+                } else {
+                    renderDocument(tab, accountPageHTML({ notice: "Signed in as " + account.name + "." }));
+                }
+            }, error => {
+                if (data.fromSetup) renderDocument(tab, setupPageHTML(2, error.message));
+                else renderDocument(tab, accountPageHTML({ next, error: error.message }));
+            });
+            break;
+        }
+        case "account-logout":
+            if (!trusted) return;
+            signOut().then(() => {
+                if (tab.url === "creativium://account") renderDocument(tab, accountPageHTML({ notice: "Signed out." }));
+                else if (tab.url === "creativium://setup") renderDocument(tab, setupPageHTML(2));
+            });
+            break;
+        case "setup-step":
+            if (!trusted) return;
+            tab.setupStep = Math.max(0, Math.min(4, Number(data.step) || 0));
+            sessionStorage.setItem("creativium_setup_step", String(tab.setupStep));
+            renderDocument(tab, setupPageHTML(tab.setupStep));
+            break;
+        case "setup-look":
+            if (trusted) applyTheme(String(data.id || ""));
+            break;
+        case "setup-engine":
+            if (trusted) setEngine(String(data.id || ""));
+            break;
+        case "setup-done":
+            if (!trusted) return;
+            save("creativium_setup_done", true);
+            try {
+                sessionStorage.removeItem("creativium_setup_step");
+            } catch (error) {}
+            if (account) pushSync();
+            navigate(homepageURL(), true, tab);
+            break;
         case "title":
             if (typeof data.title === "string" && tab.usesSrcdoc) {
                 tab.title = data.title.trim() || fallbackTitle(tab.url);
@@ -15264,6 +15824,7 @@ function openInitialTabs() {
 
     if (!session || !session.tabs.length) {
         createTab(homepageURL());
+        openSetupIfNeeded();
         return;
     }
 
@@ -15285,6 +15846,7 @@ function openInitialTabs() {
 
     if (!tabs.length) {
         createTab(homepageURL());
+        openSetupIfNeeded();
         return;
     }
 
@@ -15292,6 +15854,7 @@ function openInitialTabs() {
 
     renderTabs();
     activateTab();
+    openSetupIfNeeded();
 }
 
 /* Creativium pages open in a tab of their own, but never twice. */
@@ -15308,6 +15871,13 @@ function openCreativiumPage(url) {
     }
 }
 
+/* The first start shows the setup page once; creativium://setup shows it
+   again whenever wanted. */
+function openSetupIfNeeded() {
+    if (load("creativium_setup_done", false)) return;
+    createTab("creativium://setup", { incognito: false });
+}
+
 /* INITIALIZE */
 
 /* Apply the saved appearance after the browser DOM exists. This also
@@ -15317,6 +15887,7 @@ applyTheme(currentTheme().id);
 applyFlagUI();
 renderBookmarks();
 openInitialTabs();
+loadAccountConfig();
 updateZoomUI();
 
 /* The tab strip scrolls with the wheel, and a double-click on its

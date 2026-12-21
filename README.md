@@ -34,7 +34,7 @@ Creativium inspires multiple products, including:
 - **Creativium URLs** - `creativium://creativium-urls` lists every page of Creativium itself (nothing but `creativium://` addresses), grouped and filterable, each one click away
 - **Tool pages** - `creativium://bookmarks` (search, open, remove), `creativium://history` (search, clear), `creativium://notes` (a page of notes saved as you type), `creativium://todo`, `creativium://calculator`, `creativium://password` (a random password made in the page), `creativium://shortcuts` and `creativium://whats-new`
 - **More creativium:// pages** - `creativium://about` (version, look, engine, homepage, user agent, what is stored), `creativium://themes`, `creativium://newtab`, `creativium://flags`, `creativium://wisp`, `creativium://pig` (the one game)
-- **Creativium flags** - Type `creativium://flags` in the address bar to turn browser experiments on or off (27 of them): startup, tabs, privacy and appearance. A choice applies at once; only the two read at startup (restoring tabs, reopening the tabs from last time) wait for a refresh, and their notice goes away once Creativium has been refreshed. Among them: **Vertical Tabs** (the tab strip in a column down the left of the window), a clock in the status bar (with seconds if wanted), hiding the zoom buttons, tabs below the page, opening address bar searches in a new tab, the cursor in the address bar of a new tab, the search-tabs button, opening the bookmarks bar in a new tab, and **capturing the keyboard in full screen** (Chrome and Edge): in full screen every shortcut works, even keys the browser otherwise keeps for itself such as Ctrl+T, Ctrl+W, Ctrl+Shift+T and Ctrl+L; press F11 or hold Esc to leave
+- **Creativium flags** - Type `creativium://flags` in the address bar to turn browser experiments on or off (28 of them): startup, tabs, privacy and appearance. A choice applies at once; only the two read at startup (restoring tabs, reopening the tabs from last time) wait for a refresh, and their notice goes away once Creativium has been refreshed. Among them: **Vertical Tabs** (the tab strip in a column down the left of the window), a clock in the status bar (with seconds if wanted), hiding the zoom buttons, tabs below the page, opening address bar searches in a new tab, the cursor in the address bar of a new tab, the search-tabs button, opening the bookmarks bar in a new tab, and **capturing the keyboard in full screen** (Chrome and Edge): in full screen every shortcut works, even keys the browser otherwise keeps for itself such as Ctrl+T, Ctrl+W, Ctrl+Shift+T and Ctrl+L; press F11 or hold Esc to leave
 - **Creativium Docs** - `creativium://docs` explains everything: getting started, tabs, every keyboard shortcut, every Creativium page, the looks, Settings, search, every experiment and your data, with tables made from the browser's own lists. It is in the menu, on `creativium://creativium-urls` and on the About page
 - **Search tabs, clear data, backup** - Ctrl+Shift+A (or the button in the tab strip) searches the open tabs by title or address; Clear Browsing Data (menu, or Ctrl+Shift+Delete) removes history, exports, bookmarks, notes, the to-do list or the settings each on its own; Settings → Data Management saves a backup of everything Creativium keeps and restores one. F11 is full screen and Alt+Enter opens the typed address in a new tab
 
@@ -50,7 +50,7 @@ Wisp is a protocol by [MercuryWorkshop](https://github.com/MercuryWorkshop). Enc
 
 ## Version
 
-Version: 160.0.1212.0003
+Version: 163.0.1214.0001
 
 
 ## HTTP/2 proxy backend
@@ -77,6 +77,53 @@ backend-to-destination requests.
 The browser's Wisp transport is separate from this fetcher. Creativium uses the
 bundled `wisp/epoxy-bundled.js` client for Wisp/TLS requests and retries one
 transient HTTP/2 stream/protocol failure with a fresh Wisp connection.
+
+## Accounts and sync (optional)
+
+Accounts are optional. Creativium works fully without one; the only things that
+ask for a sign-in are the experiments (`creativium://flags`) and the looks
+(`creativium://themes`, Settings → Appearance). Signed in, an account also
+keeps bookmarks, history, settings, notes, the to-do list and the list of sites
+to darken the same on every device: a change is pushed a moment after it is
+made, and signing in on another device merges its lists with the ones on the
+server and keeps the newer value for everything else.
+
+The first start opens `creativium://setup`, a short setup page (welcome, look,
+search engine, account, done) with Windows 11 preselected; it is offered again
+from the menu and the Creativium URLs page. The account page is
+`creativium://account`, also under Settings → Account.
+
+### Hosting the account server
+
+The backend is `backend.js` in this folder: one file, no packages, Node.js 22
+or newer (its built-in SQLite keeps the accounts; without it, a JSON file
+does). There is no limit on the number of accounts and no invite codes; the
+only throttling is on repeated failed sign-ins, so that guessing a password is
+slow. Passwords are hashed with scrypt; sessions last 30 days.
+
+```sh
+PORT=8787 DATA_DIR=/var/lib/creativium node backend.js
+```
+
+| Setting          | Meaning                                                       | Default        |
+| ---------------- | ------------------------------------------------------------- | -------------- |
+| `PORT`           | Port to listen on                                             | `8787`         |
+| `DATA_DIR`       | Where the database lives                                      | `./data`       |
+| `ORIGINS`        | Websites allowed to call the API, comma separated             | `*`            |
+| `STATE_MAX_BYTES`| Largest synced data per account                               | `4194304` (4 MB) |
+
+Serve it over HTTPS (the page is served over HTTPS, so a plain HTTP address
+would be blocked) and put its address in `config.json` next to `index.html`:
+
+```json
+{ "accounts": "https://accounts.example.com" }
+```
+
+The browser reads `config.json` when it starts; with `"accounts"` empty (the
+default) no account is ever asked for. The API is JSON with a token in the
+`Authorization` header (`Bearer <token>`): `POST /api/signup`, `POST
+/api/login`, `GET /api/me`, `POST /api/logout`, `GET /api/state` and `PUT
+/api/state`, plus `GET /api/health` for a monitoring check.
 
 ---
 
