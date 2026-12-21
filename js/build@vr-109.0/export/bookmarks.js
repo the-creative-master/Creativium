@@ -14,7 +14,7 @@ function showBookmarksPanel() {
     ).join("");
 
     openPanel(
-        "Clayium - Bookmarks",
+        "Creativium - Bookmarks",
         `<h3 class="panel-heading">Bookmarks</h3>
 
          <p class="panel-description">
@@ -42,7 +42,7 @@ function showBookmarksPanel() {
         () => $("bookmark-file").click();
 
     $("export-bookmarks").onclick =
-        () => exportJSON("clayium-bookmarks.json", bookmarks);
+        () => exportJSON("creativium-bookmarks.json", bookmarks);
 
     $("export-bookmarks-html").onclick =
         exportBookmarksHTML;
