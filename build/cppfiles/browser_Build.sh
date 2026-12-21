@@ -1,25 +1,25 @@
 #!/usr/bin/env bash
-# Build the Windows (WebView2) C++ Clayium Browser from macOS with Zig.
+# Build the Windows (WebView2) C++ Creativium Browser from macOS with Zig.
 #
 # Outputs 64-bit and 32-bit Windows executables plus their matching
-# WebView2Loader.dll into ~/Downloads/Build-Clayium/Windows by default.
+# WebView2Loader.dll into ~/Downloads/Build-Creativium/Windows by default.
 #
 # Overridable environment variables:
 #   ZIG               path to the Zig executable
 #   WEBVIEW2_DIR      directory containing include/ and x64/x86/ loaders
-#   OUTPUT_DIR        destination directory (default ~/Downloads/Build-Clayium/Windows)
+#   OUTPUT_DIR        destination directory (default ~/Downloads/Build-Creativium/Windows)
 #   CXXSTD            C++ standard for the compiler (default c++17)
 set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REPO_ROOT="$(cd "$SCRIPT_DIR/../.." && pwd)"
 
-SOURCE="$SCRIPT_DIR/ClayiumBrowserWindows.cpp"
+SOURCE="$SCRIPT_DIR/CreativiumBrowserWindows.cpp"
 RESOURCE_SOURCE="$SCRIPT_DIR/app.rc"
 ICON="$SCRIPT_DIR/../assets/16x16.ico"
 MINIGW_INCLUDE="$SCRIPT_DIR/minigw"
 
-OUTPUT_DIR="${OUTPUT_DIR:-$HOME/Downloads/Build-Clayium/Windows}"
+OUTPUT_DIR="${OUTPUT_DIR:-$HOME/Downloads/Build-Creativium/Windows}"
 CXXSTD="${CXXSTD:-c++17}"
 
 ZIG_BIN="${ZIG:-}"
@@ -50,7 +50,7 @@ done
 
 mkdir -p "$OUTPUT_DIR/x64" "$OUTPUT_DIR/x86"
 
-TMP_DIR="$(mktemp -d "${TMPDIR:-/tmp}/clayium-cpp-build.XXXXXX")"
+TMP_DIR="$(mktemp -d "${TMPDIR:-/tmp}/creativium-cpp-build.XXXXXX")"
 trap 'rm -rf "$TMP_DIR"' EXIT
 
 build_arch() {
@@ -90,8 +90,8 @@ build_arch() {
     echo "==> [$arch] built $output"
 }
 
-build_arch x64 x86_64-windows-gnu x86_64 "$WEBVIEW2_X64_DLL" ClayiumBrowserX64.exe
-build_arch x86 x86-windows-gnu x86 "$WEBVIEW2_X86_DLL" ClayiumBrowser32.exe
+build_arch x64 x86_64-windows-gnu x86_64 "$WEBVIEW2_X64_DLL" CreativiumBrowserX64.exe
+build_arch x86 x86-windows-gnu x86 "$WEBVIEW2_X86_DLL" CreativiumBrowser32.exe
 
 echo
 echo "Done. Output in $OUTPUT_DIR:"

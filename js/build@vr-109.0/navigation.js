@@ -55,7 +55,7 @@ function navigate(input, replace = false, selectedTab = null) {
 
         historyData = historyData.slice(0, 1000);
 
-        save("clayium_history", historyData);
+        save("creativium_history", historyData);
     }
 }
 

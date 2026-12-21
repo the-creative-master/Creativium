@@ -1,5 +1,5 @@
-## Bug in Clayium (Crash)
+## Bug in Creativium (Crash)
 
-Weird language bug crashes Clayium when typing it:
+Weird language bug crashes Creativium when typing it:
 
 Text: ∞, ₽, ⚼

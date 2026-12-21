@@ -66,7 +66,7 @@ function addBookmark(url, title, folder = "") {
 
     bookmarks = dedupeBookmarks(bookmarks);
 
-    save("clayium_bookmarks", bookmarks);
+    save("creativium_bookmarks", bookmarks);
 
     renderBookmarks();
     refreshBookmarkStar();
@@ -81,7 +81,7 @@ function removeBookmark(url) {
         item => bookmarkKey(item.url) !== key
     );
 
-    save("clayium_bookmarks", bookmarks);
+    save("creativium_bookmarks", bookmarks);
 
     renderBookmarks();
     refreshBookmarkStar();

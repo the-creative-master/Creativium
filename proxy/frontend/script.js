@@ -1,6 +1,6 @@
 /* Set ?api=https://your-backend.example to point at a separately hosted backend. */
 const configuredAPI = new URLSearchParams(location.search).get("api")
-    || window.CLAYIUM_PROXY_API
+    || window.CREATIVIUM_PROXY_API
     || location.origin;
 const API = String(configuredAPI).replace(/\/+$/, "");
 
@@ -197,13 +197,13 @@ function goHome() {
     address.value = "";
 
     status.textContent = "READY";
-    current.textContent = "Clayium HTTP/2 Proxy Home";
+    current.textContent = "Creativium HTTP/2 Proxy Home";
 
     const welcome = document.createElement("section");
     welcome.className = "welcome";
 
     const title = document.createElement("h1");
-    title.textContent = "Welcome to Clayium Proxy.";
+    title.textContent = "Welcome to Creativium Proxy.";
 
     const description = document.createElement("p");
     description.textContent = "Secure server-side website fetcher using required upstream HTTP/2.";

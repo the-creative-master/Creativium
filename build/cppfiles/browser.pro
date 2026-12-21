@@ -5,7 +5,7 @@ QT += core gui webenginewidgets
 
 greaterThan(QT_MAJOR_VERSION, 4): QT += widgets
 
-TARGET = ClayiumBrowser
+TARGET = CreativiumBrowser
 TEMPLATE = app
 
 # Source files

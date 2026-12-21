@@ -1,7 +1,7 @@
-/* Clayium modern themes: Windows 8, 10 and 11.
+/* Creativium modern themes: Windows 8, 10 and 11.
 
    Loaded instead of 7.css when <html data-theme> is "8", "10" or
-   "11". It draws the parts of a window that Clayium uses with the
+   "11". It draws the parts of a window that Creativium uses with the
    class names of 7.css, so the page itself does not change: .window,
    .title-bar, .title-bar-text, .title-bar-controls, .window-body,
    .status-bar, .status-bar-field, button, input and select.
@@ -373,7 +373,7 @@ button:focus-visible {
     outline-offset: -4px;
 }
 
-/* Clayium's toolbar buttons, the New Tab button, the bookmark star,
+/* Creativium's toolbar buttons, the New Tab button, the bookmark star,
    the zoom buttons and the like are flat icons, not push buttons,
    as in the browsers of the time. */
 

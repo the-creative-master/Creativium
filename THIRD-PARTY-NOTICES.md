@@ -2,7 +2,7 @@
 
 ## Selawik
 
-Clayium uses the Selawik typeface as a cross-platform fallback for Segoe UI on systems that do not include Segoe UI.
+Creativium uses the Selawik typeface as a cross-platform fallback for Segoe UI on systems that do not include Segoe UI.
 
 Copyright 2015 Microsoft Corporation. Selawik is licensed under the SIL Open Font License, Version 1.1. The font is an open-source replacement for Segoe UI. The full license is available at https://github.com/microsoft/Selawik/blob/master/LICENSE.txt.
 

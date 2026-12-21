@@ -5,10 +5,10 @@ a = Analysis(
     pathex=[],
     binaries=[],
     datas=[
-        ('clayium-devmode/DevloperMode.html', 'clayium-devmode'),
-        ('clayium-devmode/Gui.css', 'clayium-devmode'),
-        ('clayium-devmode/CookiesWorker_.JS', 'clayium-devmode'),
-        ('clayium-devmode/CachesWorker.js', 'clayium-devmode'),
+        ('creativium-devmode/DevloperMode.html', 'creativium-devmode'),
+        ('creativium-devmode/Gui.css', 'creativium-devmode'),
+        ('creativium-devmode/CookiesWorker_.JS', 'creativium-devmode'),
+        ('creativium-devmode/CachesWorker.js', 'creativium-devmode'),
     ],
     hiddenimports=[],
     hookspath=[],
@@ -26,7 +26,7 @@ exe = EXE(
     a.binaries,
     a.datas,
     [],
-    name='ClayiumBrowser',
+    name='CreativiumBrowser',
     debug=False,
     bootloader_ignore_signals=False,
     strip=False,
@@ -43,7 +43,7 @@ exe = EXE(
 )
 app = BUNDLE(
     exe,
-    name='ClayiumBrowser.app',
+    name='CreativiumBrowser.app',
     icon='download/g3d/16x16.png',
     bundle_identifier=None,
 )

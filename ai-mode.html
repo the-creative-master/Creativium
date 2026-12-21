@@ -128,7 +128,7 @@ h1 { margin:0 0 10px; font-size:34px; line-height:1.2; font-weight:400; letter-s
   }
 
   function send(type, extra) {
-    var message = Object.assign({clayium:true, token:token, type:type}, extra || {});
+    var message = Object.assign({creativium:true, token:token, type:type}, extra || {});
     window.parent.postMessage(message, "*");
   }
   function bubble(className, text) {
@@ -163,7 +163,7 @@ h1 { margin:0 0 10px; font-size:34px; line-height:1.2; font-weight:400; letter-s
   });
   window.addEventListener("message", function (event) {
     var data = event.data;
-    if (!data || data.clayium !== true || data.type !== "ai-update") return;
+    if (!data || data.creativium !== true || data.type !== "ai-update") return;
     if (data.kind === "status") {
       status.textContent = String(data.text || "");
     } else if (data.kind === "ready") {

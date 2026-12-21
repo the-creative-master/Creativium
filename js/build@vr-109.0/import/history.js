@@ -102,7 +102,7 @@ $("history-file").addEventListener("change", async event => {
 
         historyData = [...imported, ...historyData].slice(0, 1000);
 
-        save("clayium_history", historyData);
+        save("creativium_history", historyData);
 
         setStatus("Imported " + imported.length + " history entries.");
 
